@@ -1,0 +1,25 @@
+kind = "web"
+previewPath = "/"
+title = "Al-Bayaan College"
+description = "A faithful, responsive recreation of the Al-Bayaan College website, including the public course and package catalogues, student sign-in and registration, student and administrator portals, and the original Supabase-backed learning features."
+version = "1.0.0"
+id = "artifacts/al-bayaan-college"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23269
+
+[services.development]
+run = "pnpm --filter @workspace/al-bayaan-college run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/al-bayaan-college", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/al-bayaan-college/dist/public"
+
+
+[services.env]
+PORT = "23269"
+BASE_PATH = "/"
