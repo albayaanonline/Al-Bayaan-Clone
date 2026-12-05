@@ -1,8 +1,7 @@
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-  // Keep all source references relative so the built site works at both
-  // a domain root and beneath a GitHub Pages project path.
+  // Keep source references relative so this static site works from its root.
   base: './',
   publicDir: 'public',
   build: {

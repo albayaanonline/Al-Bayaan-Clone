@@ -1,6 +1,6 @@
 # Al-Bayaan College
 
-This project contains the original Al-Bayaan College multi-page website and student learning platform, packaged as a Vite artifact for preview and GitHub Pages deployment.
+This project contains the original Al-Bayaan College multi-page website and student learning platform, packaged as a Vite artifact for preview and Vercel deployment.
 
 ## Pages
 
@@ -16,15 +16,15 @@ The original page names are preserved:
 
 The original shared JavaScript, stylesheet, catalogue, logo, and page assets are in `public/`. The Supabase functions and migrations remain in `supabase/`.
 
-## GitHub Pages
+## Vercel hosting
 
-The workflow at `.github/workflows/al-bayaan-college-pages.yml` builds the static site with a relative base path and publishes the Vite output. Push to `main` or run the workflow manually from GitHub Actions. The site is compatible with a repository subpath such as `/al-bayaan-college/`; no root-absolute asset or page paths are required.
+Import this repository into Vercel with the repository root as the project root. The root `vercel.json` builds the static site with pnpm and publishes `artifacts/al-bayaan-college/dist/public`. No server-side database or Vercel API function is required.
 
 ## Existing learning backend
 
-The source `config.js` Supabase URL and publishable key are retained unchanged. No service-role key, new credentials, or replacement backend were added. Authentication, registration, learning content, checkout, payment review, and administrator functions continue to use the original Supabase project and Edge Functions.
+Supabase is the only database and application backend. The source `config.js` Supabase URL and publishable key are retained unchanged. No second database, service-role key, or new credentials were added. Authentication, registration, learning content, checkout, payment review, and administrator functions continue to use the original Supabase project and Edge Functions.
 
-Before enabling sign-in or registration on a new published domain, confirm that the Supabase Auth Site URL and allowed redirect URLs include that domain. Live sign-in and registration cannot be tested without an authorized student account.
+Before enabling sign-in or registration on the Vercel domain, confirm that the Supabase Auth Site URL and allowed redirect URLs include that domain. Live sign-in and registration cannot be tested without an authorized student account.
 
 ## Local preview and checks
 
@@ -32,5 +32,5 @@ Use the configured `artifacts/al-bayaan-college: web` workflow for preview.
 
 ```sh
 pnpm --filter @workspace/al-bayaan-college run typecheck
-PORT=4173 BASE_PATH=./ pnpm --filter @workspace/al-bayaan-college run build
+pnpm --filter @workspace/al-bayaan-college run build
 ```

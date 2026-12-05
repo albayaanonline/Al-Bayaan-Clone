@@ -1,4 +1,7 @@
 {
+  "buildCommand": "pnpm --filter @workspace/al-bayaan-college run build",
+  "outputDirectory": "artifacts/al-bayaan-college/dist/public",
+  "installCommand": "pnpm install --frozen-lockfile",
   "cleanUrls": true,
   "trailingSlash": false,
   "headers": [

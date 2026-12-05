@@ -107,7 +107,7 @@ The bootstrap code itself is not in this repository. Only its SHA-256 hash is st
 
 The source is prepared for static hosting. A production deployment and production-domain Supabase Auth redirect configuration must be verified separately; repository commits do not prove that a live deployment is working.
 
-For Vercel, import this repository with the repository root as the project root. No build command is required. Set the Supabase Auth Site URL and allowed redirect URLs to the final domain before enabling public registration and password recovery.
+For Vercel, import this repository with the repository root as the project root. The root `vercel.json` runs `pnpm --filter @workspace/al-bayaan-college run build` and serves `artifacts/al-bayaan-college/dist/public` as a static site. Supabase remains the only application database and backend. Set the Supabase Auth Site URL and allowed redirect URLs to the final Vercel domain before enabling public registration and password recovery.
 
 ## Brand palette
 

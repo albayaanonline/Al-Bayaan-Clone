@@ -1,0 +1,1 @@
+- [Supabase-only backend](supabase-only.md) — Keep Supabase as the sole application database and backend for Al-Bayaan College.
