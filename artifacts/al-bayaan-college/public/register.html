@@ -70,7 +70,6 @@ document.getElementById("registrationForm").addEventListener("submit", function(
   const name = document.getElementById("studentName").value.trim();
   const email = document.getElementById("studentEmail").value.trim();
   const course = document.getElementById("studentCourse").value;
-
   const message = [
     "ASC Al-Bayaan College. Waxaan rabaa inaan iska diiwaangeliyo koorsada.",
     "",
@@ -81,13 +80,18 @@ document.getElementById("registrationForm").addEventListener("submit", function(
     "Fadlan ii xaqiiji diiwaangelintayda."
   ].join("\n");
 
-  const whatsappUrl = "https://api.whatsapp.com/send?phone=252656042512&text=" + encodeURIComponent(message);
-
-  // Open WhatsApp directly from the user's tap; fall back to same-tab navigation.
-  const opened = window.open(whatsappUrl, "_blank");
-  if (!opened) {
-    window.location.assign(whatsappUrl);
+  const url = "https://wa.me/252656042512?text=" + encodeURIComponent(message);
+  let panel = document.getElementById("whatsappNextStep");
+  if (!panel) {
+    panel = document.createElement("div");
+    panel.id = "whatsappNextStep";
+    panel.style.cssText = "margin-top:20px;padding:16px;background:#effaf3;border:1px solid #b9e4c8;border-radius:12px;text-align:center";
+    document.getElementById("registrationForm").appendChild(panel);
   }
+  panel.innerHTML = '<p style="font-weight:600;color:#185b35">Xogtaadu waa diyaar. Riix badhanka hoose si WhatsApp loo furo.</p>' +
+    '<a id="openWhatsappNow" href="' + url + '" target="_blank" rel="noopener" style="display:block;padding:14px;background:#16864b;color:#fff;text-decoration:none;border-radius:9px;font-weight:700">Fur WhatsApp oo dir codsiga</a>' +
+    '<p style="font-size:13px;color:#526477;margin:12px 0 0">Haddii uusan furmin, ku fur boggan Chrome kadibna mar kale riix badhanka.</p>';
+  panel.scrollIntoView({behavior:"smooth", block:"center"});
 });
 </script>
 </body>
