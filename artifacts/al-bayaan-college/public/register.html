@@ -87,10 +87,9 @@
       "Fadlan ii xaqiiji diiwaangelintayda."
     ].join("\\n");
 
-    const url = "https://wa.me/252656042512?text=" + encodeURIComponent(message);
-
-    // Navigate immediately from the user's tap; this avoids popup blockers.
-    window.location.href = url;
+    const phone = "252656042512";
+    const url = "https://api.whatsapp.com/send?phone=" + phone + "&text=" + encodeURIComponent(message);
+    window.location.assign(url);
   });
 })();
 </script>
