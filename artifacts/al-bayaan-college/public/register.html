@@ -58,41 +58,63 @@
 <option>Computer Science – University Level</option>
 <option>Islamic Studies – University Level</option>
 </select>
-<button class="registration-submit" type="submit">U dir codsiga WhatsApp</button>
+<button class="registration-submit" id="prepareWhatsapp" type="button">U dir codsiga WhatsApp</button>
 <p class="registration-note">Marka WhatsApp furmo, riix Send si codsigaagu noogu soo gaaro. Ha gelin password ama xog sir ah.</p>
 </form>
 </section>
 </main>
 <script>
-document.getElementById("registrationForm").addEventListener("submit", function(event) {
-  event.preventDefault();
+(function () {
+  const form = document.getElementById("registrationForm");
+  const prepareButton = document.getElementById("prepareWhatsapp");
 
-  const name = document.getElementById("studentName").value.trim();
-  const email = document.getElementById("studentEmail").value.trim();
-  const course = document.getElementById("studentCourse").value;
-  const message = [
-    "ASC Al-Bayaan College. Waxaan rabaa inaan iska diiwaangeliyo koorsada.",
-    "",
-    "Magaca: " + name,
-    "Gmail: " + email,
-    "Koorsada: " + course,
-    "",
-    "Fadlan ii xaqiiji diiwaangelintayda."
-  ].join("\n");
+  prepareButton.addEventListener("click", function () {
+    const nameField = document.getElementById("studentName");
+    const emailField = document.getElementById("studentEmail");
+    const courseField = document.getElementById("studentCourse");
 
-  const url = "https://wa.me/252656042512?text=" + encodeURIComponent(message);
-  let panel = document.getElementById("whatsappNextStep");
-  if (!panel) {
-    panel = document.createElement("div");
-    panel.id = "whatsappNextStep";
-    panel.style.cssText = "margin-top:20px;padding:16px;background:#effaf3;border:1px solid #b9e4c8;border-radius:12px;text-align:center";
-    document.getElementById("registrationForm").appendChild(panel);
-  }
-  panel.innerHTML = '<p style="font-weight:600;color:#185b35">Xogtaadu waa diyaar. Riix badhanka hoose si WhatsApp loo furo.</p>' +
-    '<a id="openWhatsappNow" href="' + url + '" target="_blank" rel="noopener" style="display:block;padding:14px;background:#16864b;color:#fff;text-decoration:none;border-radius:9px;font-weight:700">Fur WhatsApp oo dir codsiga</a>' +
-    '<p style="font-size:13px;color:#526477;margin:12px 0 0">Haddii uusan furmin, ku fur boggan Chrome kadibna mar kale riix badhanka.</p>';
-  panel.scrollIntoView({behavior:"smooth", block:"center"});
-});
+    if (!nameField.value.trim() || !emailField.value.trim() || !courseField.value) {
+      if (!nameField.value.trim()) { nameField.focus(); nameField.reportValidity(); return; }
+      if (!emailField.value.trim()) { emailField.focus(); emailField.reportValidity(); return; }
+      if (!emailField.checkValidity()) { emailField.focus(); emailField.reportValidity(); return; }
+      courseField.focus();
+      courseField.reportValidity();
+      return;
+    }
+
+    const message = [
+      "ASC Al-Bayaan College. Waxaan rabaa inaan iska diiwaangeliyo koorsada.",
+      "",
+      "Magaca: " + nameField.value.trim(),
+      "Gmail: " + emailField.value.trim(),
+      "Koorsada: " + courseField.value,
+      "",
+      "Fadlan ii xaqiiji diiwaangelintayda."
+    ].join("\n");
+
+    const url = "https://wa.me/252656042512?text=" + encodeURIComponent(message);
+    let link = document.getElementById("openWhatsappNow");
+    if (!link) {
+      link = document.createElement("a");
+      link.id = "openWhatsappNow";
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.style.cssText = "display:block;box-sizing:border-box;width:100%;margin-top:14px;padding:15px;background:#16864b;color:#fff;text-align:center;text-decoration:none;border-radius:10px;font-weight:700";
+      link.textContent = "Fur WhatsApp oo dir codsiga";
+      prepareButton.insertAdjacentElement("afterend", link);
+    }
+    link.href = url;
+    link.textContent = "Fur WhatsApp oo dir codsiga";
+    let note = document.getElementById("whatsappReadyNote");
+    if (!note) {
+      note = document.createElement("p");
+      note.id = "whatsappReadyNote";
+      note.className = "registration-note";
+      link.insertAdjacentElement("afterend", note);
+    }
+    note.textContent = "Xogtaadu way sii joogaysaa foomka. Riix badhanka cagaaran si aad WhatsApp ugu dirto. Waxba dib looma tirtirayo.";
+  });
+})();
 </script>
 </body>
 </html>
