@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://al-bayaan-clone.vercel.app/register.html">
 <title>Diiwaangelinta Ardayga | Al-Bayaan College</title>
 <link rel="icon" type="image/png" href="al%20bayaan%20logo.png">
-<link rel="stylesheet" href="styles.css?v=20261220-registration3">
+<link rel="stylesheet" href="styles.css?v=20261220-registration4">
 <style>
 .registration-wrap{max-width:620px;margin:38px auto;padding:0 16px 55px}
 .registration-card{background:#fff;border:1px solid #dce4ed;border-radius:18px;padding:clamp(20px,5vw,34px);box-shadow:0 12px 34px rgba(22,46,75,.08)}
@@ -58,19 +58,19 @@
 <option>Computer Science – University Level</option>
 <option>Islamic Studies – University Level</option>
 </select>
-<button class="registration-submit" id="prepareWhatsapp" type="submit">U dir codsiga WhatsApp</button>
+<button class="registration-submit" id="prepareWhatsapp" type="button">U dir codsiga WhatsApp</button>
 <p class="registration-note">Marka WhatsApp furmo, riix Send si codsigaagu noogu soo gaaro. Ha gelin password ama xog sir ah.</p>
 </form>
 </section>
 </main>
 <script>
 (function () {
-  const form = document.getElementById("registrationForm");
+  const button = document.getElementById("prepareWhatsapp");
   const nameField = document.getElementById("studentName");
   const emailField = document.getElementById("studentEmail");
   const courseField = document.getElementById("studentCourse");
 
-  form.addEventListener("submit", function (event) {
+  button.addEventListener("click", function (event) {
     event.preventDefault();
     if (!nameField.value.trim()) { nameField.focus(); nameField.reportValidity(); return; }
     if (!emailField.value.trim() || !emailField.checkValidity()) { emailField.focus(); emailField.reportValidity(); return; }
@@ -86,7 +86,7 @@
       "Fadlan ii xaqiiji diiwaangelintayda."
     ].join("\n");
 
-    const whatsappUrl = "https://wa.me/252656042512?text=" + encodeURIComponent(message);
+    const whatsappUrl = "whatsapp://send?phone=252656042512&text=" + encodeURIComponent(message);
     window.location.href = whatsappUrl;
   });
 })();
