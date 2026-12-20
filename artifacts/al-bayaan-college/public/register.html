@@ -65,7 +65,6 @@
 </main>
 <script>
 (function () {
-  const form = document.getElementById("registrationForm");
   const prepareButton = document.getElementById("prepareWhatsapp");
 
   prepareButton.addEventListener("click", function () {
@@ -73,14 +72,10 @@
     const emailField = document.getElementById("studentEmail");
     const courseField = document.getElementById("studentCourse");
 
-    if (!nameField.value.trim() || !emailField.value.trim() || !courseField.value) {
-      if (!nameField.value.trim()) { nameField.focus(); nameField.reportValidity(); return; }
-      if (!emailField.value.trim()) { emailField.focus(); emailField.reportValidity(); return; }
-      if (!emailField.checkValidity()) { emailField.focus(); emailField.reportValidity(); return; }
-      courseField.focus();
-      courseField.reportValidity();
-      return;
-    }
+    if (!nameField.value.trim()) { nameField.focus(); nameField.reportValidity(); return; }
+    if (!emailField.value.trim()) { emailField.focus(); emailField.reportValidity(); return; }
+    if (!emailField.checkValidity()) { emailField.focus(); emailField.reportValidity(); return; }
+    if (!courseField.value) { courseField.focus(); courseField.reportValidity(); return; }
 
     const message = [
       "ASC Al-Bayaan College. Waxaan rabaa inaan iska diiwaangeliyo koorsada.",
@@ -90,29 +85,12 @@
       "Koorsada: " + courseField.value,
       "",
       "Fadlan ii xaqiiji diiwaangelintayda."
-    ].join("\n");
+    ].join("\\n");
 
     const url = "https://wa.me/252656042512?text=" + encodeURIComponent(message);
-    let link = document.getElementById("openWhatsappNow");
-    if (!link) {
-      link = document.createElement("a");
-      link.id = "openWhatsappNow";
-      link.target = "_blank";
-      link.rel = "noopener";
-      link.style.cssText = "display:block;box-sizing:border-box;width:100%;margin-top:14px;padding:15px;background:#16864b;color:#fff;text-align:center;text-decoration:none;border-radius:10px;font-weight:700";
-      link.textContent = "Fur WhatsApp oo dir codsiga";
-      prepareButton.insertAdjacentElement("afterend", link);
-    }
-    link.href = url;
-    link.textContent = "Fur WhatsApp oo dir codsiga";
-    let note = document.getElementById("whatsappReadyNote");
-    if (!note) {
-      note = document.createElement("p");
-      note.id = "whatsappReadyNote";
-      note.className = "registration-note";
-      link.insertAdjacentElement("afterend", note);
-    }
-    note.textContent = "Xogtaadu way sii joogaysaa foomka. Riix badhanka cagaaran si aad WhatsApp ugu dirto. Waxba dib looma tirtirayo.";
+
+    // Navigate immediately from the user's tap; this avoids popup blockers.
+    window.location.href = url;
   });
 })();
 </script>
