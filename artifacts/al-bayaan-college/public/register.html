@@ -64,13 +64,30 @@
 </section>
 </main>
 <script>
-document.getElementById("registrationForm").addEventListener("submit",function(event){
+document.getElementById("registrationForm").addEventListener("submit", function(event) {
   event.preventDefault();
-  const name=document.getElementById("studentName").value.trim();
-  const email=document.getElementById("studentEmail").value.trim();
-  const course=document.getElementById("studentCourse").value;
-  const message="ASC Al-Bayaan College. Waxaan rabaa inaan iska diiwaangeliyo koorsada.\\n\\nMagaca: "+name+"\\nGmail: "+email+"\\nKoorsada: "+course+"\\n\\nFadlan ii xaqiiji diiwaangelintayda.";
-  window.location.href="https://wa.me/252656042512?text="+encodeURIComponent(message);
+
+  const name = document.getElementById("studentName").value.trim();
+  const email = document.getElementById("studentEmail").value.trim();
+  const course = document.getElementById("studentCourse").value;
+
+  const message = [
+    "ASC Al-Bayaan College. Waxaan rabaa inaan iska diiwaangeliyo koorsada.",
+    "",
+    "Magaca: " + name,
+    "Gmail: " + email,
+    "Koorsada: " + course,
+    "",
+    "Fadlan ii xaqiiji diiwaangelintayda."
+  ].join("\n");
+
+  const whatsappUrl = "https://api.whatsapp.com/send?phone=252656042512&text=" + encodeURIComponent(message);
+
+  // Open WhatsApp directly from the user's tap; fall back to same-tab navigation.
+  const opened = window.open(whatsappUrl, "_blank");
+  if (!opened) {
+    window.location.assign(whatsappUrl);
+  }
 });
 </script>
 </body>
