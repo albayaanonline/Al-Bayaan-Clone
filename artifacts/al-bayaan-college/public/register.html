@@ -86,8 +86,11 @@
       "Fadlan ii xaqiiji diiwaangelintayda."
     ].join("\n");
 
-    const whatsappUrl = "whatsapp://send?phone=252656042512&text=" + encodeURIComponent(message);
-    window.location.href = whatsappUrl;
+    // Use WhatsApp's universal HTTPS link so Android browsers can hand off
+    // to the installed app, or fall back to WhatsApp Web if the app is absent.
+    const whatsappUrl = "https://wa.me/252656042512?text=" + encodeURIComponent(message);
+    const opened = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    if (!opened) window.location.assign(whatsappUrl);
   });
 })();
 </script>
