@@ -33,7 +33,9 @@
 <section class="registration-card">
 <h1>Diiwaangelinta Ardayga</h1>
 <p class="intro">Buuxi xogta hoose. Codsigaaga wuxuu ku furmayaa WhatsApp-ka Al-Bayaan si aad noogu soo dirto.</p>
-<form id="registrationForm">
+<form id="registrationForm" action="https://api.whatsapp.com/send" method="GET" target="_blank">
+<input type="hidden" id="whatsappPhone" name="phone" value="252656042512">
+<input type="hidden" id="whatsappText" name="text" value="">
 <label for="studentName">Magaca oo buuxa</label>
 <input id="studentName" name="name" type="text" autocomplete="name" required minlength="2" maxlength="100" placeholder="Geli magacaaga">
 <label for="studentEmail">Gmail / Email</label>
@@ -58,26 +60,25 @@
 <option>Computer Science – University Level</option>
 <option>Islamic Studies – University Level</option>
 </select>
-<button class="registration-submit" id="prepareWhatsapp" type="button">U dir codsiga WhatsApp</button>
+<button class="registration-submit" id="prepareWhatsapp" type="submit">U dir codsiga WhatsApp</button>
 <p class="registration-note">Marka WhatsApp furmo, riix Send si codsigaagu noogu soo gaaro. Ha gelin password ama xog sir ah.</p>
 </form>
 </section>
 </main>
 <script>
 (function () {
-  const prepareButton = document.getElementById("prepareWhatsapp");
+  const form = document.getElementById("registrationForm");
+  const nameField = document.getElementById("studentName");
+  const emailField = document.getElementById("studentEmail");
+  const courseField = document.getElementById("studentCourse");
+  const textField = document.getElementById("whatsappText");
 
-  prepareButton.addEventListener("click", function () {
-    const nameField = document.getElementById("studentName");
-    const emailField = document.getElementById("studentEmail");
-    const courseField = document.getElementById("studentCourse");
+  form.addEventListener("submit", function (event) {
+    if (!nameField.value.trim()) { event.preventDefault(); nameField.focus(); nameField.reportValidity(); return; }
+    if (!emailField.value.trim() || !emailField.checkValidity()) { event.preventDefault(); emailField.focus(); emailField.reportValidity(); return; }
+    if (!courseField.value) { event.preventDefault(); courseField.focus(); courseField.reportValidity(); return; }
 
-    if (!nameField.value.trim()) { nameField.focus(); nameField.reportValidity(); return; }
-    if (!emailField.value.trim()) { emailField.focus(); emailField.reportValidity(); return; }
-    if (!emailField.checkValidity()) { emailField.focus(); emailField.reportValidity(); return; }
-    if (!courseField.value) { courseField.focus(); courseField.reportValidity(); return; }
-
-    const message = [
+    textField.value = [
       "ASC Al-Bayaan College. Waxaan rabaa inaan iska diiwaangeliyo koorsada.",
       "",
       "Magaca: " + nameField.value.trim(),
@@ -85,11 +86,7 @@
       "Koorsada: " + courseField.value,
       "",
       "Fadlan ii xaqiiji diiwaangelintayda."
-    ].join("\\n");
-
-    const phone = "252656042512";
-    const url = "https://api.whatsapp.com/send?phone=" + phone + "&text=" + encodeURIComponent(message);
-    window.location.assign(url);
+    ].join("\n");
   });
 })();
 </script>
