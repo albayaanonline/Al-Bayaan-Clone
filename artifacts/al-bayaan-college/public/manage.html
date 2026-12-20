@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="so">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#162E4B">
+<title>Maamulka Website-ka | Al-Bayaan</title>
+<link rel="stylesheet" href="styles.css?v=20261220-manage">
+<style>
+.manage-wrap{max-width:1100px;margin:32px auto;padding:0 16px 60px}
+.manage-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.manage-card{background:#fff;border:1px solid #dce5ef;border-radius:12px;padding:20px;margin:16px 0;box-shadow:0 4px 18px rgba(22,46,75,.05)}
+.manage-card h2,.manage-card h3{color:#162e4b;margin:0 0 10px}
+.manage-muted{color:#64778a;font-size:13px;line-height:1.65}
+.manage-field{display:grid;gap:6px;margin:12px 0}
+.manage-field label{font-size:13px;font-weight:700;color:#40536a}
+.manage-field input,.manage-field textarea,.manage-field select{width:100%;box-sizing:border-box;border:1px solid #cbd7e4;border-radius:7px;padding:11px 12px;font:inherit;background:white;color:#172b40}
+.manage-field textarea{min-height:85px;resize:vertical}
+.manage-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.manage-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.manage-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.manage-tab{border:1px solid #cbd7e4;background:white;color:#244765;border-radius:6px;padding:10px 14px;font-weight:700}
+.manage-tab.active{background:#162e4b;color:white;border-color:#162e4b}
+.manage-item{border:1px solid #dce5ef;border-radius:10px;padding:16px;margin:12px 0}
+.manage-item summary{font-weight:750;color:#162e4b;cursor:pointer}
+.manage-status{padding:11px 13px;border-radius:7px;background:#edf4fe;color:#244765;font-size:13px;margin:12px 0}
+.manage-status.error{background:#fff0f0;color:#9b2732}
+.manage-status.success{background:#eaf7f0;color:#176444}
+.manage-hidden{display:none!important}
+@media(max-width:650px){.manage-grid{grid-template-columns:1fr}.manage-card{padding:16px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="shell nav">
+<a class="brand" href="index.html"><img src="al%20bayaan%20logo.png" alt="Al-Bayaan"><span>Al-Bayaan College</span></a>
+<nav class="links" style="display:flex"><a href="index.html">Website-ka</a><a href="courses.html">Koorsooyinka</a></nav>
+</div></header>
+<main class="manage-wrap">
+<div class="manage-head"><div><div class="eyebrow">ALBAYAAN.PRO · MAAMUL</div><h1 class="page-title">Maamulka Website-ka</h1><p class="manage-muted">Halkan waxaad ka beddeli kartaa koorsooyinka iyo xirmooyinka. Isbeddelka la kaydiyo wuxuu website-ka uga muuqanayaa marka Vercel dhammeeyo daabacaadda.</p></div><button class="btn light small" id="logout" type="button">Ka bax</button></div>
+<section class="manage-card" id="connectCard">
+<h2>Ku xidh GitHub-kaaga</h2>
+<p class="manage-muted">Furaha GitHub-ka (token) adiga oo keliya geli. Laguma soo dirayo ChatGPT, mana lagu kaydinayo browser-ka markaad ka baxdo.</p>
+<div class="manage-field"><label for="token">GitHub Fine-grained Personal Access Token</label><input id="token" type="password" autocomplete="off" placeholder="Geli token-kaaga halkan"></div>
+<div class="manage-actions"><button class="btn" id="connect" type="button">Ku xidh oo soo rar xogta</button><a class="btn light" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Samee token</a></div>
+<p class="manage-muted">Token-ka ku xaddid repository-ga <b>Al-Bayaan-Clone</b>, kuna dooro <b>Contents: Read and write</b>. Ha siin rukhsado ka badan intaas.</p>
+<div id="connectStatus" aria-live="polite"></div>
+</section>
+<section id="editor" class="manage-hidden">
+<div class="manage-tabs">
+<button class="manage-tab active" data-tab="courses" type="button">Koorsooyinka</button>
+<button class="manage-tab" data-tab="packages" type="button">Xirmooyinka</button>
+</div>
+<div class="manage-card">
+<div class="manage-head"><div><h2 id="sectionTitle">Koorsooyinka</h2><p class="manage-muted" id="sectionHint">Wax ka beddel magaca, sharaxaadda, qiimaha iyo sawirka koorsada.</p></div><button class="btn small" id="addItem" type="button">+ Ku dar cusub</button></div>
+<div id="items"></div>
+<div class="manage-actions"><button class="btn" id="save" type="button">Kaydi isbeddellada website-ka</button><button class="btn light" id="reload" type="button">Dib u soo rar</button></div>
+<div id="saveStatus" aria-live="polite"></div>
+</div>
+<div class="manage-card"><h3>Sidee ayuu u shaqeeyaa?</h3><p class="manage-muted">Markaad kaydiso, xogta waxaa lagu qoraa GitHub, Vercel-na si toos ah ayuu website-ka u cusboonaysiiyaa. Tani ma beddelayso casharrada YouTube ama qaybaha kale ee bogga weli; kuwaas waxaan ku dari karnaa marxaladda xigta.</p></div>
+</section>
+</main>
+<script>
+(()=>{
+"use strict";
+const OWNER="albayaanonline",REPO="Al-Bayaan-Clone",BRANCH="main",PATH="artifacts/al-bayaan-college/public/catalog.js";
+const $=id=>document.getElementById(id);
+let token="",sha="",catalog=null,tab="courses";
+const status=(id,msg,type="")=>{$(id).innerHTML=msg?'<div class="manage-status '+type+'">'+msg+'</div>':""};
+const headers=()=>({"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"});
+async function github(path,opts={}){const r=await fetch("https://api.github.com"+path,{...opts,headers:{...headers(),...(opts.headers||{})}});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.message||"GitHub codsiga wuu fashilmay.");return d}
+function parseCatalog(source){const start=source.indexOf("Object.freeze(");if(start<0)throw new Error("Qaabka catalog.js lama aqoonsan.");const a=source.indexOf("(",start)+1,b=source.lastIndexOf(")");return JSON.parse(source.slice(a,b).trim())}
+async function load(){status("connectStatus","Xogta website-ka ayaa la soo rarayaa…");const d=await github("/repos/"+OWNER+"/"+REPO+"/contents/"+PATH+"?ref="+BRANCH);sha=d.sha;const raw=decodeURIComponent(escape(atob(d.content.replace(/\n/g,""))));catalog=parseCatalog(raw);$("connectCard").classList.add("manage-hidden");$("editor").classList.remove("manage-hidden");render();status("connectStatus","")}
+function field(label,key,value,kind="text"){return '<div class="manage-field"><label>'+label+'</label>'+(kind==="textarea"?'<textarea data-key="'+key+'">'+escapeHtml(value||"")+'</textarea>':'<input data-key="'+key+'" type="'+kind+'" value="'+escapeAttr(value??"")+'">')+'</div>'}
+function escapeHtml(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function escapeAttr(s){return escapeHtml(s).replace(/'/g,"&#39;")}
+function render(){const list=catalog[tab]||[];$("sectionTitle").textContent=tab==="courses"?"Koorsooyinka":"Xirmooyinka";$("sectionHint").textContent=tab==="courses"?"Wax ka beddel magaca, sharaxaadda, qiimaha iyo sawirka koorsada.":"Wax ka beddel magaca, sharaxaadda iyo qiimaha xirmooyinka."; $("items").innerHTML=list.map((item,i)=>'<details class="manage-item" '+(i===0?"open":"")+'><summary>'+(tab==="courses"?escapeHtml(item.title):escapeHtml(item.name))+'</summary><div class="manage-grid">'+
+field(tab==="courses"?"Magaca koorsada":"Magaca xirmada",tab==="courses"?"title":"name",tab==="courses"?item.title:item.name)+
+field("Qiimaha (USD)","price",item.price,"number")+
+field("Sharaxaad","description",item.description,"textarea")+
+(tab==="courses"?field("Heerka","level",item.level)+field("Mawduuca","subject",item.subject)+field("Tirada casharrada","lesson_count",item.lesson_count,"number")+field("Muddada (tiro)","duration_value",item.duration_value,"number")+field("Nooca muddada","duration_unit",item.duration_unit)+field("Sawirka (URL)","image",item.image)+field("Sharaxaadda sawirka","image_alt",item.image_alt):"")+
+'</div><div class="manage-actions"><button class="btn danger small delete" type="button" data-index="'+i+'">Tirtir</button></div></details>').join("")||'<p class="manage-muted">Weli wax xog ah ma jiraan.</p>'}
+function collect(){document.querySelectorAll(".manage-item").forEach((card,i)=>{const item=catalog[tab][i];card.querySelectorAll("[data-key]").forEach(el=>{const k=el.dataset.key,v=el.value;item[k]=["price","lesson_count","duration_value"].includes(k)?Number(v):v})})}
+$("connect").onclick=async()=>{token=$("token").value.trim();if(!token){status("connectStatus","Fadlan geli token-ka GitHub.","error");return}try{await load()}catch(e){status("connectStatus",e.message,"error")}};
+$("logout").onclick=()=>{token="";catalog=null;sha="";$("token").value="";$("editor").classList.add("manage-hidden");$("connectCard").classList.remove("manage-hidden");status("connectStatus","Waad ka baxday.");};
+document.querySelectorAll(".manage-tab").forEach(b=>b.onclick=()=>{collect();tab=b.dataset.tab;document.querySelectorAll(".manage-tab").forEach(x=>x.classList.toggle("active",x===b));render()});
+$("items").addEventListener("click",e=>{const b=e.target.closest(".delete");if(!b)return;const i=Number(b.dataset.index);if(confirm("Ma hubtaa inaad tirtirayso?")){collect();catalog[tab].splice(i,1);render()}});
+$("addItem").onclick=()=>{collect();if(tab==="courses"){catalog.courses.push({id:crypto.randomUUID(),slug:"new-course-"+Date.now(),title:"Koorsada cusub",description:"Sharaxaad kooban",price:0,subject:"",level:"Beginner",lesson_count:0,duration_value:4,duration_unit:"weeks",emoji:"📘",is_new:true,image:"",image_alt:""})}else{catalog.packages.push({id:crypto.randomUUID(),slug:"new-package-"+Date.now(),name:"Xirmo cusub",price:0,description:"Sharaxaad kooban"})}render()};
+$("reload").onclick=async()=>{try{await load();status("saveStatus","Xogta cusub waa la soo raray.","success")}catch(e){status("saveStatus",e.message,"error")}};
+$("save").onclick=async()=>{try{collect();$("save").disabled=true;status("saveStatus","Waa la kaydinayaa…");const source="/* Al-Bayaan College course and package catalogue. Managed from manage.html. */\nwindow.ALBAYAAN_CATALOG = Object.freeze("+JSON.stringify(catalog,null,2)+");\n";const bytes=new TextEncoder().encode(source);let binary="";for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000));const encoded=btoa(binary);const d=await github("/repos/"+OWNER+"/"+REPO+"/contents/"+PATH,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:"Update website courses and packages from admin dashboard",content:encoded,sha,branch:BRANCH})});sha=d.content.sha;status("saveStatus","Waa la kaydiyey! Vercel ayaa hadda website-ka cusboonaysiinaya. Sug dhowr daqiiqo.","success")}catch(e){status("saveStatus",e.message,"error")}finally{$("save").disabled=false}};
+})();
+</script>
+</body>
+</html>
