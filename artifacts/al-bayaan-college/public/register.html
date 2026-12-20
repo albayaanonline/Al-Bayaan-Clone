@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://al-bayaan-clone.vercel.app/register.html">
 <title>Diiwaangelinta Ardayga | Al-Bayaan College</title>
 <link rel="icon" type="image/png" href="al%20bayaan%20logo.png">
-<link rel="stylesheet" href="styles.css?v=20261220-registration2">
+<link rel="stylesheet" href="styles.css?v=20261220-registration3">
 <style>
 .registration-wrap{max-width:620px;margin:38px auto;padding:0 16px 55px}
 .registration-card{background:#fff;border:1px solid #dce4ed;border-radius:18px;padding:clamp(20px,5vw,34px);box-shadow:0 12px 34px rgba(22,46,75,.08)}
@@ -32,10 +32,8 @@
 <a class="registration-back" href="courses.html">← Ku noqo koorsooyinka</a>
 <section class="registration-card">
 <h1>Diiwaangelinta Ardayga</h1>
-<p class="intro">Buuxi xogta hoose. Codsigaaga wuxuu ku furmayaa WhatsApp-ka Al-Bayaan si aad noogu soo dirto.</p>
-<form id="registrationForm" action="https://wa.me/252656042512" method="GET" target="_blank">
-
-<input type="hidden" id="whatsappText" name="text" value="">
+<p class="intro">Buuxi xogta hoose. Marka aad dirto, WhatsApp-ka Al-Bayaan ayaa furmaya iyadoo fariinta codsigaagu diyaar tahay.</p>
+<form id="registrationForm" novalidate>
 <label for="studentName">Magaca oo buuxa</label>
 <input id="studentName" name="name" type="text" autocomplete="name" required minlength="2" maxlength="100" placeholder="Geli magacaaga">
 <label for="studentEmail">Gmail / Email</label>
@@ -71,14 +69,14 @@
   const nameField = document.getElementById("studentName");
   const emailField = document.getElementById("studentEmail");
   const courseField = document.getElementById("studentCourse");
-  const textField = document.getElementById("whatsappText");
 
   form.addEventListener("submit", function (event) {
-    if (!nameField.value.trim()) { event.preventDefault(); nameField.focus(); nameField.reportValidity(); return; }
-    if (!emailField.value.trim() || !emailField.checkValidity()) { event.preventDefault(); emailField.focus(); emailField.reportValidity(); return; }
-    if (!courseField.value) { event.preventDefault(); courseField.focus(); courseField.reportValidity(); return; }
+    event.preventDefault();
+    if (!nameField.value.trim()) { nameField.focus(); nameField.reportValidity(); return; }
+    if (!emailField.value.trim() || !emailField.checkValidity()) { emailField.focus(); emailField.reportValidity(); return; }
+    if (!courseField.value) { courseField.focus(); courseField.reportValidity(); return; }
 
-    textField.value = [
+    const message = [
       "ASC Al-Bayaan College. Waxaan rabaa inaan iska diiwaangeliyo koorsada.",
       "",
       "Magaca: " + nameField.value.trim(),
@@ -87,6 +85,9 @@
       "",
       "Fadlan ii xaqiiji diiwaangelintayda."
     ].join("\n");
+
+    const whatsappUrl = "https://wa.me/252656042512?text=" + encodeURIComponent(message);
+    window.location.href = whatsappUrl;
   });
 })();
 </script>
