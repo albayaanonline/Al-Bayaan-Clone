@@ -104,7 +104,7 @@ function packageDetail(slug){const p=packages.find(x=>x.slug===slug);if(!p)retur
 
 async function loadPackageInclusions(slug){const p=packages.find(x=>x.slug===slug);if(!p)return;const panel=$("#packageInclusions"),button=$("#packageEnroll");if(!panel||!button)return;try{await ensureSupabase();const [{data,error},{data:dbCourses,error:courseError}]=await Promise.all([sb.from("package_courses").select("course_id").eq("package_id",p.id),sb.from("courses").select("id,title,slug").eq("is_published",true)]);if(error)throw error;if(courseError)throw courseError;const ids=new Set((data||[]).map(x=>x.course_id));const included=[...ids].map(id=>dbCourses.find(c=>c.id===id)||courses.find(c=>c.id===id)).filter(Boolean);if(!included.length){panel.innerHTML='<p class="muted">The college has not confirmed the courses included in this package yet. Please contact the college for current package contents.</p>';button.textContent="Enrolment unavailable";return}panel.innerHTML='<ul class="package-inclusions">'+included.map(c=>'<li>'+esc(c.title)+'</li>').join("")+'</ul>';button.href="checkout.html#checkout/package/"+encodeURIComponent(p.id);button.textContent="Continue to enrolment";button.style.pointerEvents="auto";button.style.opacity="1";button.removeAttribute("aria-disabled")}catch(error){panel.innerHTML='<p class="muted">Package details are available, but the current inclusions could not be loaded. Please contact the college for confirmation.</p>';button.textContent="Enrolment unavailable"}}
 
-function authForm(register=false){return shell(register?"Create your account":"Student sign in",register?"Create a student account using a username and password. Your account will be reviewed by the college before you can sign in.":"Sign in using your approved username and password.",'<div style="max-width:480px;margin:0 auto" class="panel"><form id="authForm" class="stack">'+(register?'<div class="field"><label>Full name</label><input name="name" required minlength="2" maxlength="100" autocomplete="name"></div>':'')+'<div class="field"><label>Username</label><input name="username" required minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" autocomplete="username" autocapitalize="none" spellcheck="false"></div><div class="field"><label>Password</label><input type="password" name="password" required minlength="8" maxlength="128" autocomplete="'+(register?'new-password':'current-password')+'"></div>'+(register?'<div class="field"><label>Confirm password</label><input type="password" name="confirm" required minlength="8" maxlength="128" autocomplete="new-password"></div>':'')+'<button class="btn" type="submit">'+(register?"Submit registration":"Sign in")+'</button><div id="authMessage" aria-live="polite"></div></form><div class="actions" style="margin-top:18px"><a class="muted" href="'+(register?"login.html":"register.html")+'">'+(register?"Already have an account? Sign in":"Create a student account")+'</a></div>'+(register?'<p class="muted" style="font-size:13px;margin-top:14px">After registration, the college must approve your account. You can sign in once it is approved.</p>':'<p class="muted" style="font-size:13px;margin-top:14px">If you have forgotten your password, contact the college administrator.</p>')+'</div>')}
+function authForm(register=false){return shell(register?"Diiwaangelinta ardayga":"Gelitaanka ardayga",register?"Samee akoon adigoo isticmaalaya Gmail iyo password. Admin-ku wuxuu dib u eegi doonaa codsigaaga.":"Ku gal Gmail-kaaga iyo password-kaaga.",'<div style="max-width:480px;margin:0 auto" class="panel"><form id="authForm" class="stack">'+(register?'<div class="field"><label>Magaca oo buuxa</label><input name="name" required minlength="2" maxlength="100" autocomplete="name"></div>':'')+'<div class="field"><label>Gmail / Email</label><input name="email" type="email" required maxlength="150" autocomplete="email" autocapitalize="none" spellcheck="false"></div><div class="field"><label>Password</label><input type="password" name="password" required minlength="8" maxlength="128" autocomplete="'+(register?'new-password':'current-password')+'"></div>'+(register?'<div class="field"><label>Ku celi password-ka</label><input type="password" name="confirm" required minlength="8" maxlength="128" autocomplete="new-password"></div>':'')+'<button class="btn" type="submit">'+(register?"Isdiiwaangeli":"Soo gal")+'</button><div id="authMessage" aria-live="polite"></div></form><div class="actions" style="margin-top:18px"><a class="muted" href="'+(register?"login.html":"register.html")+'">'+(register?"Akoon ma leedahay? Soo gal":"Samee akoon cusub")+'</a></div>'+(register?'<p class="muted" style="font-size:13px;margin-top:14px">Marka aad isdiiwaangeliso, admin-ka Al-Bayaan ayaa oggolaanaya akoonkaaga. Password-kaaga lama soo dirayo WhatsApp.</p>':'<p class="muted" style="font-size:13px;margin-top:14px">Haddii aad illowdo password-ka, la xiriir maamulka Al-Bayaan.</p>')+'</div>')}
 
 async function checkout(type,id){if(!session){go("login");return}let offering=type==="course"?courses.find(x=>x.id===id):packages.find(x=>x.id===id);if(!offering)return;try{await loadPaymentMethods()}catch(error){return shell("Payment methods unavailable","",msg(error.message,"error"))}if(!methods.length)return shell("Payment unavailable","",msg("The college has not enabled a payment method yet. Please contact the college.","error"));const title=offering.title||offering.name;return shell("Payment submission","Complete the payment details. Access is granted after manual verification.",'<div class="cols"><div class="panel"><h3>'+esc(title)+'</h3><div class="price">'+money(offering.price)+'</div><p class="muted">One-time payment · USD</p><div class="notice">Send the amount using one of the payment methods. Upload the payment screenshot and enter your transaction reference.</div><form id="payForm" class="stack" style="margin-top:18px"><div class="field"><label>Payment method</label><select name="method" required>'+methods.map(m=>'<option value="'+m.id+'">'+esc(m.display_name)+' — '+esc(m.account_reference)+'</option>').join("")+'</select></div><div class="field"><label>Transaction reference</label><input name="reference" required minlength="4" maxlength="120"></div><div class="field"><label>Payment screenshot (JPG, PNG or WebP, max 5 MB)</label><input type="file" name="proof" required accept="image/jpeg,image/png,image/webp"></div><button class="btn" type="submit">Submit payment request</button><div id="payMessage"></div></form></div><aside class="panel"><h3>Payment instructions</h3>'+methods.map(m=>'<div class="lesson"><b>'+esc(m.display_name)+'</b><h2>'+esc(m.account_reference)+'</h2><small class="muted">'+esc(m.instructions||"Send the payment to this number.")+'</small></div>').join("")+'<p class="muted" style="font-size:12px">Your course is not active until an administrator verifies your transaction.</p></aside></div>')}
 async function dashboard(){
@@ -673,32 +673,35 @@ function bindPage(page){
 if(page==="courses"){$("#courseSearch").oninput=filterCourses;$("#courseFilter").onchange=filterCourses}
 if(page==="login"||page==="register")$("#authForm").onsubmit=async e=>{
  e.preventDefault();
- const form=e.currentTarget,f=new FormData(form),username=String(f.get("username")||"").trim().toLowerCase(),password=String(f.get("password")||"");
+ const form=e.currentTarget,f=new FormData(form),email=String(f.get("email")||"").trim().toLowerCase(),password=String(f.get("password")||"");
  const submit=form.querySelector('button[type="submit"]');
  if(page==="register"&&password!==f.get("confirm"))return setMessage("authMessage","Passwords do not match.","error");
  if(submit)submit.disabled=true;
  try{
   await ensureSupabase();
-  const {data,error}=await sb.functions.invoke("username-auth",{body:page==="register"?{action:"register",username,full_name:f.get("name"),password}:{action:"login",username,password}});
-  if(error)throw new Error(await edgeFunctionErrorMessage(error,page==="register"?"Registration could not be completed.":"Sign-in could not be completed."));
-  if(!data)throw new Error("The authentication service returned an empty response. Please retry.");
   if(page==="register"){
-   setMessage("authMessage",data?.message||"Registration submitted. Await college approval before signing in.","success");
+   const {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name:String(f.get("name")||"").trim()}}});
+   if(error)throw error;
+   if(data?.session){
+    await identify();
+    setMessage("authMessage","Diiwaangelintu way guulaysatay. Sug oggolaanshaha maamulka Al-Bayaan.","success");
+   }else{
+    setMessage("authMessage","Codsigaaga waa la diray. Hubi Gmail-kaaga haddii xaqiijin lagaa rabo, kadib sug oggolaanshaha maamulka.","success");
+   }
    form.reset();
   }else{
-   if(!data.access_token||!data.refresh_token)throw new Error(data?.error||"The authentication service did not return a valid sign-in session.");
-   const {error:sessionError}=await sb.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token});
-   if(sessionError)throw sessionError;
+   const {data,error}=await sb.auth.signInWithPassword({email,password});
+   if(error)throw error;
    await identify();
    if(profile?.account_status!=="approved"){
     await sb.auth.signOut();session=null;profile=null;
-    throw new Error("Your account is not approved yet. Please contact the college.");
+    throw new Error("Akoonkaaga wali admin-ku ma oggolaan. Fadlan sug oggolaanshaha.");
    }
    if(profile?.role==="admin"){currentTab="overview";location.replace("admin.html#admin/overview")}
    else location.replace("dashboard.html");
    return;
   }
- }catch(error){setMessage("authMessage",error.message||"Unable to complete the request.","error")}
+ }catch(error){setMessage("authMessage",error.message||"Codsiga lama dhammaystiri karin.","error")}
  finally{if(submit)submit.disabled=false}
 };
 
