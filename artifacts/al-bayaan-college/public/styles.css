@@ -924,3 +924,83 @@ html[data-theme="dark"] .featured-course{background:#15283c;border-color:#30475e
 html[data-theme="dark"] .featured-course:hover{background:#1a3046}
 html[data-theme="dark"] .featured-info h3,html[data-theme="dark"] .section-heading-row h2,html[data-theme="dark"] .intro-heading h2{color:#e8f1fb}
 html[data-theme="dark"] .featured-info p,html[data-theme="dark"] .heading-aside p,html[data-theme="dark"] .intro-copy p{color:#aabbd0}
+
+/* AL-BAYAAN 2027 — complete visual direction refresh */
+:root{--navy:#102f3b;--action:#d35f3d;--pale:#f6e8df;--soft:#f6f3ef;--ink:#172e35;--muted:#66777a;--border:#e4e7e3;--grey:#f4f5f1;--shadow:0 18px 50px rgba(16,47,59,.09)}
+body{font-family:Inter,Arial,sans-serif;background:#fbfaf7;color:#172e35}
+.top{height:84px;background:#fbfaf7;border-bottom:1px solid #e7e7e1;box-shadow:none}
+.brand{color:#102f3b;font-size:15px}.brand img{width:43px;height:43px}
+.links{gap:28px;text-transform:uppercase;font-size:11px;letter-spacing:1px;font-weight:800}
+.links a.active,.links a:hover{color:#d35f3d}
+.btn{background:#d35f3d;border-color:#d35f3d;border-radius:3px;padding:13px 20px;letter-spacing:.2px}
+.btn:hover{background:#ad472c}
+.btn.light{background:transparent;color:#102f3b;border-color:#cbd3cf}
+.page{background:#fbfaf7;padding:46px 0 100px}
+.page .shell{max-width:1240px}
+.page-hero-card{border-radius:0;background:#e9efeb;border:0;box-shadow:none;padding:42px 48px;min-height:230px}
+.page-hero-mark{border-radius:0;background:#d5e0d9}
+.page-title{font-size:clamp(38px,5vw,64px);letter-spacing:-2px}
+.page-content{padding-top:36px}
+.course,.package,.panel{border-radius:4px;box-shadow:none;border-color:#e3e7e1}
+.design-course-card{padding:0;overflow:hidden;border:1px solid #e0e5df;background:#fff}
+.design-course-image-wrap{height:220px;border-radius:0;background:#e6ede7}
+.design-course-image{height:100%;object-fit:cover}
+.design-course-body{padding:22px}
+.design-course-body h3{font-size:22px;letter-spacing:-.6px}
+.design-course-bottom{border-top:1px solid #edf0eb;padding-top:16px}
+.design-package-card{border-radius:4px;padding:30px;border-top:4px solid #d35f3d}
+.course-hero{border-radius:4px;background:#edf1eb}
+input,select,textarea{border-radius:3px!important;border-color:#d7dfd9!important;background:#fff}
+.admin-course-card,.admin-stat,.student-card{border-radius:4px;box-shadow:none}
+.site-footer{background:#102f3b}
+.site-footer .footer-main{background:#102f3b;color:#f7f5ef}
+.site-footer a,.site-footer p{color:#d9e2dc}
+.site-footer .footer-label{color:#e9a58e}
+.course-first-hero{background:#e9efeb;padding:72px 0 62px;border-bottom:1px solid #dce4de}
+.cf-hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:7%;align-items:center;max-width:1240px}
+.cf-kicker{display:inline-block;color:#d35f3d;font-size:10px;font-weight:900;letter-spacing:2.2px;text-transform:uppercase}
+.cf-hero-copy h1{font-size:clamp(48px,6.4vw,82px);line-height:.99;letter-spacing:-4px;color:#102f3b;margin:22px 0 20px;max-width:700px}
+.cf-hero-copy h1 em,.cf-section-head h2 em,.cf-journey h2 em{font-family:Georgia,serif;font-weight:400;color:#d35f3d}
+.cf-hero-copy p{font-size:16px;line-height:1.85;color:#607276;max-width:530px}
+.cf-hero-actions{display:flex;align-items:center;gap:25px;margin-top:30px;flex-wrap:wrap}
+.cf-login-link,.cf-text-link{font-size:12px;font-weight:800;border-bottom:1px solid #b8c5bd;padding-bottom:6px}
+.cf-proof{display:flex;align-items:center;gap:10px;margin-top:55px;font-size:9px;letter-spacing:1.1px;font-weight:800;color:#778984;flex-wrap:wrap}
+.cf-proof span{color:#d35f3d}.cf-proof i{height:1px;width:24px;background:#bdc9c1}
+.cf-hero-visual{height:440px;position:relative;background:#d9e3dc;overflow:hidden}
+.cf-hero-visual img{width:100%;height:100%;object-fit:cover;display:block;mix-blend-mode:multiply}
+.cf-visual-tag{position:absolute;top:26px;right:26px;background:#fbfaf7;color:#102f3b;width:105px;height:105px;border-radius:50%;display:grid;align-content:center;text-align:center;font-size:9px;letter-spacing:1.2px;line-height:1.6}
+.cf-visual-tag b{font-size:12px}.cf-visual-number{position:absolute;bottom:18px;left:22px;color:#102f3b;font-size:9px;letter-spacing:2px;font-weight:900}
+.cf-catalogue{background:#fbfaf7;padding:90px 0}
+.cf-section-head{display:grid;grid-template-columns:1fr .7fr;gap:8%;align-items:end;margin-bottom:38px}
+.cf-section-head h2,.cf-approach h2,.cf-journey h2{font-size:clamp(38px,5vw,60px);line-height:1.04;letter-spacing:-2.7px;color:#102f3b;margin:15px 0 0}
+.cf-section-head>div:last-child p,.cf-approach-grid>div:nth-child(2) p,.cf-journey-inner>div:last-child p{font-size:14px;line-height:1.9;color:#687a79;margin:0 0 20px}
+.cf-course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cf-course-tile{min-height:270px;padding:25px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;position:relative;overflow:hidden;background:#244b4c}
+.cf-course-tile:after{content:"";position:absolute;width:220px;height:220px;border:1px solid rgba(255,255,255,.3);border-radius:50%;right:-55px;top:50px}
+.cf-tile-two{background:#9a5b43}.cf-tile-three{background:#344f69}
+.cf-course-tile span,.cf-course-tile i{font-size:10px;letter-spacing:1.4px;font-style:normal;z-index:1}
+.cf-course-tile b{font-size:29px;line-height:1.12;max-width:260px;z-index:1}
+.cf-course-tile i{font-weight:800;z-index:1}
+.cf-bottom-link{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #e4e7e1;margin-top:30px;padding-top:23px;color:#6d7d7a;font-size:12px}
+.cf-approach{background:#f0f2ed;padding:90px 0}
+.cf-approach-grid{display:grid;grid-template-columns:1fr .9fr;gap:30px 10%;align-items:start}
+.cf-approach h2{max-width:580px}.cf-approach-grid>div:nth-child(2){padding-top:35px}
+.cf-approach-stats{grid-column:1/3;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #d7dfd8;margin-top:35px}
+.cf-approach-stats div{padding:23px 15px 0 0;display:flex;gap:15px;align-items:center;border-right:1px solid #d7dfd8}
+.cf-approach-stats div:last-child{border:0}.cf-approach-stats b{font-size:12px;color:#d35f3d}.cf-approach-stats span{font-size:13px;font-weight:800;color:#24424a}
+.cf-journey{background:#102f3b;padding:80px 0}
+.cf-journey-inner{display:grid;grid-template-columns:1fr .7fr;gap:10%;align-items:center}
+.cf-journey h2{color:#fff}.cf-journey-inner>div:last-child p{color:#c1cfca}
+.cf-light-btn{background:#fbfaf7;color:#102f3b;border-color:#fbfaf7}
+@media(max-width:760px){
+ .top{height:auto;min-height:72px}.links{gap:13px;font-size:9px;letter-spacing:.2px;flex-wrap:wrap}
+ .cf-hero-grid{grid-template-columns:1fr;gap:32px}.course-first-hero{padding:48px 0 35px}
+ .cf-hero-copy h1{font-size:49px;letter-spacing:-2.8px}.cf-hero-visual{height:290px}
+ .cf-proof{margin-top:30px}.cf-section-head,.cf-approach-grid,.cf-journey-inner{grid-template-columns:1fr;gap:22px}
+ .cf-course-grid{grid-template-columns:1fr}.cf-course-tile{min-height:210px}
+ .cf-approach-grid>div:nth-child(2){padding-top:0}.cf-approach-stats{grid-column:auto;grid-template-columns:1fr;gap:0}
+ .cf-approach-stats div{border-right:0;border-bottom:1px solid #d7dfd8;padding:15px 0}
+ .cf-bottom-link{align-items:flex-start;gap:15px;flex-direction:column}
+ .page-hero-card{padding:28px 22px}.design-course-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:430px){.links{gap:8px}.nav{gap:8px}.brand{font-size:12px}.brand img{width:34px;height:34px}.navright{gap:5px}.design-course-grid{grid-template-columns:1fr}}
