@@ -747,3 +747,74 @@ html[data-theme="dark"] .hero,html[data-theme="dark"] .hero.home-hero{background
 html[data-theme="dark"] .principles-strip,html[data-theme="dark"] .intro-section{background:#0f1d2c;border-color:var(--border)}html[data-theme="dark"] .featured-section,html[data-theme="dark"] .section.tint{background:#132438}html[data-theme="dark"] .course,html[data-theme="dark"] .package,html[data-theme="dark"] .panel,html[data-theme="dark"] .stat,html[data-theme="dark"] .lesson,html[data-theme="dark"] .tablewrap{background:#15283c;border-color:#30475e;color:#e8eff7}html[data-theme="dark"] .course p,html[data-theme="dark"] .package p,html[data-theme="dark"] .package ul,html[data-theme="dark"] .muted,html[data-theme="dark"] .sub,html[data-theme="dark"] .crumb{color:#aebed0}
 html[data-theme="dark"] .field label{color:#c6d4e2}html[data-theme="dark"] .field input,html[data-theme="dark"] .field select,html[data-theme="dark"] .field textarea{background:#0e1c2b;color:#eef5fc;border-color:#3a526a}html[data-theme="dark"] .table th{background:#20364c;color:#dbe8f5}html[data-theme="dark"] .table td,html[data-theme="dark"] .table th{border-color:#30475e}html[data-theme="dark"] .course-hero,html[data-theme="dark"] .notice{background:#1b344c;color:#dceafa}html[data-theme="dark"] .tag,html[data-theme="dark"] .level,html[data-theme="dark"] .emoji{background:#203b56;color:#dceafa}html[data-theme="dark"] .banner,html[data-theme="dark"] .footer,html[data-theme="dark"] .site-footer .footer-main{background:#081421;color:#dce8f5}
 html[data-theme="dark"] .final-cta,html[data-theme="dark"] .journey-section,html[data-theme="dark"] .values-section,html[data-theme="dark"] .disciplines-section{background:#101f30;color:#e8eff7}html[data-theme="dark"] .theme-toggle{background:#203b56;color:#f4c86b;border-color:#45617d}html[data-theme="dark"] .featured-course,html[data-theme="dark"] .featured-list,html[data-theme="dark"] .principles-grid>div{border-color:#344b62}html[data-theme="dark"] .featured-course:hover{background:#1a3046}html[data-theme="dark"] .featured-symbol{background:#203b56;color:#e8eff7}html[data-theme="dark"] .hero-baseline{border-color:#30475e;color:#9eb4ca}html[data-theme="dark"] .principles-grid b{color:#e8f1fb}html[data-theme="dark"] .principles-grid small{color:#a7b7c8}html[data-theme="dark"] .intro-visual,html[data-theme="dark"] .curiosity-photo{background:#1b344c;border-color:#30475e}html[data-theme="dark"] .art-stamp{background:#142a40;color:#e8f1fb;border-color:#45617d}html[data-theme="dark"] .art-page{background:#1b344c;border-color:#45617d}html[data-theme="dark"] .art-circle{background:#365776}html[data-theme="dark"] .art-caption,html[data-theme="dark"] .art-index{color:#a9c2db}html[data-theme="dark"] .pill{background:#263e56;color:#dce8f5}html[data-theme="dark"] .pill.approved,html[data-theme="dark"] .pill.active{background:#173d34;color:#a8e2c5}html[data-theme="dark"] .pill.pending{background:#493a1e;color:#f3d28d}html[data-theme="dark"] .pill.rejected,html[data-theme="dark"] .pill.revoked{background:#4a252b;color:#ffc1c6}html[data-theme="dark"] .notice.error{background:#48252c;color:#ffc1c6}html[data-theme="dark"] .notice.success{background:#173d34;color:#a8e2c5}html[data-theme="dark"] .empty{border-color:#3a526a;color:#aebed0}html[data-theme="dark"] .links.open{background:#101e2e}
+
+
+/* DESIGN 5 — consistent modern/minimal system across every application page */
+:root{--radius-card:18px;--radius-control:11px;--page-bg:#f6f8fb;--surface:#fff;--surface-soft:#f1f5fa;--line:#e0e7ef;--brand:#173f66;--brand-hover:#245987;--text-main:#182c42;--text-muted:#687b90}
+html{background:var(--page-bg)}
+body{background:var(--page-bg);color:var(--text-main);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.08px}
+.top{height:76px;background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);box-shadow:0 4px 22px rgba(23,48,75,.035)}
+.shell{max-width:1260px}
+.brand{font-size:16px;letter-spacing:-.45px}
+.brand img{border-radius:13px}
+.links a{font-weight:650}
+.navright{gap:9px}
+.theme-toggle{height:39px;padding:0 13px;border-radius:11px;background:#f1f5fa;border-color:#dce5ef;color:#28435f;font-size:12px;font-weight:750}
+.btn{border-radius:11px;font-weight:750;box-shadow:0 3px 8px rgba(20,57,91,.08)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 7px 16px rgba(20,57,91,.14)}
+.btn.light{background:#fff;border-color:#d9e3ed}
+.page{padding:42px 0 76px;min-height:68vh;background:var(--page-bg)}
+.page>.shell>.crumb{color:#8292a4;font-size:12px;margin-bottom:13px}
+.page-title{font-size:clamp(27px,3.2vw,38px);line-height:1.15;letter-spacing:-1.1px;font-weight:780;margin-bottom:9px}
+.sub{font-size:14px;line-height:1.7;color:var(--text-muted)}
+.course,.package,.panel,.stat,.lesson{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card);box-shadow:0 7px 24px rgba(22,46,75,.045)}
+.panel{padding:clamp(18px,2.4vw,28px)}
+.panel h3{font-size:18px;letter-spacing:-.35px}
+.course{padding:22px;min-height:290px}
+.course h3{font-size:18px;letter-spacing:-.45px}
+.course p,.package p{font-size:13px;line-height:1.7}
+.course-image,.course-detail-image{border-radius:12px}
+.package{padding:27px;gap:15px}
+.package h3{font-size:21px;letter-spacing:-.5px}
+.statgrid{gap:14px}
+.stat{padding:19px}
+.stat b{font-size:29px;letter-spacing:-1px}
+.tabs{gap:8px;border-bottom-color:var(--line)}
+.tab{border-radius:10px 10px 0 0;padding:11px 15px}
+.tab.active{background:#edf4fb;color:#173f66}
+.field{gap:8px}
+.field label{font-size:12px;font-weight:750;color:#435a72}
+.field input,.field select,.field textarea{min-height:46px;border:1px solid #d6e0ea;border-radius:var(--radius-control);padding:12px 14px;background:#fff;transition:border-color .18s,box-shadow .18s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#6e9bc5;box-shadow:0 0 0 4px rgba(69,129,184,.12)}
+.notice{border:1px solid #dce8f4;border-radius:12px;padding:14px 16px}
+.notice.success{border-color:#cde8da}.notice.error{border-color:#f0d4d7}
+.tablewrap{border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 5px 20px rgba(22,46,75,.035)}
+.table{font-size:13px}
+.table th{background:#f4f7fb;color:#53677c;padding:14px}
+.table td{padding:14px}
+.table tr:hover td{background:#f8fafd}
+.pill{border-radius:999px;padding:5px 10px}
+.banner{border-radius:18px;box-shadow:0 12px 30px rgba(16,42,68,.12)}
+.course-hero{border:1px solid #dce7f2;border-radius:18px;padding:28px}
+.lesson{padding:18px}
+.empty{border-radius:16px;background:rgba(255,255,255,.65)}
+.footer{margin-top:0}
+input,select,textarea{accent-color:#245987}
+@media(max-width:850px){.page{padding-top:30px}.panel{padding:19px}.course{padding:18px}}
+@media(max-width:600px){.top{height:68px}.page{padding:26px 0 55px}.page-title{font-size:28px}.theme-toggle{height:35px;padding:0 9px}.navright .btn{border-radius:9px}.panel{padding:16px}.stat{padding:14px}.stat b{font-size:25px}.table th,.table td{padding:11px}}
+/* Dark theme overrides for the shared application surfaces */
+html[data-theme="dark"]{--page-bg:#0c1725;--surface:#142438;--surface-soft:#192d43;--line:#2b4057;--brand:#8dbcf0;--text-main:#e8eff7;--text-muted:#a7b7c8}
+html[data-theme="dark"] body,html[data-theme="dark"] .page{background:var(--page-bg);color:var(--text-main)}
+html[data-theme="dark"] .top{background:rgba(16,30,46,.96);border-color:var(--line)}
+html[data-theme="dark"] .page>.shell>.crumb{color:#9aadc1}
+html[data-theme="dark"] .panel,html[data-theme="dark"] .course,html[data-theme="dark"] .package,html[data-theme="dark"] .stat,html[data-theme="dark"] .lesson,html[data-theme="dark"] .tablewrap{background:var(--surface);border-color:var(--line);color:var(--text-main)}
+html[data-theme="dark"] .field input,html[data-theme="dark"] .field select,html[data-theme="dark"] .field textarea{background:#0d1a29;border-color:#3a526a;color:#edf4fb}
+html[data-theme="dark"] .table th{background:#1d334a;color:#dce8f5}
+html[data-theme="dark"] .table td{border-color:var(--line)}
+html[data-theme="dark"] .table tr:hover td{background:#1a3046}
+html[data-theme="dark"] .tab.active{background:#1c3650;color:#e6f1fb}
+html[data-theme="dark"] .notice{border-color:#344e68}
+html[data-theme="dark"] .empty{background:#142438;border-color:#3a526a}
+html[data-theme="dark"] .course-hero{background:#172d43;border-color:#344e68}
+html[data-theme="dark"] .btn.light{background:#1a3046;color:#e6f1fb;border-color:#3a526a}
+html[data-theme="dark"] .theme-toggle{background:#203b56;color:#f4c86b;border-color:#45617d}
