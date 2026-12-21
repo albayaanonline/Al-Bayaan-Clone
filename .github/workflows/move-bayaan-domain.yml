@@ -1,0 +1,76 @@
+name: Move bayaan.online to Al-Bayaan Clone
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type MOVE-BAYAAN-ONLINE to confirm the domain transfer'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  transfer-domain:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate confirmation and token
+        shell: bash
+        env:
+          CONFIRM: ${{ inputs.confirm }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [[ "$CONFIRM" != "MOVE-BAYAAN-ONLINE" ]]; then
+            echo "Confirmation phrase did not match. No changes made."
+            exit 1
+          fi
+          if [[ -z "${VERCEL_TOKEN:-}" ]]; then
+            echo "Missing GitHub Actions secret VERCEL_TOKEN. No changes made."
+            exit 1
+          fi
+
+      - name: Transfer domain and verify
+        shell: bash
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          TEAM_ID: team_PZWKdEEfXVE5K8E6qL8nfQbK
+          OLD_PROJECT_ID: prj_WET9d0Vd3AGeqoomT38lFf9H4I5d
+          NEW_PROJECT_ID: prj_PX5AExPdMcDXu68VLoYc9ABoVnof
+          DOMAIN: bayaan.online
+        run: |
+          set -euo pipefail
+          api() {
+            local method="$1"
+            local url="$2"
+            shift 2
+            curl --silent --show-error --fail-with-body \
+              -X "$method" "$url" \
+              -H "Authorization: Bearer ${VERCEL_TOKEN}" \
+              -H "Content-Type: application/json" "$@"
+          }
+
+          team_q="?teamId=${TEAM_ID}"
+          old_domains="$(api GET "https://api.vercel.com/v9/projects/${OLD_PROJECT_ID}/domains${team_q}")"
+          new_domains="$(api GET "https://api.vercel.com/v9/projects/${NEW_PROJECT_ID}/domains${team_q}")"
+
+          if echo "$new_domains" | jq -e --arg d "$DOMAIN" '.domains[]? | select(.name == $d)' >/dev/null; then
+            echo "$DOMAIN is already attached to the new project."
+          else
+            if echo "$old_domains" | jq -e --arg d "$DOMAIN" '.domains[]? | select(.name == $d)' >/dev/null; then
+              echo "Removing $DOMAIN from the old project..."
+              api DELETE "https://api.vercel.com/v9/projects/${OLD_PROJECT_ID}/domains/${DOMAIN}${team_q}" >/dev/null
+            else
+              echo "Domain is not attached to the expected old project. Refusing to change anything."
+              exit 1
+            fi
+
+            echo "Adding $DOMAIN to the new project..."
+            api POST "https://api.vercel.com/v10/projects/${NEW_PROJECT_ID}/domains${team_q}" \
+              --data '{"name":"bayaan.online"}' >/dev/null
+          fi
+
+          final_domains="$(api GET "https://api.vercel.com/v9/projects/${NEW_PROJECT_ID}/domains${team_q}")"
+          echo "$final_domains" | jq -e --arg d "$DOMAIN" '.domains[]? | select(.name == $d)' >/dev/null
+          echo "Verified: $DOMAIN is attached to the new Al-Bayaan Clone project."
