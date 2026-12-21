@@ -3,96 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#162E4B">
-<meta name="description" content="Diiwaangelinta ardayda Al-Bayaan College.">
-<meta name="robots" content="noindex, nofollow">
-<link rel="canonical" href="https://al-bayaan-clone.vercel.app/register.html">
+<meta name="robots" content="noindex,nofollow">
 <title>Diiwaangelinta Ardayga | Al-Bayaan College</title>
-<link rel="icon" type="image/png" href="al%20bayaan%20logo.png">
-<link rel="stylesheet" href="styles.css?v=20261220-registration4">
-<style>
-.registration-wrap{max-width:620px;margin:38px auto;padding:0 16px 55px}
-.registration-card{background:#fff;border:1px solid #dce4ed;border-radius:18px;padding:clamp(20px,5vw,34px);box-shadow:0 12px 34px rgba(22,46,75,.08)}
-.registration-card h1{font-size:clamp(25px,5vw,34px);margin:0 0 10px;color:#162e4b}
-.registration-card .intro{color:#64748b;line-height:1.7;margin:0 0 24px}
-.registration-card label{display:block;font-weight:600;margin:16px 0 7px;color:#23364c}
-.registration-card input,.registration-card select{box-sizing:border-box;width:100%;min-height:48px;padding:12px 13px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;font:inherit;color:#172b43}
-.registration-card input:focus,.registration-card select:focus{outline:2px solid #8db7df;border-color:#376b9c}
-.registration-submit{width:100%;margin-top:22px;min-height:50px;border:0;border-radius:10px;background:#16864b;color:white;font-weight:700;font-size:16px;cursor:pointer}
-.registration-note{font-size:13px;line-height:1.65;color:#64748b;margin:16px 0 0}
-.registration-back{display:inline-block;margin:0 0 18px;color:#315c85;text-decoration:none;font-weight:600}
-</style>
+<script>location.replace("login.html#register");</script>
 </head>
-<body>
-<header class="top"><div class="shell nav">
-<a class="brand" href="index.html" aria-label="Al-Bayaan College home"><img src="al%20bayaan%20logo.png" alt="Al-Bayaan College logo"><span>Al-Bayaan College</span></a>
-<nav id="links" class="links" aria-label="Main navigation"><a href="index.html">Hoyga</a><a href="courses.html">Koorsooyinka</a><a href="packages.html">Xirmooyinka</a><a href="login.html">Soo gal</a></nav>
-</div></header>
-<main class="registration-wrap">
-<a class="registration-back" href="courses.html">← Ku noqo koorsooyinka</a>
-<section class="registration-card">
-<h1>Diiwaangelinta Ardayga</h1>
-<p class="intro">Buuxi xogta hoose. Marka aad dirto, WhatsApp-ka Al-Bayaan ayaa furmaya iyadoo fariinta codsigaagu diyaar tahay.</p>
-<form id="registrationForm" novalidate>
-<label for="studentName">Magaca oo buuxa</label>
-<input id="studentName" name="name" type="text" autocomplete="name" required minlength="2" maxlength="100" placeholder="Geli magacaaga">
-<label for="studentEmail">Gmail / Email</label>
-<input id="studentEmail" name="email" type="email" autocomplete="email" required maxlength="150" placeholder="example@gmail.com">
-<label for="studentCourse">Dooro koorsada</label>
-<select id="studentCourse" name="course" required>
-<option value="">-- Dooro koorso --</option>
-<option>English for Beginners</option>
-<option>Intermediate English</option>
-<option>Advanced English Mastery</option>
-<option>Arabic for Beginners</option>
-<option>Intermediate Arabic</option>
-<option>Mathematics – School Level</option>
-<option>General Science – School Level</option>
-<option>Physics – Secondary School</option>
-<option>Chemistry – Secondary School</option>
-<option>Biology – Secondary School</option>
-<option>Geography – Secondary School</option>
-<option>History – Secondary School</option>
-<option>Somali Language – Primary & Secondary</option>
-<option>Islamic Studies – School Level</option>
-<option>Computer Science – University Level</option>
-<option>Islamic Studies – University Level</option>
-</select>
-<button class="registration-submit" id="prepareWhatsapp" type="button">U dir codsiga WhatsApp</button>
-<p class="registration-note">Marka WhatsApp furmo, riix Send si codsigaagu noogu soo gaaro. Ha gelin password ama xog sir ah.</p>
-</form>
-</section>
-</main>
-<script>
-(function () {
-  const button = document.getElementById("prepareWhatsapp");
-  const nameField = document.getElementById("studentName");
-  const emailField = document.getElementById("studentEmail");
-  const courseField = document.getElementById("studentCourse");
-
-  button.addEventListener("click", function (event) {
-    event.preventDefault();
-    if (!nameField.value.trim()) { nameField.focus(); nameField.reportValidity(); return; }
-    if (!emailField.value.trim() || !emailField.checkValidity()) { emailField.focus(); emailField.reportValidity(); return; }
-    if (!courseField.value) { courseField.focus(); courseField.reportValidity(); return; }
-
-    const message = [
-      "ASC Al-Bayaan College. Waxaan rabaa inaan iska diiwaangeliyo koorsada.",
-      "",
-      "Magaca: " + nameField.value.trim(),
-      "Gmail: " + emailField.value.trim(),
-      "Koorsada: " + courseField.value,
-      "",
-      "Fadlan ii xaqiiji diiwaangelintayda."
-    ].join("\n");
-
-    // Use WhatsApp's universal HTTPS link so Android browsers can hand off
-    // to the installed app, or fall back to WhatsApp Web if the app is absent.
-    const whatsappUrl = "https://wa.me/252656042512?text=" + encodeURIComponent(message);
-    const opened = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-    if (!opened) window.location.assign(whatsappUrl);
-  });
-})();
-</script>
-</body>
+<body><p>Waxaa laguu wareejinayaa bogga diiwaangelinta Al-Bayaan… <a href="login.html#register">Riix halkan</a>.</p></body>
 </html>
