@@ -1,6 +1,6 @@
 {
-  "buildCommand": "echo Static HTML deployment",
-  "outputDirectory": "artifacts/al-bayaan-college/public",
+  "buildCommand": "mkdir -p public && cp -R artifacts/al-bayaan-college/public/. public/",
+  "outputDirectory": "public",
   "installCommand": "echo Skipping dependency installation",
   "cleanUrls": false,
   "trailingSlash": false,
