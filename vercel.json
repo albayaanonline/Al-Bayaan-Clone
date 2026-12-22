@@ -1,5 +1,5 @@
 {
-  "buildCommand": "mkdir -p public && cp -R artifacts/al-bayaan-college/public/. public/",
+  "buildCommand": "mkdir -p public && cp -R artifacts/al-bayaan-college/public/. public/ && test -s public/index.html && test -s public/admin.html && test -s public/app.js && test -s public/styles.css",
   "outputDirectory": "public",
   "installCommand": "echo Skipping dependency installation",
   "cleanUrls": false,
