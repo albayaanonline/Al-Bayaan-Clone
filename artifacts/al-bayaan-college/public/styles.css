@@ -1181,3 +1181,17 @@ html[data-theme="dark"] .payment-provider,html[data-theme="dark"] .payment-copy-
 html[data-theme="dark"] .payment-copy-btn:hover,html[data-theme="dark"] .payment-copy-btn.is-copied{background:#7568df;color:#fff}
 @media(max-width:850px){.payment-number-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.payment-page-intro{padding:23px 20px}.payment-number-grid{grid-template-columns:1fr}.payment-number-card{padding:20px}.payment-next-step{align-items:flex-start;flex-direction:column;padding:23px}.payment-next-step .btn{width:100%;text-align:center}.payment-number-value{font-size:22px}}
+
+
+/* Homepage and selectable checkout payment methods */
+.payment-home-section{background:linear-gradient(180deg,#f7f8ff 0%,#fff 100%)}
+.payment-home-section .payment-number-grid{margin-top:8px}
+.payment-use-btn{display:block;width:100%;margin-top:9px;min-height:40px;border:1px solid #d9dcf4;border-radius:11px;background:#fff;color:#263d66;font-size:12px;font-weight:800;cursor:pointer;transition:all .18s ease}
+.payment-use-btn:hover,.payment-use-btn.is-selected{background:#172b4d;border-color:#172b4d;color:#fff}
+.payment-number-card.is-selectable{cursor:default}
+.payment-number-card.is-selectable .payment-number-value{letter-spacing:.1px}
+.payment-copy-btn:focus-visible,.payment-use-btn:focus-visible{outline:3px solid rgba(91,75,219,.28);outline-offset:3px}
+html[data-theme="dark"] .payment-home-section{background:linear-gradient(180deg,#111b2c 0%,#101827 100%)}
+html[data-theme="dark"] .payment-use-btn{background:#1d2b42;border-color:#344761;color:#e5eaf5}
+html[data-theme="dark"] .payment-use-btn:hover,html[data-theme="dark"] .payment-use-btn.is-selected{background:#7568df;border-color:#7568df;color:#fff}
+@media(max-width:560px){.payment-home-section .section-head{align-items:flex-start;flex-direction:column}.payment-home-section .section-head>.btn{width:100%;text-align:center}}
