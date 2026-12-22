@@ -1081,3 +1081,68 @@ html[data-theme="dark"] .notice,html[data-theme="dark"] .empty,html[data-theme="
 html[data-theme="dark"] table,html[data-theme="dark"] th,html[data-theme="dark"] td{color:#e8f0f8!important;border-color:#344d63!important}
 html[data-theme="dark"] .footer-sky{filter:brightness(.42) saturate(.7)}
 @media(max-width:760px){.design-course-image-wrap{height:190px}.cf-hero-visual{border-radius:18px}.cf-course-tile{min-height:225px}}
+
+
+/* Design 5 — unified visual refinement across public, student and admin pages.
+   Presentation only: no layout scripts, forms, routes, or data behavior changed. */
+:root{
+ --navy:#172B4D;--action:#5B4BDB;--accent:#F17B68;
+ --pale:#F0F0FF;--soft:#F7F8FC;--white:#FFFFFF;--grey:#F4F5FA;
+ --ink:#17243B;--muted:#68758B;--border:#E3E7F0;
+ --shadow:0 14px 38px rgba(25,35,70,.075);
+}
+html{scroll-behavior:smooth}
+body{background:#F8F9FD;color:var(--ink);-webkit-font-smoothing:antialiased}
+a{transition:color .2s ease,background .2s ease,border-color .2s ease,transform .2s ease}
+button,.btn{transition:all .2s ease}
+.btn,button.btn{border-radius:12px;font-weight:700;letter-spacing:.01em;box-shadow:0 5px 14px rgba(91,75,219,.12)}
+.btn:hover,button.btn:hover{transform:translateY(-1px)}
+.panel,.card,.course,.package,.admin-card,.page-hero-card,.auth-card,.form-card{
+ border-radius:20px;
+}
+.page{padding-top:34px;padding-bottom:64px}
+.page-hero-card{border:1px solid rgba(91,75,219,.12);box-shadow:var(--shadow)}
+.page-title{letter-spacing:-.035em}
+.page-content{margin-top:26px}
+.design-course-card,.course{overflow:hidden;border:1px solid var(--border);box-shadow:0 8px 26px rgba(23,36,59,.055)}
+.design-course-card:hover,.course:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(23,36,59,.10)}
+.design-course-image-wrap{overflow:hidden}
+.design-course-image{transition:transform .45s ease}
+.design-course-card:hover .design-course-image{transform:scale(1.035)}
+.design-course-body{padding:22px}
+.design-course-bottom{border-top:1px solid var(--border);padding-top:16px}
+.price{color:var(--action);font-weight:800}
+input,select,textarea{border-radius:11px!important}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(91,75,219,.13)!important;border-color:#8C82EC!important}
+table{border-collapse:separate;border-spacing:0}
+.tablewrap{border:1px solid var(--border);border-radius:16px;overflow:auto}
+th{font-weight:750}
+.site-footer{margin-top:64px}
+.navright a,.navright button{border-radius:10px}
+.theme-toggle{border:1px solid var(--border);background:var(--white);color:var(--ink);padding:9px 13px;border-radius:11px;font-weight:650}
+:focus-visible{outline:3px solid rgba(91,75,219,.55);outline-offset:3px}
+html[data-theme="dark"]{
+ --navy:#E9EEFF;--action:#A69BFF;--accent:#FF9B8B;
+ --pale:#262743;--soft:#172033;--white:#111A2B;--grey:#172235;
+ --ink:#EDF1FA;--muted:#AAB6CB;--border:#2A3851;
+ --shadow:0 18px 42px rgba(0,0,0,.24);
+}
+html[data-theme="dark"] body{background:#0D1625;color:var(--ink)}
+html[data-theme="dark"] .page-hero-card,html[data-theme="dark"] .design-course-card,
+html[data-theme="dark"] .course,html[data-theme="dark"] .package,
+html[data-theme="dark"] .panel,html[data-theme="dark"] .admin-card{
+ background:#131F32;border-color:#2B3B55;box-shadow:var(--shadow)
+}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{
+ background:#101B2C;color:#EDF1FA;border-color:#34445F
+}
+html[data-theme="dark"] .theme-toggle{background:#17243A;color:#EDF1FA;border-color:#34445F}
+@media(max-width:760px){
+ .page{padding-top:20px;padding-bottom:42px}
+ .page-hero-card{border-radius:17px}
+ .design-course-body{padding:17px}
+ .page-content{margin-top:18px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
