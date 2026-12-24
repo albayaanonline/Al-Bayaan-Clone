@@ -7,11 +7,11 @@
 <h3 align="center">Learning with purpose. Growing through knowledge.</h3>
 
 <p align="center">
-  An online learning platform designed to help students discover courses, access learning materials, practise lessons, and track their learning journey.
+  An online learning platform designed to help students discover courses, access learning materials, practise lessons, and follow their learning journey.
 </p>
 
 <p align="center">
-  <a href="https://bayaan.online"><strong>Visit website</strong></a>
+  <a href="https://bayaan.online"><strong>Visit the live website</strong></a>
   ·
   <a href="https://github.com/albayaanonline/Al-Bayaan-Clone/issues">Report an issue</a>
 </p>
@@ -20,19 +20,18 @@
 
 ## About the project
 
-**Al-Bayaan College** is an education-focused web platform built around a student learning journey. The project brings course discovery, student access, lesson learning, and practice tools into one experience.
+**Al-Bayaan College** is an education-focused web platform that brings course discovery, student access, lessons, and practice tools into one experience.
 
-### Highlights
+### Features
 
 - **Course catalogue** — browse available learning programmes.
 - **Student accounts** — sign-in and student-specific pages.
 - **Learning area** — access lessons and course materials.
 - **Practice space** — text-based practice and audio-practice workflows.
-- **Course access flow** — organize student access to learning content.
-- **Responsive interface** — designed for desktop and mobile screens.
+- **Responsive design** — designed for desktop and mobile screens.
 - **Online deployment** — hosted through Vercel.
 
-## Tech stack
+## Technology
 
 | Area | Technology |
 | --- | --- |
@@ -40,7 +39,7 @@
 | Authentication and data | Supabase |
 | File storage | Supabase Storage |
 | Hosting and deployment | Vercel |
-| Source control | Git and GitHub |
+| Version control | Git and GitHub |
 
 ## Project structure
 
@@ -58,30 +57,28 @@ artifacts/
         └── catalog.js
 ```
 
-## Getting started
+## Run locally
 
-This repository is organized as a workspace. To work on the Al-Bayaan College public site:
-
-1. Clone the repository.
+1. Clone this repository:
    ```bash
    git clone https://github.com/albayaanonline/Al-Bayaan-Clone.git
    cd Al-Bayaan-Clone
    ```
-2. Open `artifacts/al-bayaan-college/public/index.html` in your development environment, or run the repository's configured workspace workflow.
-3. Configure the required Supabase project settings using the project's configuration approach. **Never commit private service-role keys or other secrets.**
+2. Open `artifacts/al-bayaan-college/public/index.html` in your development environment, or use the repository's configured workspace workflow.
+3. Configure any required Supabase settings using the project's existing configuration approach.
 
-> The root workspace uses pnpm. Review the repository scripts before running workspace-level build or type-check commands.
+> **Security:** Never commit Supabase service-role keys, access tokens, passwords, or other private secrets. Use environment variables or the appropriate secret-management settings.
 
-## Developer
+## Maintainer
 
-**Abdi Maalik Hasan Mohamed**  
+**Abdi Maalik Developer**  
 GitHub: [@albayaanonline](https://github.com/albayaanonline)
 
-I build digital learning experiences and web applications, with a focus on practical tools that make learning more accessible.
+I build web applications and digital learning experiences with a focus on practical, user-friendly solutions.
 
-## Feedback and contributions
+## Feedback
 
-Suggestions, bug reports, and improvement ideas are welcome. Please open an issue with clear reproduction steps and screenshots when relevant.
+Found a problem or have an idea? [Open an issue](https://github.com/albayaanonline/Al-Bayaan-Clone/issues) and include useful details or screenshots.
 
 ---
 
