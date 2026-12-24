@@ -1202,3 +1202,17 @@ html[data-theme="dark"] .theme-toggle{background:#17243A;color:#EDF1FA;border-co
 .is-course-locked{opacity:.78;background:#f8fafc}
 .course-locked-button{cursor:not-allowed;opacity:.85}
 @media(max-width:600px){.course-quiz-options{grid-template-columns:1fr}.lesson-completion-row{align-items:stretch}.lesson-completion-row .btn{width:100%}.course-quiz-top{align-items:flex-start}}
+
+
+/* Lesson explanations and practical exercises */
+.student-lesson-description{display:grid;gap:14px;margin:14px 0 18px;color:var(--text,#334155);line-height:1.85}
+.lesson-content-section{padding:14px 16px;border-radius:10px;background:var(--surface-soft,#f7f9fc);border:1px solid var(--border,#e2e8f0)}
+.lesson-content-section h4{margin:0 0 6px;color:var(--navy,#162e4b);font-size:13px;letter-spacing:.045em}
+.lesson-content-section p,.lesson-exercise-card p{margin:0;line-height:1.85;white-space:normal}
+.lesson-exercise-card{margin:16px 0;padding:18px;border:1px solid #cfe5d9;border-left:4px solid #23835c;border-radius:12px;background:linear-gradient(135deg,#f1faf5,#fff);color:#243b32}
+.lesson-exercise-title{display:flex;align-items:center;gap:11px;margin-bottom:10px}
+.lesson-exercise-title>span{font-size:23px}
+.lesson-exercise-title .eyebrow{font-size:10px;color:#287653;font-weight:800;letter-spacing:.08em}
+.lesson-exercise-title h4{margin:3px 0 0;color:#173f2d;font-size:16px}
+.lesson-exercise-hint{margin-top:12px!important;padding-top:10px;border-top:1px solid #d8e9df;color:#4b6b5c;font-size:12px}
+@media(max-width:600px){.lesson-exercise-card{padding:15px}.lesson-content-section{padding:12px}}
