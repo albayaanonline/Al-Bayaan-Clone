@@ -155,6 +155,15 @@ async function dashboard(){
    const local=new Map(courses.map(c=>[c.id,c])),remote=new Map((dbCourses||[]).map(c=>[c.id,c]));
    grantedCourses=courseIds.map(id=>({...local.get(id),...remote.get(id)})).filter(c=>c.id&&c.slug);
   }
+  const {data:completionRows,error:completionError}=await sb.from("student_course_completions").select("course_id,quiz_score,completed_at").eq("student_id",session.user.id);
+  if(completionError)throw completionError;
+  const completedCourseMap=new Map((completionRows||[]).map(item=>[item.course_id,item]));
+  const sortedGrantedCourses=[...grantedCourses].sort((a,b)=>Number(a.display_order||0)-Number(b.display_order||0));
+  const courseCardsHtml=sortedGrantedCourses.map((c,index)=>{
+   const completed=completedCourseMap.get(c.id),previous=index>0?sortedGrantedCourses[index-1]:null,locked=!!(previous&&!completedCourseMap.has(previous.id));
+   const action=locked?'<span class="btn light course-locked-button" aria-disabled="true">🔒 Dhammaystir koorsadii hore</span>':'<a class="btn" href="learning.html#learn/'+encodeURIComponent(c.slug)+'">'+(completed?'Dib u eeg koorsada':'Fur koorsada')+'</a>';
+   return '<article class="student-course-card '+(locked?'is-course-locked':'')+'"><div class="student-course-card-top"><span class="eyebrow">'+esc(c.subject||"AL-BAYAAN COURSE")+'</span><span class="pill '+(completed?'active':locked?'pending':'paid')+'">'+(completed?'Dhammaystiran':locked?'Xiran':'La furay')+'</span></div><h3>'+esc(c.title)+'</h3><p class="muted">'+esc(locked?'Koorsadan waxay furmaysaa marka aad dhammaystirto: '+previous.title:(completed?'Waad dhammaystirtay koorsadan. Dhibcaha leyliska: '+completed.quiz_score+'%.':(c.description||"Casharrada koorsada ayaa diyaar kuu ah.")))+'</p><div class="student-course-meta"><span>'+esc(c.level||"Course")+'</span><span>'+Number(c.lesson_count||0)+' cashar</span></div>'+action+'</article>';
+  }).join("");
   studentAnnouncementsCache=[];
   studentAnnouncementReadIds=new Set();
   try{
@@ -171,7 +180,7 @@ async function dashboard(){
   return shell("My learning","Welcome back, "+esc(profile?.full_name||session.user.user_metadata?.full_name||session.user.user_metadata?.name||profile?.username||"Student")+".",
    '<section class="panel student-profile-summary" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px"><div style="width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--brand-soft,#e8f4ee);color:var(--brand,#176b4d);font-size:20px;font-weight:700" aria-hidden="true">'+esc(String(profile?.full_name||session.user.user_metadata?.full_name||session.user.user_metadata?.name||profile?.username||"A").trim().slice(0,1).toUpperCase())+'</div><div style="flex:1;min-width:180px"><span class="eyebrow">ARDAYGA AL-BAYAAN</span><h3 style="margin:4px 0">'+esc(profile?.full_name||session.user.user_metadata?.full_name||session.user.user_metadata?.name||profile?.username||"Arday")+'</h3><p class="muted" style="margin:0">'+esc(profile?.email||session.user.email||"")+'</p></div><span class="pill paid">Akoon firfircoon</span></section>'+'<div class="student-dashboard-notification-anchor"><div class="student-notification-wrap" id="studentNotifications"><button type="button" class="student-notification-bell" id="studentNotificationBell" aria-label="Open notifications" aria-haspopup="dialog" aria-controls="studentNotificationPanel" aria-expanded="false" title="Notifications"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><span class="student-notification-count" id="studentNotificationCount" '+(unreadCount?"":'hidden')+'>'+unreadCount+'</span></button><div class="student-notification-panel" id="studentNotificationPanel" role="dialog" aria-label="Notifications" hidden><div class="student-notification-panel-head"><strong>Notifications</strong><div class="student-notification-panel-head-actions"><span>'+studentAnnouncementsCache.length+'</span><button type="button" class="student-notification-close" id="studentNotificationClose" aria-label="Close notifications">×</button></div></div><div class="student-notification-panel-body" id="studentNotificationPanelBody"></div></div></div></div>'+
    '<div class="student-learning-summary"><div><span class="eyebrow">YOUR LEARNING LIBRARY</span><h2>Courses you own</h2><p class="muted">Your granted courses and their learning materials are collected here.</p></div><div class="student-summary-actions"><div class="student-course-count"><strong>'+courseIds.length+'</strong><span>Paid courses</span></div></div></div>' +
-   (grantedCourses.length?'<div class="student-learning-grid">'+grantedCourses.map(c=>'<article class="student-course-card"><div class="student-course-card-top"><span class="eyebrow">'+esc(c.subject||"AL-BAYAAN COURSE")+'</span><span class="pill paid">Paid</span></div><h3>'+esc(c.title)+'</h3><p class="muted">'+esc(c.description||"Your course materials are ready.")+'</p><div class="student-course-meta"><span>'+esc(c.level||"Course")+'</span><span>'+Number(c.lesson_count||0)+' lessons</span></div><a class="btn" href="learning.html#learn/'+encodeURIComponent(c.slug)+'">Open course</a></article>').join("")+'</div>':'<div class="panel student-empty"><h3>Your courses will appear here</h3><p class="muted">There are no active course grants on your account yet. Once the college grants a course, it will appear here with a Paid label.</p></div>')
+   (courseCardsHtml?'<div class="student-learning-grid">'+courseCardsHtml+'</div>':'<div class="panel student-empty"><h3>Your courses will appear here</h3><p class="muted">There are no active course grants on your account yet. Once the college grants a course, it will appear here with a Paid label.</p></div>')
   );
  }catch(error){console.error("Student dashboard load failed",error);return shell("Student dashboard unavailable","Your sign-in is still active.",msg(error?.message||"Your granted courses could not be loaded. Please retry.","error")+'<a class="btn small" href="dashboard.html" style="margin-top:14px">Try again</a>')}
 }
@@ -220,18 +229,69 @@ async function learn(slug){
  if(courseError)throw courseError;
  if(dbCourse)course={...(course||{}),...dbCourse};
  if(!course)return shell("Course not found","",'<a class="btn" href="dashboard.html">Dashboard</a>');
- const {data:access,error:accessError}=await sb.from("course_entitlements").select("id").eq("student_id",session.user.id).eq("course_id",course.id).eq("status","active").or("expires_at.is.null,expires_at.gt."+new Date().toISOString()).limit(1);
+ const now=new Date().toISOString();
+ const {data:accessRows,error:accessError}=await sb.from("course_entitlements").select("course_id,status,expires_at").eq("student_id",session.user.id).eq("status","active").or("expires_at.is.null,expires_at.gt."+now);
  if(accessError)throw accessError;
- if(profile?.role!=="admin"&&!access?.length)return shell("Course access required","You do not currently have approved access to this course.",'<a class="btn" href="dashboard.html">Back to dashboard</a>');
+ const ownedIds=[...new Set((accessRows||[]).map(x=>x.course_id))];
+ const hasAccess=ownedIds.includes(course.id);
+ if(profile?.role!=="admin"&&!hasAccess)return shell("Course access required","You do not currently have approved access to this course.",'<a class="btn" href="dashboard.html">Back to dashboard</a>');
+ const {data:ownedCourses,error:ownedCoursesError}=ownedIds.length?await sb.from("courses").select("id,slug,title,display_order,created_at").in("id",ownedIds).eq("is_published",true).order("display_order"): {data:[],error:null};
+ if(ownedCoursesError)throw ownedCoursesError;
+ const sequence=(ownedCourses||[]).sort((a,b)=>Number(a.display_order||0)-Number(b.display_order||0)||String(a.created_at||"").localeCompare(String(b.created_at||"")));
+ const currentIndex=sequence.findIndex(x=>x.id===course.id);
+ const previous=currentIndex>0?sequence[currentIndex-1]:null;
+ const {data:completionRows,error:completionError}=await sb.from("student_course_completions").select("course_id,quiz_score,completed_at").eq("student_id",session.user.id);
+ if(completionError)throw completionError;
+ const completedCourses=new Map((completionRows||[]).map(x=>[x.course_id,x]));
+ if(profile?.role!=="admin"&&previous&&!completedCourses.has(previous.id))return shell("Course locked","Fadlan marka hore dhammaystir koorsada kaa horraysa, kuna gudub imtixaankeeda.",'<div class="course-lock-card"><div class="course-lock-icon">🔒</div><h2>'+esc(previous.title)+'</h2><p>Koorsadan waa inay dhammaystirtaa ka hor inta aan koorsadan la furin.</p><a class="btn" href="learning.html#learn/'+encodeURIComponent(previous.slug)+'">Ku noqo koorsadii hore</a></div><a class="text-link" href="dashboard.html">Ku laabo dashboard-ka</a>');
  const {data:lessons,error:lessonError}=await sb.from("lessons")
   .select("id,title,description,video_url,display_order,is_published,course_materials!course_materials_lesson_id_fkey(id,title,file_path,file_type,material_url)")
   .eq("course_id",course.id).eq("is_published",true).order("display_order");
  if(lessonError)throw lessonError;
- const lessonHtml=(lessons||[]).map(lesson=>'<article class="student-lesson"><div class="student-lesson-heading"><h3>'+esc(lesson.title)+'</h3></div>'+(lesson.video_url?'<iframe class="video" src="'+esc(youtubeEmbed(lesson.video_url))+'" title="'+esc(lesson.title)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>':"")+
-  ((lesson.course_materials||[]).length?'<div class="student-lesson-materials">'+lesson.course_materials.map(courseMaterialMarkup).join("")+'</div>' :"".trim())+'</article>').join("");
+ const {data:progressRows,error:progressError}=await sb.from("student_lesson_progress").select("lesson_id,completed_at").eq("student_id",session.user.id).eq("course_id",course.id);
+ if(progressError)throw progressError;
+ const completedLessons=new Set((progressRows||[]).map(x=>x.lesson_id));
+ const courseCompletion=completedCourses.get(course.id);
+ const lessonHtml=(lessons||[]).map((lesson,index)=>'<article class="student-lesson"><div class="student-lesson-heading"><span class="lesson-step">'+String(index+1).padStart(2,"0")+'</span><h3>'+esc(lesson.title)+'</h3></div>'+(lesson.video_url?'<iframe class="video" src="'+esc(youtubeEmbed(lesson.video_url))+'" title="'+esc(lesson.title)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>':'<p class="muted">Muuqaalkan weli lama darin.</p>')+((lesson.course_materials||[]).length?'<div class="student-lesson-materials">'+lesson.course_materials.map(courseMaterialMarkup).join("")+'</div>':'')+'<div class="lesson-completion-row"><span class="lesson-completion-state">'+(completedLessons.has(lesson.id)?'✓ Casharkan waa la dhammaystiray':'Markaad casharka barato, calaamadee inuu dhammaaday.')+'</span><button type="button" class="btn small lesson-complete-btn" data-lesson-id="'+lesson.id+'" data-completed="'+(completedLessons.has(lesson.id)?"true":"false")+'" '+(completedLessons.has(lesson.id)?"disabled":"")+'>'+(completedLessons.has(lesson.id)?"✓ Waa dhammaaday":"Casharka waan dhammaystiray")+'</button></div></article>').join("");
+ let quizMarkup="";
+ if(courseCompletion){
+  quizMarkup='<section class="course-completion-card" id="courseQuizPanel"><div class="course-completion-icon">🏆</div><span class="eyebrow">KOORSADA WAA LA DHAMMAYSTIRAY</span><h2>Hambalyo!</h2><p>Waxaad koorsadan ku gudubtay imtixaanka adigoo helay '+Number(courseCompletion.quiz_score||0)+'%.</p><a class="btn" href="dashboard.html">Ku noqo koorsooyinka</a></section>';
+ }else if(lessons?.length&&completedLessons.size===lessons.length){
+  const {data:quizData,error:quizError}=await sb.rpc("get_course_quiz",{p_course_id:course.id});
+  if(!quizError)quizMarkup=courseQuizMarkup(quizData,course.id);
+  else quizMarkup='<section class="course-quiz-card" id="courseQuizPanel"><h2>Leyliska dhammaadka</h2><p class="muted">'+esc(quizError.message||"Leyliska hadda lama soo rari karin.")+'</p><button class="btn small" id="retryCourseQuiz" type="button">Mar kale isku day</button></section>';
+ }
+ const total=lessons?.length||0,done=completedLessons.size;
  return shell("Learning page",esc(course.title),
-  '<div class="course-hero"><div><span class="pill paid">Paid access</span><h2>'+esc(course.title)+'</h2></div><a class="btn light" href="dashboard.html">Back to my courses</a></div>'+
-  '<div id="learnContent" class="student-lesson-list">'+(lessonHtml||'<div class="empty">The college has not published lessons for this course yet.</div>')+'</div>');
+  '<div class="course-hero"><div><span class="pill paid">Paid access</span><h2>'+esc(course.title)+'</h2><p class="muted course-progress-caption">'+done+' / '+total+' cashar ayaa la dhammaystiray</p><div class="course-progress-track"><span style="width:'+(total?Math.round(done/total*100):0)+'%"></span></div></div><a class="btn light" href="dashboard.html">Back to my courses</a></div>'+
+  '<div id="learnContent" class="student-lesson-list" data-course-id="'+course.id+'" data-total-lessons="'+total+'">'+(lessonHtml||'<div class="empty">The college has not published lessons for this course yet.</div>')+quizMarkup+'</div>');
+}
+function courseQuizMarkup(quiz,courseId){
+ if(quiz?.completed)return '<section class="course-completion-card" id="courseQuizPanel"><div class="course-completion-icon">🏆</div><span class="eyebrow">KOORSADA WAA LA DHAMMAYSTIRAY</span><h2>Hambalyo!</h2><p>Waxaad horay u dhammaysay koorsadan.</p><a class="btn" href="dashboard.html">Ku noqo koorsooyinka</a></section>';
+ const questions=Array.isArray(quiz?.questions)?quiz.questions:[];
+ if(!questions.length)return '<section class="course-quiz-card" id="courseQuizPanel"><h2>Leyliska dhammaadka</h2><p class="muted">Su’aalaha leyliska weli lama diyaarin. Fadlan la xiriir maamulka.</p></section>';
+ return '<section class="course-quiz-card" id="courseQuizPanel"><div class="course-quiz-top"><span class="eyebrow">TALLAABADA UGU DAMBAYSA</span><span class="quiz-pass-mark">75% si aad u gudubto</span></div><h2>Leyliska dhammaadka koorsada</h2><p class="muted">Ka jawaab su’aalaha hoose. Waxaad u baahan tahay ugu yaraan 75% si koorsada loo dhammaystiro loona furo koorsada xigta.</p><form id="courseQuizForm" data-course-id="'+courseId+'">'+questions.map((q,i)=>'<fieldset class="course-quiz-question"><legend><span>'+(i+1)+'.</span> '+esc(q.question)+'</legend><div class="course-quiz-options">'+q.options.map((option,j)=>'<label><input type="radio" name="'+q.id+'" value="'+j+'" required><span>'+esc(option)+'</span></label>').join("")+'</div></fieldset>').join("")+'<button class="btn" type="submit">Gudbi leyliska</button><div id="courseQuizMessage" aria-live="polite"></div></form></section>';
+}
+async function loadCourseQuizPanel(courseId){
+ const content=$("#learnContent");if(!content||$("#courseQuizPanel"))return;
+ const {data,error}=await sb.rpc("get_course_quiz",{p_course_id:courseId});
+ if(error){content.insertAdjacentHTML("beforeend",'<section class="course-quiz-card" id="courseQuizPanel"><h2>Leyliska dhammaadka</h2><p class="muted">'+esc(error.message||"Leyliska lama soo rari karin.")+'</p><button class="btn small" id="retryCourseQuiz" type="button">Mar kale isku day</button></section>');bindCourseQuiz();return}
+ content.insertAdjacentHTML("beforeend",courseQuizMarkup(data,courseId));bindCourseQuiz();
+}
+function bindCourseQuiz(){
+ const retry=$("#retryCourseQuiz");if(retry)retry.onclick=()=>{const panel=$("#courseQuizPanel");if(panel)panel.remove();loadCourseQuizPanel($("#learnContent")?.dataset.courseId)};
+ const form=$("#courseQuizForm");if(!form)return;
+ form.onsubmit=async event=>{
+  event.preventDefault();const button=form.querySelector('button[type="submit"]');if(button){button.disabled=true;button.textContent="Waa la hubinayaa…"}
+  const answers={};for(const field of form.querySelectorAll('input[type="radio"]:checked'))answers[field.name]=Number(field.value);
+  try{
+   const {data,error}=await sb.rpc("submit_course_quiz",{p_course_id:form.dataset.courseId,p_answers:answers});
+   if(error)throw error;
+   const message=$("#courseQuizMessage");
+   if(data?.passed){form.innerHTML='<div class="course-quiz-result success"><div class="course-completion-icon">🎉</div><h3>Waad gudubtay!</h3><p>Waxaad heshay '+data.score+'%. Koorsadan hadda waa la dhammaystiray, koorsada xigtana waa la furi karaa.</p><a class="btn" href="dashboard.html">Fur dashboard-ka</a></div>'}
+   else{if(message)message.innerHTML='<div class="notice error">Waxaad heshay '+Number(data?.score||0)+'%. Waxaa loo baahan yahay 75%. Dib u eeg casharrada kadibna mar kale isku day.</div>';if(button){button.disabled=false;button.textContent="Mar kale gudbi"}}
+  }catch(error){const message=$("#courseQuizMessage");if(message)message.innerHTML='<div class="notice error">'+esc(error.message||"Leyliska lama gudbin karin.")+'</div>';if(button){button.disabled=false;button.textContent="Mar kale gudbi"}}
+ };
 }
 
 function youtubeEmbed(url){try{const u=new URL(url);let id=u.hostname.includes("youtu.be")?u.pathname.slice(1):u.searchParams.get("v");if(!id&&u.pathname.includes("/embed/"))id=u.pathname.split("/embed/")[1];return id?"https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id):""}catch{return""}}
@@ -743,7 +803,22 @@ if(page==="reset"&&$("#newPasswordForm"))$("#newPasswordForm").onsubmit=async e=
 if(page==="checkout"){const paymentForm=$("#payForm");if(paymentForm)paymentForm.onsubmit=submitPayment;const manualButton=$("#showManualPayment"),manualPanel=$("#manualPaymentPanel");if(manualButton&&manualPanel)manualButton.onclick=()=>{manualPanel.hidden=!manualPanel.hidden;manualButton.textContent=manualPanel.hidden?"Use manual payment instead":"Hide manual payment";};const sifaloButton=$("#sifaloPayButton");if(sifaloButton)sifaloButton.onclick=async()=>{const parts=params().slug.split("/");const type=parts[1],id=parts[2];if(!type||!id)return setMessage("sifaloPayMessage","Please select a course again before paying.","error");sifaloButton.disabled=true;sifaloButton.textContent="Connecting securely…";try{const {data,error}=await sb.functions.invoke("sifalo-checkout",{body:{action:"create",type,id}});if(error)throw error;if(!data?.checkout_url)throw new Error(data?.message||"Secure checkout is not configured yet. Please use manual payment or contact the college.");location.assign(data.checkout_url)}catch(error){setMessage("sifaloPayMessage",error.message||"Secure checkout is temporarily unavailable.","error");sifaloButton.disabled=false;sifaloButton.innerHTML='Try secure payment again <span aria-hidden="true">↗</span>'}};}
 if(page==="payments")$$(".payment-copy-btn").forEach(button=>button.onclick=()=>copyPaymentNumber(button));
 if(page==="dashboard")bindStudentNotifications();
-if(page==="learn"){$$(".material").forEach(b=>b.onclick=async()=>{const tab=window.open("about:blank","_blank");if(!tab)return alert("Please allow pop-ups to open course materials.");tab.opener=null;const {data,error}=await sb.storage.from("course-materials").createSignedUrl(b.dataset.path,600);if(error){tab.close();return alert(error.message)}tab.location.href=data.signedUrl})}
+if(page==="learn"){
+ $(".material").forEach(b=>b.onclick=async()=>{const tab=window.open("about:blank","_blank");if(!tab)return alert("Please allow pop-ups to open course materials.");tab.opener=null;const {data,error}=await sb.storage.from("course-materials").createSignedUrl(b.dataset.path,600);if(error){tab.close();return alert(error.message)}tab.location.href=data.signedUrl});
+ $(".lesson-complete-btn").forEach(button=>button.onclick=async()=>{
+  if(button.dataset.completed==="true")return;
+  button.disabled=true;button.textContent="Waa la kaydinayaa…";
+  const content=$("#learnContent"),courseId=content?.dataset.courseId,lessonId=button.dataset.lessonId;
+  const {error}=await sb.from("student_lesson_progress").insert({student_id:session.user.id,course_id:courseId,lesson_id:lessonId});
+  if(error&&error.code!=="23505"){button.disabled=false;button.textContent="Mar kale isku day";alert(error.message||"Casharka lama calaamadin karin.");return}
+  button.dataset.completed="true";button.textContent="✓ Waa dhammaaday";
+  const state=button.closest(".lesson-completion-row")?.querySelector(".lesson-completion-state");if(state)state.textContent="✓ Casharkan waa la dhammaystiray";
+  const done=content.querySelectorAll('.lesson-complete-btn[data-completed="true"]').length,total=Number(content.dataset.totalLessons||0);
+  const caption=$(".course-progress-caption"),bar=$(".course-progress-track span");if(caption)caption.textContent=done+" / "+total+" cashar ayaa la dhammaystiray";if(bar)bar.style.width=(total?Math.round(done/total*100):0)+"%";
+  if(total>0&&done===total)await loadCourseQuizPanel(courseId);
+ });
+ bindCourseQuiz();
+}
 if(page==="bootstrap")$("#bootstrapForm").onsubmit=async e=>{e.preventDefault();const code=new FormData(e.currentTarget).get("code");const {error}=await sb.rpc("bootstrap_first_admin",{p_code:code});if(error)setMessage("bootstrapMsg",error.message,"error");else{await identify();setMessage("bootstrapMsg","First administrator activated. Bootstrap is permanently locked.","success");setTimeout(()=>go("admin"),900)}};
 if(page==="admin"){$$(".admin-nav-btn, .admin-quick-link").forEach(b=>b.onclick=()=>{
  const nextTab=b.dataset.tab;
