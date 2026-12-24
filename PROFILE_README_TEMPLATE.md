@@ -1,26 +1,39 @@
-# Hi, I'm Abdi Maalik 👋
+# Abdi Maalik Developer 👨‍💻
 
-### Web Developer · EdTech Builder · Digital Problem Solver
+<p align="center">
+  <strong>Web Developer · EdTech Builder · Digital Problem Solver</strong>
+</p>
 
-I build useful web experiences that help people learn, work, and access services online. My current focus is creating practical education platforms and improving the student experience from sign-up to learning and practice.
+<p align="center">
+  I build clean, useful, and responsive web experiences — with a special interest in education technology and tools that make learning easier.
+</p>
 
-- 🔭 **Currently building:** [Al-Bayaan College](https://bayaan.online), an online learning platform.
-- 🌱 **Working with:** HTML, CSS, JavaScript, Supabase, and Vercel.
-- 🎯 **Interested in:** Web application development, education technology, authentication, databases, and product design.
-- 💬 **Open to:** Collaboration on useful web apps and learning-focused projects.
-- 📍 **Based in:** Somalia.
+<p align="center">
+  <a href="https://bayaan.online"><img src="https://img.shields.io/badge/Live_Project-Al--Bayaan_College-2563eb?style=for-the-badge" alt="Visit Al-Bayaan College" /></a>
+  <a href="https://github.com/albayaanonline/Al-Bayaan-Clone"><img src="https://img.shields.io/badge/Source_Code-GitHub-181717?style=for-the-badge&logo=github" alt="View source code" /></a>
+</p>
 
-## Featured project
+---
 
-### 🎓 Al-Bayaan College
-An education platform with course discovery, student access, lesson pages, and a dedicated practice experience.
+## 👋 About me
 
-- **Live website:** [bayaan.online](https://bayaan.online)
-- **Source code:** [Al-Bayaan-Clone](https://github.com/albayaanonline/Al-Bayaan-Clone)
+I'm **Abdi Maalik**, a developer focused on building practical web applications and digital learning experiences. I enjoy turning ideas into usable products, improving interfaces, and connecting websites to real data and authentication services.
 
-**Built with:** HTML · CSS · JavaScript · Supabase · Vercel
+- 🔭 **Building:** [Al-Bayaan College](https://bayaan.online) — an online learning platform.
+- 🧰 **Tools and technologies:** HTML, CSS, JavaScript, Supabase, Git, GitHub, and Vercel.
+- 🎯 **Interested in:** Web development, education technology, user experience, and useful digital products.
+- 🤝 **Open to:** Learning, collaboration, and meaningful software projects.
 
-## Tech I use
+## 🚀 Featured project
+
+### Al-Bayaan College — Online Learning Platform
+
+A learning platform designed to bring course discovery, student dashboards, lessons, and practice experiences into one place.
+
+- 🌐 **Live website:** [bayaan.online](https://bayaan.online)
+- 💻 **Repository:** [Al-Bayaan-Clone](https://github.com/albayaanonline/Al-Bayaan-Clone)
+
+## 🛠️ Tech stack
 
 <p>
   <img alt="HTML5" src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" />
@@ -28,20 +41,22 @@ An education platform with course discovery, student access, lesson pages, and a
   <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=222222" />
   <img alt="Supabase" src="https://img.shields.io/badge/Supabase-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white" />
   <img alt="Vercel" src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" />
+  <img alt="Git" src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" />
   <img alt="GitHub" src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" />
 </p>
 
-## How I approach projects
+## 💡 My approach
 
-- Build for a clear, real-world need.
-- Keep the interface simple, responsive, and accessible.
-- Connect the frontend to reliable authentication and data services.
-- Improve the product through testing and iteration.
+- Build around real user needs.
+- Keep interfaces responsive, clear, and accessible.
+- Connect frontend experiences to reliable backend services.
+- Test, learn, and improve through iteration.
+- Write documentation that helps people understand a project.
 
-## Let's connect
+## 📬 Find me
 
 - **GitHub:** [@albayaanonline](https://github.com/albayaanonline)
-- **Portfolio project:** [Al-Bayaan College](https://bayaan.online)
+- **Featured project:** [Al-Bayaan College](https://bayaan.online)
 
 ---
 
