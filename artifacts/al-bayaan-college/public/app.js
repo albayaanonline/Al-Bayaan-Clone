@@ -805,7 +805,7 @@ if(page==="payments")$$(".payment-copy-btn").forEach(button=>button.onclick=()=>
 if(page==="dashboard")bindStudentNotifications();
 if(page==="learn"){
  $$(".material").forEach(b=>b.onclick=async()=>{const tab=window.open("about:blank","_blank");if(!tab)return alert("Please allow pop-ups to open course materials.");tab.opener=null;const {data,error}=await sb.storage.from("course-materials").createSignedUrl(b.dataset.path,600);if(error){tab.close();return alert(error.message)}tab.location.href=data.signedUrl});
- $(".lesson-complete-btn").forEach(button=>button.onclick=async()=>{
+ $$(".lesson-complete-btn").forEach(button=>button.onclick=async()=>{
   if(button.dataset.completed==="true")return;
   button.disabled=true;button.textContent="Waa la kaydinayaa…";
   const content=$("#learnContent"),courseId=content?.dataset.courseId,lessonId=button.dataset.lessonId;
