@@ -922,6 +922,7 @@ if(page==="learn"){
   const done=content.querySelectorAll('.lesson-complete-btn[data-completed="true"]').length,total=Number(content.dataset.totalLessons||0);
   const caption=$(".course-progress-caption"),bar=$(".course-progress-track span");if(caption)caption.textContent=done+" / "+total+" cashar ayaa la dhammaystiray";if(bar)bar.style.width=(total?Math.round(done/total*100):0)+"%";
   if(total>0&&done===total)await loadCourseQuizPanel(courseId);
+  location.reload();
  });
  bindCourseQuiz();
 }
