@@ -1294,3 +1294,39 @@ html[data-theme="dark"] .theme-toggle{background:#17243A;color:#EDF1FA;border-co
 .practice-back-link{margin:24px 0 38px;font-size:12px}
 .practice-back-link a{color:#315f83;font-weight:800}
 @media(max-width:600px){.practice-hero{padding:19px;gap:13px}.practice-hero-mark{width:48px;height:48px}.practice-course-pill{margin-left:60px}.practice-workspace,.practice-history{padding:17px}.practice-private-label{font-size:10px}.practice-tab{font-size:12px}.practice-recorder{padding:16px 12px}.practice-history-item{gap:9px}.practice-history-icon{width:34px;height:34px}.practice-history-delete{width:31px;height:31px}}
+
+/* Al-Bayaan College public information sections */
+.ab-hero-proof{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.ab-hero-proof span{border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:8px 12px;font-size:12px;font-weight:700;background:rgba(255,255,255,.08)}
+.ab-two-col{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:42px;align-items:center}
+.ab-two-col h2,.ab-faq-layout h2,.ab-contact-card h2{font-size:clamp(28px,3.5vw,42px);line-height:1.15;letter-spacing:-.035em;margin:10px 0 16px}
+.ab-values{display:grid;gap:12px}
+.ab-value{display:grid;grid-template-columns:42px 1fr;column-gap:14px;padding:18px;border:1px solid var(--border);border-radius:18px;background:var(--white);box-shadow:0 8px 24px rgba(22,46,75,.045)}
+.ab-value>span{grid-row:span 2;color:var(--green);font-size:13px;font-weight:800}
+.ab-value h3,.ab-feature h3,.ab-steps h3,.ab-story-grid h3{margin:0 0 7px}
+.ab-value p,.ab-feature p,.ab-steps p,.ab-story-grid p{margin:0;line-height:1.7}
+.ab-service-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ab-feature{padding:24px;display:flex;flex-direction:column;align-items:flex-start;min-height:230px}
+.ab-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--pale);color:var(--action);font-size:22px;font-weight:800;margin-bottom:18px}
+.ab-feature a,.ab-story-grid a{margin-top:auto;padding-top:16px;color:var(--action);font-weight:800;text-decoration:none}
+.ab-feature a:hover,.ab-story-grid a:hover{text-decoration:underline}
+.ab-teacher-panel{display:flex;align-items:center;gap:24px;padding:clamp(22px,4vw,38px);border:1px solid var(--border);border-radius:22px;background:linear-gradient(120deg,var(--white),var(--soft));box-shadow:0 12px 32px rgba(22,46,75,.06)}
+.ab-teacher-mark{display:grid;place-items:center;flex:0 0 86px;width:86px;height:86px;border-radius:24px;background:var(--navy);color:white;font-size:28px;font-weight:900;letter-spacing:-.06em}
+.ab-teacher-panel h3{font-size:23px;margin:0 0 8px}.ab-teacher-panel p{line-height:1.75;margin:0 0 16px}
+.ab-story-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ab-story-grid .panel{padding:24px;display:flex;flex-direction:column;align-items:flex-start;min-height:235px}
+.ab-quote-mark{font-size:35px;line-height:1;color:var(--green);font-weight:900;margin-bottom:16px}
+.ab-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ab-steps .panel{padding:24px}
+.ab-step-no{display:block;font-size:13px;font-weight:900;color:var(--green);letter-spacing:.12em;margin-bottom:16px}
+.ab-faq-layout{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:42px;align-items:start}
+.ab-faq-list{display:grid;gap:10px}
+.ab-faq-list details{border:1px solid var(--border);border-radius:14px;background:var(--white);padding:17px 19px}
+.ab-faq-list summary{cursor:pointer;font-weight:800;color:var(--ink);line-height:1.5}
+.ab-faq-list details p{margin:12px 0 0;color:var(--muted);line-height:1.7}
+.ab-contact-card{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:clamp(24px,4vw,42px);border-radius:24px;background:var(--navy);color:white}
+.ab-contact-card .eyebrow{color:#BBD4F3}.ab-contact-card h2{max-width:650px;color:white}.ab-contact-card p{color:#E0EAF5;line-height:1.7;max-width:620px;margin:0}
+.ab-contact-actions{display:flex;flex-wrap:wrap;gap:10px;flex-shrink:0}.ab-contact-actions .btn{background:white;color:var(--navy);border-color:white}.ab-contact-actions .btn.light{background:transparent;color:white;border-color:rgba(255,255,255,.45)}
+.ab-about,.ab-services,.ab-teachers,.ab-stories,.ab-how,.ab-faq,.ab-contact{scroll-margin-top:90px}
+@media(max-width:900px){.ab-two-col,.ab-faq-layout{grid-template-columns:1fr;gap:26px}.ab-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ab-story-grid{grid-template-columns:1fr}.ab-contact-card{align-items:flex-start;flex-direction:column}.ab-contact-actions{width:100%}}
+@media(max-width:560px){.ab-service-grid,.ab-steps{grid-template-columns:1fr}.ab-feature{min-height:0}.ab-teacher-panel{align-items:flex-start;flex-direction:column}.ab-contact-actions{flex-direction:column}.ab-contact-actions .btn{width:100%;text-align:center}.ab-hero-proof span{font-size:11px}}
