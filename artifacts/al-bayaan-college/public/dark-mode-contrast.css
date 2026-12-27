@@ -1,0 +1,43 @@
+/* Dark-mode contrast patch across every public page. */
+html[data-theme="dark"] body .ab-teachers,
+html[data-theme="dark"] body .ab-services,
+html[data-theme="dark"] body .ab-faq,
+html[data-theme="dark"] body .ab-features,
+html[data-theme="dark"] body .cf-catalogue,
+html[data-theme="dark"] body .cf-approach,
+html[data-theme="dark"] body .cf-journey,
+html[data-theme="dark"] body .section,
+html[data-theme="dark"] body section[style*="background: white"],
+html[data-theme="dark"] body section[style*="background:#fff"],
+html[data-theme="dark"] body section[style*="background: #fff"],
+html[data-theme="dark"] body section[style*="background-color: white"],
+html[data-theme="dark"] body section[style*="background-color:#fff"],
+html[data-theme="dark"] body section[style*="background-color: #fff"] {
+  background-color:#0f2031!important;
+  color:#eaf2fb!important;
+}
+html[data-theme="dark"] body .ab-teachers :is(h1,h2,h3,h4,h5,h6,.eyebrow,.sub,.subtitle,p,span,small,li,a),
+html[data-theme="dark"] body .ab-services :is(h1,h2,h3,h4,h5,h6,.eyebrow,.sub,.subtitle,p,span,small,li,a),
+html[data-theme="dark"] body .ab-faq :is(h1,h2,h3,h4,h5,h6,.eyebrow,.sub,.subtitle,p,span,small,li,a),
+html[data-theme="dark"] body .cf-catalogue :is(h1,h2,h3,h4,h5,h6,.cf-kicker,p,span,small,li,a),
+html[data-theme="dark"] body .cf-approach :is(h1,h2,h3,h4,h5,h6,.cf-kicker,p,span,small,li,a),
+html[data-theme="dark"] body .cf-journey :is(h1,h2,h3,h4,h5,h6,.cf-kicker,p,span,small,li,a) {color:#d7e4f1!important}
+html[data-theme="dark"] body .ab-teachers :is(h1,h2,h3,h4,h5,h6),
+html[data-theme="dark"] body .ab-services :is(h1,h2,h3,h4,h5,h6),
+html[data-theme="dark"] body .ab-faq :is(h1,h2,h3,h4,h5,h6),
+html[data-theme="dark"] body .cf-catalogue :is(h1,h2,h3,h4,h5,h6),
+html[data-theme="dark"] body .cf-approach :is(h1,h2,h3,h4,h5,h6),
+html[data-theme="dark"] body .cf-journey :is(h1,h2,h3,h4,h5,h6) {color:#f5f8fc!important}
+html[data-theme="dark"] body .ab-teacher-panel,
+html[data-theme="dark"] body .ab-teacher-panel *,
+html[data-theme="dark"] body .ab-feature,
+html[data-theme="dark"] body .ab-feature *,
+html[data-theme="dark"] body .ab-contact-card,
+html[data-theme="dark"] body .ab-contact-card * {color:#edf4fb!important}
+html[data-theme="dark"] body .ab-teacher-panel,
+html[data-theme="dark"] body .ab-feature {background:#14283c!important;border-color:#344b60!important}
+html[data-theme="dark"] body .cf-course-tile,
+html[data-theme="dark"] body .cf-journey-inner {color:#edf4fb!important;border-color:#344b60!important}
+html[data-theme="dark"] body .cf-course-tile :is(span,b,i),
+html[data-theme="dark"] body .cf-journey-inner :is(h1,h2,h3,p,span,a) {color:#edf4fb!important}
+html[data-theme="dark"] body :is(.text-dark,.text-black,.text-body,.text-muted,.text-secondary,.link-dark) {color:#d7e4f1!important}
