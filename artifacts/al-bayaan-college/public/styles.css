@@ -1465,3 +1465,158 @@ body.admin-workspace-active .pill{padding:5px 9px}
 #checkoutReferralMessage .notice{margin:0}
 .student-referral-benefit{box-shadow:none}
 @media(max-width:520px){.checkout-referral-controls{align-items:stretch;flex-direction:column}.checkout-referral-controls .btn{width:100%}}
+
+
+/* AL-BAYAAN 2027 — unified visual refresh, accessible contrast and responsive layouts */
+:root{
+ --ab-brand:#123b63;--ab-brand-2:#1f5c8d;--ab-accent:#b78a45;--ab-surface:#ffffff;
+ --ab-canvas:#f5f8fc;--ab-line:#dce5ef;--ab-text:#172b42;--ab-muted:#52677d;
+ --ab-radius:16px;--ab-shadow:0 14px 38px rgba(20,48,77,.075);
+}
+html{scroll-padding-top:100px}
+body{color:var(--ab-text);background:var(--ab-canvas);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+#app{min-height:60vh}
+.shell{max-width:1240px}
+.top{height:82px;background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-bottom:1px solid rgba(215,226,238,.9);box-shadow:0 4px 24px rgba(17,45,73,.035)}
+.brand{font-size:16px;color:var(--ab-brand);gap:12px}
+.brand img{width:48px;height:48px;border-radius:12px}
+.links{gap:clamp(12px,1.5vw,23px);font-weight:650;color:#3c526a}
+.links a{position:relative;transition:color .2s ease}
+.links a.active:after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:2px;border-radius:4px;background:var(--ab-accent)}
+.btn{min-height:43px;padding:11px 18px;border-radius:10px;background:var(--ab-brand);border-color:var(--ab-brand);box-shadow:0 4px 10px rgba(18,59,99,.1);transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.btn:hover{background:var(--ab-brand-2);transform:translateY(-1px);box-shadow:0 7px 16px rgba(18,59,99,.15)}
+.btn.light{background:#fff;color:var(--ab-brand);border-color:#cdd9e6;box-shadow:none}
+.btn.subtle{background:#e9f1f9;color:var(--ab-brand)}
+.hero.home-hero{background:radial-gradient(ellipse at 88% 12%,#e6eef8 0,transparent 34%),linear-gradient(130deg,#fbfcfe 0%,#f1f6fb 62%,#edf3fa 100%);padding-top:64px}
+.hero-layout{max-width:1240px;min-height:530px;gap:clamp(24px,4vw,64px)}
+.home-hero h1{font-size:clamp(42px,5.4vw,72px);line-height:1.06;letter-spacing:-2.7px;color:#123451}
+.hero-lede{font-size:17px;line-height:1.9;color:#52677d}
+.hero-actions{gap:15px;flex-wrap:wrap}
+.hero-note{margin-top:42px;color:#60768d}
+.hero-art{border-radius:28px;background:linear-gradient(145deg,#eaf1f8,#dce7f2);border:1px solid #d4e0ec;overflow:hidden}
+.hero-art:before{opacity:.6}
+.hero-baseline{border-color:#dce5ef;color:#687f95}
+.section{padding:clamp(48px,6vw,82px) 0}
+.section h2,.section-heading-row h2,.intro-heading h2{font-size:clamp(26px,3vw,38px);line-height:1.2;letter-spacing:-.9px;color:#163653}
+.eyebrow{letter-spacing:1.7px;color:#35658d}
+.section-head{margin-bottom:30px}
+.ab-services .grid,.grid{gap:20px}
+.course,.package,.panel,.featured-course,.ab-feature,.ab-teacher-panel,.ab-contact-card,.ab-faq-list details{
+ border-radius:var(--ab-radius);border-color:#dce5ef;box-shadow:var(--ab-shadow);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease
+}
+.course,.package,.panel{background:#fff}
+.course:hover,.package:hover,.featured-course:hover,.ab-feature:hover{transform:translateY(-3px);border-color:#b7cbe0;box-shadow:0 18px 42px rgba(20,48,77,.11)}
+.course{padding:23px;min-height:290px}
+.course h3,.package h3,.panel h3{color:#163653;line-height:1.35}
+.course p,.package p,.package ul{color:#52677d;line-height:1.75}
+.course-image{border-radius:10px}
+.level,.tag{border-radius:999px}
+.price{color:#163653}
+.featured-section,.section.tint{background:#edf3f9}
+.ab-feature{padding:25px;background:#fff}
+.ab-teachers{background:#fff}
+.ab-teacher-panel{padding:28px;background:linear-gradient(120deg,#fff,#f4f8fc)}
+.ab-faq-layout{gap:clamp(28px,5vw,76px)}
+.ab-faq-list details{padding:18px 20px;background:#fff;margin-bottom:12px;box-shadow:0 4px 15px rgba(20,48,77,.035)}
+.ab-faq-list summary{font-weight:750;color:#183956;cursor:pointer}
+.ab-faq-list details p{color:#52677d}
+.ab-contact-card{padding:clamp(26px,4vw,48px);background:linear-gradient(125deg,#123b63,#1b527c);color:#fff}
+.ab-contact-card h2,.ab-contact-card .eyebrow{color:#fff}
+.ab-contact-card p{color:#e0eaf4}
+.banner{border-radius:var(--ab-radius);background:linear-gradient(125deg,#123b63,#1d5680);box-shadow:var(--ab-shadow)}
+.footer,.site-footer .footer-main{background:#0e263e}
+.page{padding-top:36px}
+.page-title{font-size:clamp(27px,3vw,36px);line-height:1.25;color:#163653}
+.page-hero-card{border-radius:20px}
+.cols{gap:22px}
+.panel{padding:clamp(18px,2.5vw,28px)}
+.field{gap:8px}
+.field label{color:#334d66;font-size:13px}
+.field input,.field select,.field textarea,input,select,textarea{border-radius:10px}
+.field input,.field select,.field textarea{min-height:45px;border-color:#cbd8e5}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #85b7e7;outline-offset:3px}
+.tablewrap{border-radius:12px}
+.table th{padding:14px;background:#f0f5fa;color:#344e68}
+.table td{padding:13px}
+.stat{border-radius:13px;background:#fff}
+.stat b{color:#163653}
+.pill{border-radius:999px}
+.admin-layout{gap:18px}
+.admin-sidebar{border-radius:16px}
+.admin-nav-btn{border-radius:10px}
+.admin-main-head{padding-bottom:14px}
+.course-hero{border-radius:16px}
+.video{border-radius:14px}
+img{max-width:100%}
+a,button{-webkit-tap-highlight-color:transparent}
+@media(max-width:900px){
+ .top{height:74px}.hero.home-hero{padding-top:42px}.hero-layout{min-height:0;grid-template-columns:1fr .8fr;gap:18px}
+ .hero-art{min-height:420px}.hero-person{height:430px}.links{gap:11px;font-size:12px}
+}
+@media(max-width:700px){
+ .shell{padding-left:18px;padding-right:18px}.top{height:68px}.links{top:67px;gap:8px;padding:18px;background:#fff}
+ .links a{padding:7px 0;font-size:14px}.links a.active:after{display:none}
+ .hero.home-hero{padding-top:36px}.hero-layout{grid-template-columns:1fr;gap:12px;text-align:left}
+ .hero-copy{padding:0 0 8px}.home-hero h1{font-size:clamp(39px,11vw,58px);letter-spacing:-1.8px}
+ .hero-lede{font-size:15px;line-height:1.75}.hero-actions{align-items:stretch;gap:10px;flex-direction:row;flex-wrap:wrap}
+ .hero-actions .btn{flex:1 1 160px}.hero-note{margin-top:25px}
+ .hero-art{min-height:330px;border-radius:20px}.hero-person{height:345px;width:min(100%,330px)}
+ .hero-baseline .shell{gap:8px;flex-wrap:wrap;line-height:1.6}
+ .section{padding:46px 0}.section-head{gap:10px}.section h2,.section-heading-row h2,.intro-heading h2{font-size:27px}
+ .grid{grid-template-columns:1fr}.course,.package{padding:19px}.ab-faq-layout{grid-template-columns:1fr}
+ .ab-contact-card{padding:24px}.page{padding-top:24px}.page-title{font-size:27px}
+ .statgrid{gap:9px}.stat{padding:13px}.stat b{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* Dark theme contrast audit: cover legacy fixed colours, custom sections, controls and admin UI. */
+html[data-theme="dark"]{
+ --ab-brand:#b9d8f5;--ab-brand-2:#d1e6fa;--ab-surface:#14283c;--ab-canvas:#0b1725;
+ --ab-line:#344b60;--ab-text:#eef4fb;--ab-muted:#bdcada;
+}
+html[data-theme="dark"] body{background:#0b1725!important;color:#eef4fb!important}
+html[data-theme="dark"] .top,html[data-theme="dark"] .links,html[data-theme="dark"] .links.open{background:#101f30!important;color:#edf4fb!important;border-color:#30475d!important}
+html[data-theme="dark"] .brand,html[data-theme="dark"] .brand small,html[data-theme="dark"] .links a,html[data-theme="dark"] .links a:hover,html[data-theme="dark"] .links a.active{color:#edf4fb!important}
+html[data-theme="dark"] .hero.home-hero{background:radial-gradient(ellipse at 86% 15%,#203c56 0,transparent 38%),linear-gradient(130deg,#0e1b2b,#14283b 70%,#182e43)!important}
+html[data-theme="dark"] .hero,.html[data-theme="dark"] .section.tint{background:#101f30!important}
+html[data-theme="dark"] .home-hero h1,html[data-theme="dark"] .hero h1,html[data-theme="dark"] .section h2,html[data-theme="dark"] .section-heading-row h2,html[data-theme="dark"] .intro-heading h2,html[data-theme="dark"] .page-title,html[data-theme="dark"] .course h3,html[data-theme="dark"] .package h3,html[data-theme="dark"] .panel h3,html[data-theme="dark"] .lesson h4,html[data-theme="dark"] .featured-info h3,html[data-theme="dark"] .ab-faq-list summary{color:#f0f6fc!important}
+html[data-theme="dark"] .hero-lede,html[data-theme="dark"] .hero p,html[data-theme="dark"] .sub,html[data-theme="dark"] .muted,html[data-theme="dark"] .course p,html[data-theme="dark"] .package p,html[data-theme="dark"] .package ul,html[data-theme="dark"] .ab-faq-list details p,html[data-theme="dark"] .featured-info p,html[data-theme="dark"] .crumb,html[data-theme="dark"] .meta{color:#bdcada!important}
+html[data-theme="dark"] .eyebrow,html[data-theme="dark"] .course-kicker{color:#a9cbed!important}
+html[data-theme="dark"] .course,html[data-theme="dark"] .package,html[data-theme="dark"] .panel,html[data-theme="dark"] .featured-course,html[data-theme="dark"] .ab-feature,html[data-theme="dark"] .ab-teacher-panel,html[data-theme="dark"] .ab-faq-list details,html[data-theme="dark"] .stat,html[data-theme="dark"] .lesson,html[data-theme="dark"] .tablewrap,html[data-theme="dark"] .course-resource,html[data-theme="dark"] .admin-course-card{background:#14283c!important;border-color:#344b60!important;color:#eef4fb!important}
+html[data-theme="dark"] .course:hover,html[data-theme="dark"] .package:hover,html[data-theme="dark"] .featured-course:hover,html[data-theme="dark"] .ab-feature:hover{background:#1a3046!important;border-color:#52718e!important}
+html[data-theme="dark"] .featured-section,html[data-theme="dark"] .section.tint,html[data-theme="dark"] .intro-section,html[data-theme="dark"] .principles-strip{background:#0f2031!important}
+html[data-theme="dark"] .hero-art{background:linear-gradient(145deg,#1a3046,#203c55)!important;border-color:#3a536a!important}
+html[data-theme="dark"] .hero-baseline{border-color:#30475d!important;color:#b6c8d9!important}
+html[data-theme="dark"] .field label,html[data-theme="dark"] label{color:#dce8f4!important}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea,html[data-theme="dark"] .field input,html[data-theme="dark"] .field select,html[data-theme="dark"] .field textarea{background:#0d1b2a!important;color:#f2f6fb!important;border-color:#435c73!important}
+html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder{color:#a8bacb!important;opacity:1}
+html[data-theme="dark"] .btn.light,html[data-theme="dark"] .btn.subtle,html[data-theme="dark"] .btn.outline{background:#203950!important;color:#f0f6fc!important;border-color:#526d85!important}
+html[data-theme="dark"] .btn{background:#28699f!important;color:#fff!important;border-color:#4d8abb!important}
+html[data-theme="dark"] .table th{background:#20364b!important;color:#e4edf7!important}
+html[data-theme="dark"] .table td,html[data-theme="dark"] .table th{border-color:#344b60!important;color:#e2ebf4}
+html[data-theme="dark"] .tab,html[data-theme="dark"] .admin-nav-btn{color:#c6d5e4!important}
+html[data-theme="dark"] .tab.active,html[data-theme="dark"] .admin-nav-btn.active{background:#203b54!important;color:#f2f7fc!important;border-color:#45627b!important}
+html[data-theme="dark"] .admin-sidebar,html[data-theme="dark"] .admin-main-head{background:#101f30!important;border-color:#30475d!important}
+html[data-theme="dark"] .admin-sidebar-top strong,html[data-theme="dark"] .admin-sidebar-foot,html[data-theme="dark"] .admin-main-head h2{color:#edf4fb!important}
+html[data-theme="dark"] .admin-nav-btn:hover{background:#1a3046!important;color:#fff!important}
+html[data-theme="dark"] .admin-course-section,html[data-theme="dark"] .course-material-builder,html[data-theme="dark"] .course-material-editor{background:#14283c!important;border-color:#344b60!important;color:#eef4fb!important}
+html[data-theme="dark"] .notice{background:#1b344c!important;color:#e2edf8!important}
+html[data-theme="dark"] .notice.error{background:#48252c!important;color:#ffd3d7!important}
+html[data-theme="dark"] .notice.success{background:#173d34!important;color:#b9f0d2!important}
+html[data-theme="dark"] .pill{background:#263e56!important;color:#e2edf8!important}
+html[data-theme="dark"] .pill.approved,html[data-theme="dark"] .pill.active{background:#173d34!important;color:#b9f0d2!important}
+html[data-theme="dark"] .pill.pending{background:#493a1e!important;color:#f3d28d!important}
+html[data-theme="dark"] .pill.rejected,html[data-theme="dark"] .pill.revoked{background:#4a252b!important;color:#ffc1c6!important}
+html[data-theme="dark"] .ab-contact-card,html[data-theme="dark"] .banner{background:linear-gradient(125deg,#102b45,#174b70)!important;color:#f1f6fb!important}
+html[data-theme="dark"] .ab-contact-card h2,html[data-theme="dark"] .ab-contact-card p,html[data-theme="dark"] .ab-contact-card .eyebrow{color:#f1f6fb!important}
+html[data-theme="dark"] .footer,html[data-theme="dark"] .site-footer .footer-main{background:#07121e!important;color:#e3edf7!important}
+html[data-theme="dark"] .footer small,html[data-theme="dark"] .site-footer a,html[data-theme="dark"] .site-footer p{color:#c0cedc!important}
+html[data-theme="dark"] .page-hero-card,html[data-theme="dark"] .course-hero{background:linear-gradient(120deg,#14283c,#1b3047)!important;border-color:#344b60!important}
+html[data-theme="dark"] .empty{background:#14283c!important;border-color:#435c73!important;color:#c5d2df!important}
+html[data-theme="dark"] .student-referral-benefit{background:#142f2a!important;border-color:#2f6856!important}
+html[data-theme="dark"] .student-referral-benefit h3,html[data-theme="dark"] .student-referral-benefit p{color:#e1f7eb!important}
+html[data-theme="dark"] .checkout-referral-box,html[data-theme="dark"] .referral-entry-field{background:#14283c!important;border-color:#3c566d!important}
+html[data-theme="dark"] .checkout-referral-box h3,html[data-theme="dark"] .checkout-referral-box p,html[data-theme="dark"] .referral-entry-field small{color:#e3edf7!important}
+html[data-theme="dark"] .price,html[data-theme="dark"] .stat b{color:#f0f6fc!important}
+html[data-theme="dark"] .ab-affiliate-home-card{background:#14283c!important;border-color:#344b60!important;color:#eef4fb!important}
+html[data-theme="dark"] .ab-affiliate-home-card h2,html[data-theme="dark"] .ab-affiliate-home-card p{color:#eef4fb!important}
+@media(max-width:700px){html[data-theme="dark"] .links{background:#101f30!important}html[data-theme="dark"] .navright .btn{box-shadow:none}}
