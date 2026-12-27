@@ -130,3 +130,138 @@ html[data-theme="dark"] body .footer-brand span {color:#f5f8fc!important}
   html body .top .brand img {width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important}
   html body .top .navright .btn {padding:6px 6px!important;font-size:10px!important}
 }
+
+
+/* Student Practice page: explicit dark-mode colors for every practice component. */
+html[data-theme="dark"] body #app,
+html[data-theme="dark"] body .practice-hero,
+html[data-theme="dark"] body .practice-workspace,
+html[data-theme="dark"] body .practice-history,
+html[data-theme="dark"] body .practice-empty,
+html[data-theme="dark"] body .practice-history-empty {
+  color:#eaf2fb!important;
+}
+html[data-theme="dark"] body .practice-hero,
+html[data-theme="dark"] body .practice-workspace,
+html[data-theme="dark"] body .practice-history {
+  background:#10253a!important;
+  border-color:#344e66!important;
+  box-shadow:0 12px 32px rgba(0,0,0,.16)!important;
+}
+html[data-theme="dark"] body .practice-hero h2,
+html[data-theme="dark"] body .practice-step-head h2,
+html[data-theme="dark"] body .practice-history-head h2,
+html[data-theme="dark"] body .practice-empty h2,
+html[data-theme="dark"] body .practice-panel-heading h3,
+html[data-theme="dark"] body .practice-reference-head strong,
+html[data-theme="dark"] body .practice-history-title strong {
+  color:#f4f8fd!important;
+}
+html[data-theme="dark"] body .practice-hero p,
+html[data-theme="dark"] body .practice-panel-heading p,
+html[data-theme="dark"] body .practice-history-head p,
+html[data-theme="dark"] body .practice-history-body>p,
+html[data-theme="dark"] body .practice-history-body>small,
+html[data-theme="dark"] body .practice-reference-head small,
+html[data-theme="dark"] body .practice-reference-video,
+html[data-theme="dark"] body .practice-empty,
+html[data-theme="dark"] body .practice-input-footer>span,
+html[data-theme="dark"] body .practice-transcript small,
+html[data-theme="dark"] body .practice-history-count,
+html[data-theme="dark"] body .practice-back-link {
+  color:#c1d1e0!important;
+}
+html[data-theme="dark"] body .practice-field-label,
+html[data-theme="dark"] body .practice-transcript label,
+html[data-theme="dark"] body .practice-reference>p,
+html[data-theme="dark"] body .practice-record-state,
+html[data-theme="dark"] body .practice-history-body blockquote,
+html[data-theme="dark"] body .practice-back-link a {
+  color:#d9e6f2!important;
+}
+html[data-theme="dark"] body .practice-reference,
+html[data-theme="dark"] body .practice-recorder,
+html[data-theme="dark"] body .practice-history-empty,
+html[data-theme="dark"] body .practice-empty {
+  background:#172e44!important;
+  border-color:#3a536a!important;
+}
+html[data-theme="dark"] body .practice-lesson-select,
+html[data-theme="dark"] body .practice-panel textarea,
+html[data-theme="dark"] body .practice-transcript textarea {
+  background:#0d1d2d!important;
+  color:#f0f6fc!important;
+  border-color:#49637a!important;
+  caret-color:#fff!important;
+}
+html[data-theme="dark"] body .practice-lesson-select option {
+  background:#0d1d2d!important;color:#f0f6fc!important;
+}
+html[data-theme="dark"] body .practice-panel textarea::placeholder,
+html[data-theme="dark"] body .practice-transcript textarea::placeholder {
+  color:#91a8bd!important;opacity:1!important;
+}
+html[data-theme="dark"] body .practice-tabs {
+  background:#0b1b2a!important;
+}
+html[data-theme="dark"] body .practice-tab {
+  color:#c1d1e0!important;
+}
+html[data-theme="dark"] body .practice-tab.is-active {
+  background:#23445f!important;
+  color:#fff!important;
+  border-color:#52728e!important;
+}
+html[data-theme="dark"] body .practice-recorder-actions button {
+  background:#1b344a!important;color:#eaf2fb!important;border-color:#456078!important;
+}
+html[data-theme="dark"] body .practice-recorder-actions .practice-record-btn {
+  background:#1c4938!important;color:#c9f1d9!important;border-color:#39785a!important;
+}
+html[data-theme="dark"] body .practice-recorder-actions .practice-stop-btn {
+  background:#4a252b!important;color:#ffdadd!important;border-color:#84434a!important;
+}
+html[data-theme="dark"] body .practice-record-orb {
+  background:#204936!important;color:#c7f0d8!important;box-shadow:0 0 0 8px rgba(32,73,54,.3)!important;
+}
+html[data-theme="dark"] body .practice-record-orb.is-recording {
+  background:#542a31!important;color:#ffe0e2!important;box-shadow:0 0 0 8px rgba(84,42,49,.35)!important;
+}
+html[data-theme="dark"] body .practice-reference-head>span,
+html[data-theme="dark"] body .practice-panel-icon,
+html[data-theme="dark"] body .practice-history-icon {
+  background:#24425b!important;color:#e6f2fc!important;
+}
+html[data-theme="dark"] body .practice-history-item,
+html[data-theme="dark"] body .practice-trace,
+html[data-theme="dark"] body .practice-check-row {
+  border-color:#344e66!important;
+}
+html[data-theme="dark"] body .practice-history-body blockquote {
+  background:#102338!important;border-left-color:#5a7893!important;
+}
+html[data-theme="dark"] body .practice-result-pill.is-correct {
+  background:#194331!important;color:#bdf0d0!important;
+}
+html[data-theme="dark"] body .practice-result-pill.is-retry {
+  background:#4b3022!important;color:#ffd5b8!important;
+}
+html[data-theme="dark"] body .practice-feedback.is-success {
+  background:#173b2d!important;border-color:#2c6b4d!important;color:#c9f3d9!important;
+}
+html[data-theme="dark"] body .practice-feedback.is-error {
+  background:#452b24!important;border-color:#78503e!important;color:#ffd5c3!important;
+}
+html[data-theme="dark"] body .practice-course-pill,
+html[data-theme="dark"] body .practice-private-label {
+  background:#1b4938!important;color:#bff0d3!important;border:1px solid #316c52!important;
+}
+html[data-theme="dark"] body .practice-history-delete {
+  background:#42252b!important;color:#ffd9dd!important;border-color:#75434a!important;
+}
+html[data-theme="dark"] body .practice-audio-open {
+  background:#1b4938!important;color:#c9f3d9!important;border-color:#316c52!important;
+}
+html[data-theme="dark"] body .practice-hero-mark {
+  background:#2b5b82!important;color:#fff!important;
+}
