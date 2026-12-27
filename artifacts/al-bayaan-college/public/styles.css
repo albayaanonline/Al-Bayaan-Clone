@@ -1722,3 +1722,38 @@ html[data-theme="dark"] .ab-affiliate-home-card h2,html[data-theme="dark"] .ab-a
 html[data-theme="dark"] .site-footer .footer-main{background:linear-gradient(135deg,#071c35,#06162b)!important}
 html[data-theme="dark"] .site-footer .footer-brand-block>p,
 html[data-theme="dark"] .site-footer .footer-bottom{color:#c9d9ea!important}
+
+
+/* Dark-mode visibility fix: normalize legacy light surfaces and text throughout every page. */
+html[data-theme="dark"] .hero,.html[data-theme="dark"] .section.tint{background:#101f30!important}
+html[data-theme="dark"] .section:not(.featured-section):not(.intro-section):not(.principles-strip){color:#edf4fb}
+html[data-theme="dark"] body :is(p,li,dd,dt,small,label,legend,figcaption,blockquote,caption,.description,.help-text,.form-hint,.field-hint,.breadcrumb,.breadcrumbs,.pagination,.empty-state,.result-count){color:#c6d4e2}
+html[data-theme="dark"] body :is(h1,h2,h3,h4,h5,h6,strong,b,summary){color:#f3f7fc}
+html[data-theme="dark"] body :is(.card,.card-body,.modal-content,.dialog,.dropdown-menu,.popover,.accordion-item,.list-group-item,.alert,.toast,.notification,.content-box,.info-box,.profile-card,.dashboard-card,.settings-card,.form-card,.auth-card,.login-card,.register-card,.application-card,.affiliate-card,.payment-card,.order-card,.certificate-card,.resource-card,.faq-item,.faq-card,.sidebar,.sidebar-panel,.filter-panel,.search-panel,.pagination-wrap,.calendar,.calendar-day,.upload-box,.dropzone,.preview-box,.editor-panel,.code-panel,.summary-card,.metric-card,.report-card,.activity-item,.timeline-item,.message-item,.comment,.review,.testimonial,.teacher-card,.student-card,.service-card,.feature-card,.stat-card,.table-container,.table-responsive,.data-table-wrap){background-color:#14283c!important;border-color:#344b60!important;color:#edf4fb!important}
+html[data-theme="dark"] body :is(.card,.modal-content,.dialog,.dropdown-menu,.popover,.accordion-item,.list-group-item,.content-box,.info-box,.profile-card,.dashboard-card,.settings-card,.form-card,.auth-card,.login-card,.register-card,.application-card,.affiliate-card,.payment-card,.order-card,.certificate-card,.resource-card,.faq-item,.faq-card,.sidebar-panel,.filter-panel,.search-panel,.summary-card,.metric-card,.report-card,.activity-item,.timeline-item,.message-item,.comment,.review,.teacher-card,.student-card,.service-card,.feature-card,.stat-card) :is(p,li,small,label,span,div){color:inherit}
+html[data-theme="dark"] body :is(.bg-white,.background-white,.white-bg,.light-bg,.surface-white,.text-dark,.text-black,.text-muted,.text-secondary,.text-body,.link-dark){color:#e5edf6!important}
+html[data-theme="dark"] body :is(.bg-white,.background-white,.white-bg,.light-bg,.surface-white){background:#14283c!important;border-color:#344b60!important}
+html[data-theme="dark"] body :is(a:not(.btn):not(.footer-brand),.link){color:#9dccff}
+html[data-theme="dark"] body :is(a:not(.btn):not(.footer-brand)):hover{color:#d8ebff}
+html[data-theme="dark"] body :is(button:not(.btn):not(.theme-toggle),.icon-button,.close-button,.copy-button,.filter-button){color:#eaf2fb}
+html[data-theme="dark"] body :is(input[type="checkbox"],input[type="radio"]){accent-color:#58a6ef}
+html[data-theme="dark"] body :is(hr,fieldset,details,summary,.divider,.separator){border-color:#344b60}
+html[data-theme="dark"] body :is(code,pre,kbd,.code,.inline-code){background:#0b1927!important;color:#dcecff!important;border-color:#344b60!important}
+html[data-theme="dark"] body :is(.badge,.tag,.chip,.label,.status){border-color:#476078}
+html[data-theme="dark"] body :is(.badge,.tag,.chip,.label,.status,.text-primary,.text-info){color:#c5e1ff!important}
+html[data-theme="dark"] body :is(.text-success,.success-text){color:#9be4bd!important}
+html[data-theme="dark"] body :is(.text-danger,.error-text,.text-error){color:#ffb7bf!important}
+html[data-theme="dark"] body :is(.text-warning,.warning-text){color:#ffdc91!important}
+html[data-theme="dark"] body :is(.table,.table table){background:#14283c!important;color:#e5edf6!important}
+html[data-theme="dark"] body :is(.table tbody tr:nth-child(even),.table-striped tbody tr:nth-child(even)){background:#192f44!important}
+html[data-theme="dark"] body :is(.table tbody tr:hover,.table tr:hover){background:#203b54!important}
+html[data-theme="dark"] body :is(.table td,.table th){color:#e5edf6!important;border-color:#344b60!important}
+html[data-theme="dark"] body :is(.nav-tabs,.tabs,.tab-list){border-color:#344b60!important}
+html[data-theme="dark"] body :is(.nav-tabs a,.tabs a,.tab-list button){color:#c7d7e7!important}
+html[data-theme="dark"] body :is(.nav-tabs .active,.tabs .active,.tab-list .active){background:#203b54!important;color:#fff!important}
+html[data-theme="dark"] body :is(.progress,.progress-bar-track,.meter){background:#263d53!important}
+html[data-theme="dark"] body :is(.skeleton,.placeholder){background:#24394d!important}
+html[data-theme="dark"] .site-footer .footer-sky{background:linear-gradient(180deg,#102b46,#0a2440)!important}
+html[data-theme="dark"] .site-footer .footer-main{background:linear-gradient(135deg,#071c35,#06162b)!important}
+html[data-theme="dark"] .site-footer .footer-brand-block>p,html[data-theme="dark"] .site-footer .footer-bottom{color:#c9d9ea!important}
+@media(max-width:700px){html[data-theme="dark"] .links,html[data-theme="dark"] .links.open{background:#101f30!important;color:#edf4fb!important}}
