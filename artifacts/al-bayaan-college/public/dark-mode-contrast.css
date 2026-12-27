@@ -41,3 +41,92 @@ html[data-theme="dark"] body .cf-journey-inner {color:#edf4fb!important;border-c
 html[data-theme="dark"] body .cf-course-tile :is(span,b,i),
 html[data-theme="dark"] body .cf-journey-inner :is(h1,h2,h3,p,span,a) {color:#edf4fb!important}
 html[data-theme="dark"] body :is(.text-dark,.text-black,.text-body,.text-muted,.text-secondary,.link-dark) {color:#d7e4f1!important}
+
+
+/* Targeted fixes for payment flow, teacher section, and consistently visible branding. */
+html[data-theme="dark"] body .pay-hero,
+html[data-theme="dark"] body .pay-section,
+html[data-theme="dark"] body .pay-package-section,
+html[data-theme="dark"] body .pay-security-strip,
+html[data-theme="dark"] body .pay-checkout-main,
+html[data-theme="dark"] body .pay-order-summary,
+html[data-theme="dark"] body .pay-provider-note,
+html[data-theme="dark"] body .pay-result-card,
+html[data-theme="dark"] body .pay-course-card,
+html[data-theme="dark"] body .pay-package-card {
+  background:#12263a!important;
+  color:#edf4fb!important;
+  border-color:#344e66!important;
+}
+html[data-theme="dark"] body :is(.pay-hero h2,.pay-section-heading h2,.pay-course-copy h3,.pay-package-card h3,.pay-checkout-title h2,.pay-checkout-benefits strong,.pay-summary-logo,.pay-summary-item strong,.pay-summary-total strong,.pay-security-strip strong,.pay-provider-note strong,.pay-result-card h2) {
+  color:#f4f8fd!important;
+}
+html[data-theme="dark"] body :is(.pay-hero p,.pay-section-heading p,.pay-course-copy p,.pay-package-card p,.pay-checkout-title p,.pay-checkout-benefits p,.pay-manual-link,.pay-summary-item span,.pay-summary-total span,.pay-summary-small,.pay-provider-note small,.pay-result-card p,.pay-security-strip p,.pay-kicker,.pay-trust-row span) {
+  color:#c4d4e3!important;
+}
+html[data-theme="dark"] body .pay-hero h2 em {color:#b8d4ed!important}
+html[data-theme="dark"] body .pay-trust-row,
+html[data-theme="dark"] body .pay-course-bottom,
+html[data-theme="dark"] body .pay-checkout-steps,
+html[data-theme="dark"] body .pay-checkout-title,
+html[data-theme="dark"] body .pay-summary-logo,
+html[data-theme="dark"] body .pay-summary-item,
+html[data-theme="dark"] body .pay-summary-small {border-color:#344e66!important}
+html[data-theme="dark"] body .pay-course-number,
+html[data-theme="dark"] body .pay-checkout-steps span b,
+html[data-theme="dark"] body .pay-provider-note,
+html[data-theme="dark"] body .pay-float-badge {
+  background:#1b344d!important;color:#edf4fb!important;border-color:#45617b!important;
+}
+html[data-theme="dark"] body .pay-checkout-steps span {color:#b8cadb!important}
+html[data-theme="dark"] body .pay-checkout-steps span.is-current {color:#fff!important}
+html[data-theme="dark"] body .pay-checkout-steps span.is-current b {background:#2c6a9d!important;border-color:#2c6a9d!important}
+html[data-theme="dark"] body .pay-security-icon {background:#1d493c!important;color:#a8e5c6!important}
+html[data-theme="dark"] body .pay-art-card {background:linear-gradient(145deg,#173c61,#0e2945)!important}
+html[data-theme="dark"] body .pay-result-card {background:#132d27!important;border-color:#315a4b!important}
+html[data-theme="dark"] body .pay-result-card h2 {color:#d9f7e8!important}
+html[data-theme="dark"] body .pay-result-icon {background:#235642!important;color:#c5f3dc!important}
+html[data-theme="dark"] body .ab-teachers {
+  background:#0f2031!important;color:#edf4fb!important;
+}
+html[data-theme="dark"] body .ab-teachers .section-head,
+html[data-theme="dark"] body .ab-teachers .section-head *,
+html[data-theme="dark"] body .ab-teachers .section-head h2,
+html[data-theme="dark"] body .ab-teachers .section-head p,
+html[data-theme="dark"] body .ab-teachers .section-head .eyebrow,
+html[data-theme="dark"] body .ab-teacher-panel,
+html[data-theme="dark"] body .ab-teacher-panel * {
+  color:#edf4fb!important;
+}
+html[data-theme="dark"] body .ab-teachers .section-head .eyebrow {color:#a9c9e8!important}
+html[data-theme="dark"] body .ab-teacher-panel {
+  background:linear-gradient(135deg,#142b40,#18344c)!important;
+  border:1px solid #3a536b!important;
+}
+html[data-theme="dark"] body .ab-teacher-mark {background:#244663!important;color:#fff!important}
+html[data-theme="dark"] body .brand img,
+html[data-theme="dark"] body .footer-brand img {
+  width:56px!important;height:56px!important;min-width:56px!important;min-height:56px!important;
+  object-fit:contain!important;background:#fff!important;border:2px solid #fff!important;
+  border-radius:15px!important;padding:5px!important;opacity:1!important;filter:none!important;
+  box-shadow:0 0 0 3px rgba(255,255,255,.13),0 5px 15px rgba(0,0,0,.18)!important;
+}
+html[data-theme="dark"] body .brand,
+html[data-theme="dark"] body .brand span,
+html[data-theme="dark"] body .footer-brand,
+html[data-theme="dark"] body .footer-brand span {color:#f5f8fc!important}
+@media(max-width:700px) {
+  html body .top .nav {gap:8px!important}
+  html body .top .brand {flex:0 1 auto!important;min-width:0!important;max-width:44%!important;gap:9px!important;font-size:clamp(11px,3.1vw,15px)!important;letter-spacing:-.2px!important}
+  html body .top .brand img {width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;flex:0 0 46px!important}
+  html body .top .brand span {display:block!important;white-space:normal!important;overflow:visible!important;line-height:1.15!important}
+  html body .top .navright {flex:0 0 auto!important;gap:5px!important}
+  html body .top .navright .btn {padding:7px 8px!important;font-size:11px!important}
+  html body .top .navright #logoutBtn {font-size:10px!important;padding:6px 7px!important}
+  html body .site-footer .footer-brand img {width:64px!important;height:64px!important;min-width:64px!important;min-height:64px!important}
+}
+@media(max-width:390px) {
+  html body .top .brand {max-width:39%!important}
+  html body .top .brand img {width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important}
+  html body .top .navright .btn {padding:6px 6px!important;font-size:10px!important}
+}
