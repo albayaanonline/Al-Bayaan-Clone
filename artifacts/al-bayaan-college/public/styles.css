@@ -1443,3 +1443,11 @@ body.admin-workspace-active .pill{padding:5px 9px}
  body.admin-workspace-active .admin-nav-btn,
  body.admin-workspace-active .admin-nav-btn:before{transition:none}
 }
+
+
+/* Affiliate dashboard: prominent referral code and share controls */
+.affiliate-code-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px;padding:14px 16px;border:1px dashed #a9bfd3;border-radius:13px;background:rgba(255,255,255,.78)}
+.affiliate-code-row span{font-size:10px;letter-spacing:1.3px;font-weight:800;color:#5f7489}
+.affiliate-code-row strong{font-size:20px;letter-spacing:2px;color:#173b60;font-variant-numeric:tabular-nums}
+.affiliate-code-row .btn{margin-left:auto}
+@media(max-width:600px){.affiliate-code-row{align-items:flex-start;gap:10px}.affiliate-code-row span{width:100%}.affiliate-code-row .btn{margin-left:0}.affiliate-code-row strong{font-size:18px}}
