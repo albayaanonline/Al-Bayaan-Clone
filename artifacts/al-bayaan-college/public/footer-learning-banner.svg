@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 260" role="img" aria-label="Illustration of learning and education">
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eef6ff"/><stop offset="1" stop-color="#d8e9f8"/></linearGradient>
+ <linearGradient id="hill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a9c9e7"/><stop offset="1" stop-color="#7ea9d0"/></linearGradient>
+ <linearGradient id="book" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7fbff"/><stop offset="1" stop-color="#c9dff1"/></linearGradient>
+</defs>
+<rect width="1600" height="260" fill="url(#sky)"/>
+<circle cx="1310" cy="48" r="24" fill="#f6dca0" opacity=".9"/>
+<g fill="#fff" opacity=".82"><ellipse cx="210" cy="64" rx="70" ry="22"/><ellipse cx="265" cy="54" rx="48" ry="28"/><ellipse cx="308" cy="67" rx="58" ry="18"/><ellipse cx="1060" cy="40" rx="58" ry="17"/><ellipse cx="1100" cy="31" rx="38" ry="23"/><ellipse cx="1140" cy="43" rx="54" ry="17"/></g>
+<path d="M0 202 Q170 92 345 185 T710 180 T1080 174 T1450 163 L1600 200 V260 H0Z" fill="#c6dcef"/>
+<path d="M0 224 Q190 160 360 212 T730 205 T1090 213 T1450 192 L1600 222 V260 H0Z" fill="url(#hill)"/>
+<g transform="translate(650 64)">
+ <path d="M0 45 Q55 18 115 45 V125 Q58 99 0 125Z" fill="url(#book)" stroke="#8baecc" stroke-width="3"/>
+ <path d="M115 45 Q172 18 230 45 V125 Q172 99 115 125Z" fill="#fff" stroke="#8baecc" stroke-width="3"/>
+ <path d="M115 45 V126" stroke="#6f98bc" stroke-width="3"/>
+ <path d="M22 62 Q57 48 91 63 M22 80 Q57 67 91 82 M138 62 Q173 48 208 63 M138 80 Q173 67 208 82" fill="none" stroke="#a8c4dc" stroke-width="4" stroke-linecap="round"/>
+ <path d="M106 35 L119 5 L132 35Z" fill="#d9b76b"/><path d="M119 5 V-8" stroke="#d9b76b" stroke-width="4" stroke-linecap="round"/>
+</g>
+<g transform="translate(355 112)" stroke="#214d73" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M0 44 L36 25 L72 44 V93 Q36 113 0 93Z" fill="#f8fbff"/>
+ <path d="M14 52 L36 40 L58 52 M36 41 V80" fill="none" stroke="#79a8d0"/>
+ <path d="M18 69 L31 81 L54 58" fill="none" stroke="#79a8d0"/>
+</g>
+<g transform="translate(1180 116)" fill="#214d73">
+ <rect x="0" y="0" width="52" height="66" rx="7" fill="#f8fbff" stroke="#214d73" stroke-width="4"/>
+ <path d="M12 17 H40 M12 29 H40 M12 41 H33" stroke="#7fa8ca" stroke-width="4" stroke-linecap="round"/>
+ <circle cx="57" cy="-6" r="7" fill="#d9b76b"/>
+</g>
+<g fill="#fff" opacity=".8"><circle cx="535" cy="45" r="5"/><circle cx="566" cy="28" r="3"/><circle cx="1010" cy="104" r="5"/><circle cx="1400" cy="88" r="4"/><circle cx="250" cy="144" r="4"/></g>
+</svg>
