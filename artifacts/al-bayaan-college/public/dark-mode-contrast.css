@@ -288,3 +288,35 @@ html[data-theme="dark"] body .practice-hero-mark {
 html body .practice-recorder-actions button {touch-action:manipulation}
 html body .practice-recorder audio {min-height:42px}
 html body #practiceVoiceMessage {white-space:normal;overflow-wrap:anywhere;line-height:1.65}
+
+
+/* Teacher and investor application experiences */
+.application-hero-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:24px;align-items:start}
+.application-benefit{position:sticky;top:20px;padding:clamp(22px,3vw,36px);background:linear-gradient(145deg,rgba(24,64,103,.08),rgba(28,151,137,.08))}
+.application-benefit h2{font-size:clamp(1.6rem,3vw,2.35rem);line-height:1.15;margin:12px 0}
+.application-benefit ul{padding-left:20px;display:grid;gap:12px}
+.application-form{padding:clamp(18px,2.5vw,30px);min-width:0}
+.application-form h2{margin:0 0 4px}
+.application-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.application-choice{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid var(--border-color,rgba(120,140,160,.28));border-radius:12px;cursor:pointer;min-width:0}
+.application-choice input{margin-top:4px;flex:0 0 auto;accent-color:#168d80}
+.application-choice span{display:grid;gap:3px;min-width:0}
+.application-choice small{opacity:.72;font-size:.82rem}
+.application-options{border:1px solid var(--border-color,rgba(120,140,160,.28));border-radius:14px;padding:14px;margin:0;min-width:0}
+.application-options legend{font-weight:700;padding:0 6px}
+.application-inline-options{display:flex;gap:12px 18px;flex-wrap:wrap}
+.application-inline-options label,.application-terms{display:flex;align-items:flex-start;gap:9px}
+.application-inline-options input,.application-terms input{margin-top:4px;accent-color:#168d80;flex:0 0 auto}
+.application-honeypot{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
+.application-footnote{font-size:.86rem;line-height:1.55}
+.investment-pillars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0}
+.investment-pillars>div{display:grid;gap:8px;padding:14px;border-radius:14px;background:rgba(22,46,75,.06)}
+.investment-pillars b{font-size:.78rem;color:#168d80;letter-spacing:.1em}
+.investment-pillars span{font-weight:650;line-height:1.35}
+.affiliate-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.affiliate-detail-grid>div{min-width:0;overflow-wrap:anywhere}
+.affiliate-detail-grid .wide{grid-column:1/-1}
+.affiliate-detail-grid p{margin:5px 0 0;white-space:pre-wrap}
+.people-application-action{margin:3px}
+@media(max-width:900px){.application-hero-grid{grid-template-columns:1fr}.application-benefit{position:static}.application-choice-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.investment-pillars{grid-template-columns:1fr}.affiliate-detail-grid{grid-template-columns:1fr}.affiliate-detail-grid .wide{grid-column:auto}.application-inline-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
