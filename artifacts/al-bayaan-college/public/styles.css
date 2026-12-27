@@ -1451,3 +1451,17 @@ body.admin-workspace-active .pill{padding:5px 9px}
 .affiliate-code-row strong{font-size:20px;letter-spacing:2px;color:#173b60;font-variant-numeric:tabular-nums}
 .affiliate-code-row .btn{margin-left:auto}
 @media(max-width:600px){.affiliate-code-row{align-items:flex-start;gap:10px}.affiliate-code-row span{width:100%}.affiliate-code-row .btn{margin-left:0}.affiliate-code-row strong{font-size:18px}}
+
+
+/* Referral programme: code entry, discount summary and referred-student badge */
+.referral-entry-field{padding:15px;border:1px solid #c7d9e9;border-radius:10px;background:#f6faff}
+.referral-entry-field small{display:block;margin-top:6px;color:#526b83;font-size:12px;line-height:1.55}
+.checkout-referral-box{display:grid;gap:12px;margin:20px 0;padding:20px;border:1px solid #c9d9e8;border-radius:12px;background:linear-gradient(135deg,#f7fbff,#eff7f2)}
+.checkout-referral-box h3{margin:5px 0;font-size:20px;color:var(--navy)}
+.checkout-referral-box p{margin:0;color:var(--muted);font-size:13px}
+.checkout-referral-controls{display:flex;gap:10px;align-items:center}
+.checkout-referral-controls input{min-width:0;flex:1;width:100%;padding:12px 13px;border:1px solid #c9d7e5;border-radius:8px;background:#fff;text-transform:uppercase}
+.checkout-referral-controls input:focus,.referral-entry-field input:focus{outline:3px solid rgba(44,106,160,.16);border-color:#4b82b1}
+#checkoutReferralMessage .notice{margin:0}
+.student-referral-benefit{box-shadow:none}
+@media(max-width:520px){.checkout-referral-controls{align-items:stretch;flex-direction:column}.checkout-referral-controls .btn{width:100%}}
