@@ -34,7 +34,7 @@ Deno.serve(async (req: Request) => {
   if (!apiUser || !apiKey) return json({ error: "Sifalo Pay is not configured yet. The college must add SIFALO_API_USER and SIFALO_API_KEY as Supabase Edge Function secrets." }, 503);
 
   const admin = createClient(url, service, { auth: { persistSession: false, autoRefreshToken: false } });
-  const { data: profile, error: profileError } = await admin.from("profiles").select("role,account_status,referral_code_used,referred_by_affiliate_id").eq("id", authData.user.id).maybeSingle();
+  const { data: profile, error: profileError } = await admin.from("profiles").select("role,account_status,referral_code_used,referred_by_affiliate_id,referral_discount_percent").eq("id", authData.user.id).maybeSingle();
   if (profileError || !profile || profile.role !== "student" || profile.account_status !== "approved") {
     return json({ error: "Only approved student accounts can make a payment." }, 403);
   }
@@ -78,10 +78,7 @@ Deno.serve(async (req: Request) => {
           .maybeSingle();
         if (affiliateError) throw affiliateError;
         if (affiliate) {
-          const { data: settings, error: settingsError } = await admin.from("affiliate_settings")
-            .select("referral_discount_percent").eq("id", true).maybeSingle();
-          if (settingsError) throw settingsError;
-          discountPercent = Math.min(50, Math.max(0, Number(settings?.referral_discount_percent ?? 10)));
+          discountPercent = Math.min(50, Math.max(0, Number(profile.referral_discount_percent ?? 0)));
           referralCode = affiliate.referral_code;
         }
       }
