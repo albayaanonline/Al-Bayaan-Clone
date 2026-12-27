@@ -1369,3 +1369,77 @@ html[data-theme="dark"] .theme-toggle{background:#17243A;color:#EDF1FA;border-co
 [data-theme="dark"] .ab-affiliate-home-card{background:linear-gradient(115deg,#1b3048,#182536);border-color:rgba(145,180,215,.24)}
 [data-theme="dark"] .ab-affiliate-copy .eyebrow{color:#a9c9e9}
 [data-theme="dark"] .ab-affiliate-copy p{color:#c0d0e1}
+
+
+/* Admin workspace refresh · polished, responsive visual system */
+body.admin-workspace-active{background:#f3f6fb}
+body.admin-workspace-active .admin-page{background:linear-gradient(135deg,#f5f8fc 0%,#f2f5fa 55%,#edf3fa 100%)}
+body.admin-workspace-active .admin-layout{grid-template-columns:264px minmax(0,1fr)}
+body.admin-workspace-active .admin-sidebar{
+ background:linear-gradient(165deg,#142e4b 0%,#173b60 62%,#102740 100%);
+ color:#eaf2fb;border-right:1px solid #294967;padding:25px 17px 20px
+}
+body.admin-workspace-active .admin-sidebar-top{border-bottom-color:rgba(255,255,255,.13);margin-bottom:22px;padding:0 3px 22px}
+body.admin-workspace-active .admin-workspace-mark{background:#f2f7fc;color:#173b60;border-radius:13px;box-shadow:0 5px 16px rgba(0,0,0,.13)}
+body.admin-workspace-active .admin-sidebar-top strong{color:#fff;font-size:16px}
+body.admin-workspace-active .admin-sidebar-top small{color:#b5c8dc}
+body.admin-workspace-active .admin-sidebar-kicker{color:#9eb9d3;letter-spacing:1.5px}
+body.admin-workspace-active .admin-nav-caption{color:#8ea9c3;font-size:9px;letter-spacing:1.5px}
+body.admin-workspace-active .admin-nav-btn{color:#d0deeb;border-color:transparent;border-radius:9px;min-height:43px;padding:0 12px}
+body.admin-workspace-active .admin-nav-btn:before{content:"";width:6px;height:6px;border-radius:2px;background:#7897b7;margin-right:11px;flex:0 0 6px;transform:rotate(45deg);transition:background .16s,transform .16s}
+body.admin-workspace-active .admin-nav-btn:hover{background:rgba(255,255,255,.09);color:#fff}
+body.admin-workspace-active .admin-nav-btn:hover:before{background:#d9e9f8;transform:rotate(45deg) scale(1.2)}
+body.admin-workspace-active .admin-nav-btn.active{background:#f1f6fc;color:#173b60;border-color:rgba(255,255,255,.2);box-shadow:0 5px 15px rgba(3,17,31,.13);font-weight:800}
+body.admin-workspace-active .admin-nav-btn.active:before{background:#2b6599}
+body.admin-workspace-active .admin-sidebar-foot{border-top-color:rgba(255,255,255,.14);color:#f3f7fc}
+body.admin-workspace-active .admin-sidebar-foot small{color:#a9bfd4}
+body.admin-workspace-active .admin-role-mark{display:grid;place-items:center;background:#294b6d;color:#fff;border:1px solid #416486;border-radius:11px}
+body.admin-workspace-active .admin-main{padding-left:clamp(22px,3.4vw,56px);padding-right:clamp(22px,3.4vw,56px)}
+body.admin-workspace-active .admin-main-head{background:rgba(243,246,251,.94);border-bottom-color:#dce5ef;margin-bottom:24px;min-height:112px}
+body.admin-workspace-active .admin-main-head h1{font-size:clamp(26px,2.3vw,34px);letter-spacing:-1px}
+body.admin-workspace-active .admin-main-head p{font-size:13px;line-height:1.55}
+body.admin-workspace-active .admin-site-link{border-radius:9px;padding:11px 15px;box-shadow:0 3px 10px rgba(22,46,75,.035)}
+body.admin-workspace-active .admin-site-link:hover{box-shadow:0 7px 18px rgba(22,46,75,.08);transform:translateY(-1px)}
+body.admin-workspace-active .admin-stat{position:relative;overflow:hidden;border-radius:13px;border-color:#e0e8f1;box-shadow:0 5px 20px rgba(24,53,83,.035);transition:transform .18s ease,box-shadow .18s ease}
+body.admin-workspace-active .admin-stat:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(24,53,83,.075)}
+body.admin-workspace-active .admin-stat:after{content:"";position:absolute;width:86px;height:86px;right:-35px;top:-35px;border:14px solid #edf3fa;border-radius:50%;pointer-events:none}
+body.admin-workspace-active .admin-stat b{font-size:clamp(29px,2.5vw,38px);letter-spacing:-1.3px}
+body.admin-workspace-active .panel,
+body.admin-workspace-active .admin-panel,
+body.admin-workspace-active .affiliate-settings,
+body.admin-workspace-active .admin-table-card{border-radius:13px;border-color:#e0e8f1;box-shadow:0 5px 20px rgba(24,53,83,.035)}
+body.admin-workspace-active .tablewrap{border-color:#e0e8f1;border-radius:11px;background:#fff}
+body.admin-workspace-active .table th{background:#f5f8fc;color:#5b6f84;padding-top:14px;padding-bottom:14px}
+body.admin-workspace-active .table td{padding-top:14px;padding-bottom:14px}
+body.admin-workspace-active .table tbody tr:hover{background:#f8fbff}
+body.admin-workspace-active .tabs{gap:7px;border-bottom-color:#dce5ef}
+body.admin-workspace-active .tab{border-radius:8px 8px 0 0}
+body.admin-workspace-active .tab.active{background:#eaf2fb}
+body.admin-workspace-active .btn{border-radius:8px;box-shadow:0 3px 9px rgba(18,62,103,.08)}
+body.admin-workspace-active .btn.light{box-shadow:none;background:#fff}
+body.admin-workspace-active .field input,
+body.admin-workspace-active .field select,
+body.admin-workspace-active .field textarea{border-radius:9px}
+body.admin-workspace-active .notice,
+body.admin-workspace-active .empty{border-radius:10px}
+body.admin-workspace-active .pill{padding:5px 9px}
+@media(max-width:900px){
+ body.admin-workspace-active .admin-layout{grid-template-columns:218px minmax(0,1fr)}
+ body.admin-workspace-active .admin-sidebar{padding-left:13px;padding-right:13px}
+}
+@media(max-width:760px){
+ body.admin-workspace-active .admin-layout{display:flex;flex-direction:column}
+ body.admin-workspace-active .admin-sidebar{background:linear-gradient(105deg,#142e4b,#1b456b);border-bottom-color:#294967;padding:13px 16px 12px}
+ body.admin-workspace-active .admin-sidebar-top{border-bottom-color:rgba(255,255,255,.13)}
+ body.admin-workspace-active .admin-nav-btn{background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.1);color:#e2edf7}
+ body.admin-workspace-active .admin-nav-btn.active{background:#f1f6fc;color:#173b60}
+ body.admin-workspace-active .admin-nav-btn:before{display:none}
+ body.admin-workspace-active .admin-main-head{background:transparent}
+ body.admin-workspace-active .admin-main{padding-bottom:34px}
+}
+@media(prefers-reduced-motion:reduce){
+ body.admin-workspace-active .admin-stat,
+ body.admin-workspace-active .admin-site-link,
+ body.admin-workspace-active .admin-nav-btn,
+ body.admin-workspace-active .admin-nav-btn:before{transition:none}
+}
