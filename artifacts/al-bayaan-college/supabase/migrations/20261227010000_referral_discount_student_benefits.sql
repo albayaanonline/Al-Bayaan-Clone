@@ -171,3 +171,51 @@ drop trigger if exists process_sifalo_affiliate_commission on public.sifalo_orde
 create trigger process_sifalo_affiliate_commission
 after update of status on public.sifalo_orders
 for each row execute function public.process_sifalo_affiliate_commission();
+
+
+-- Keep the attribution and discount locked on the student profile when a referral URL is used.
+create or replace function public.attribute_affiliate_referral(p_code text)
+returns jsonb language plpgsql security definer
+set search_path to 'public','auth'
+as $function$
+declare uid uuid:=auth.uid(); aff public.affiliate_accounts%rowtype; prof public.profiles%rowtype; discount numeric(5,2);
+begin
+ if uid is null then raise exception 'Sign in first.'; end if;
+ select * into prof from public.profiles where id=uid for update;
+ if not found or prof.role<>'student' or prof.account_status<>'approved' then return jsonb_build_object('attributed',false); end if;
+ select * into aff from public.affiliate_accounts where referral_code=upper(trim(p_code)) and status='active';
+ if not found or aff.user_id=uid then return jsonb_build_object('attributed',false); end if;
+ if prof.referred_by_affiliate_id is not null and prof.referred_by_affiliate_id<>aff.user_id then return jsonb_build_object('attributed',false); end if;
+ select least(50,greatest(0,coalesce(referral_discount_percent,10))) into discount from public.affiliate_settings where id=true;
+ discount:=coalesce(discount,10);
+ update public.profiles set referred_by_affiliate_id=aff.user_id,referral_code_used=aff.referral_code,referral_discount_percent=discount,updated_at=now() where id=uid;
+ insert into public.affiliate_referrals(affiliate_user_id,referred_user_id,referral_code) values(aff.user_id,uid,aff.referral_code) on conflict (referred_user_id) do nothing;
+ return jsonb_build_object('attributed',exists(select 1 from public.affiliate_referrals r where r.referred_user_id=uid and r.affiliate_user_id=aff.user_id),'discount_percent',discount);
+end $function$;
+
+-- Use the discount locked on the student's profile for manual payment requests too.
+create or replace function private.submit_payment_request(
+ p_course_id uuid,p_package_id uuid,p_payment_method_id uuid,p_transaction_reference text,p_proof_file_path text
+) returns uuid language plpgsql security definer
+set search_path = public,private,auth,storage,pg_catalog
+as $$
+declare uid uuid:=auth.uid(); price_value numeric(10,2); original_value numeric(10,2); discount_value numeric(5,2):=0; code_value text; affiliate_id uuid; req uuid; ids uuid[];
+begin
+ if uid is null then raise exception 'Authentication required'; end if;
+ if (p_course_id is null)=(p_package_id is null) then raise exception 'Choose exactly one course or package'; end if;
+ if length(trim(coalesce(p_transaction_reference,'')))<4 then raise exception 'Enter a valid transaction reference'; end if;
+ if p_proof_file_path is null or split_part(p_proof_file_path,'/',1)<>uid::text then raise exception 'Invalid payment proof path'; end if;
+ if not exists(select 1 from storage.objects where bucket_id='payment-proofs' and name=p_proof_file_path) then raise exception 'Payment screenshot is missing'; end if;
+ if not exists(select 1 from public.payment_methods where id=p_payment_method_id and is_enabled) then raise exception 'Selected payment method is unavailable'; end if;
+ if p_course_id is not null then select price into original_value from public.courses where id=p_course_id and is_published; ids:=array[p_course_id];
+ else select price into original_value from public.packages where id=p_package_id and is_active; select array_agg(course_id) into ids from public.package_courses where package_id=p_package_id; if coalesce(cardinality(ids),0)=0 then raise exception 'Package has no courses'; end if; end if;
+ if original_value is null then raise exception 'Selected offering is unavailable'; end if;
+ select p.referral_code_used,p.referred_by_affiliate_id,p.referral_discount_percent into code_value,affiliate_id,discount_value from public.profiles p where p.id=uid and p.role='student' and p.account_status='approved';
+ if affiliate_id is null or code_value is null or not exists(select 1 from public.affiliate_accounts a where a.user_id=affiliate_id and a.referral_code=code_value and a.status='active') then discount_value:=0; end if;
+ discount_value:=least(50,greatest(0,coalesce(discount_value,0))); price_value:=round(original_value*(1-discount_value/100),2);
+ if exists(select 1 from public.payment_requests pr where pr.student_id=uid and pr.status='pending' and (pr.course_id=any(ids) or pr.package_id=p_package_id)) then raise exception 'You already have a pending payment request for this course'; end if;
+ insert into public.payment_requests(student_id,course_id,package_id,payment_method_id,amount,original_amount,discount_percent,discount_amount,referral_code,transaction_reference,proof_file_path)
+ values(uid,p_course_id,p_package_id,p_payment_method_id,price_value,original_value,discount_value,round(original_value-price_value,2),code_value,trim(p_transaction_reference),p_proof_file_path) returning id into req;
+ if p_package_id is not null then insert into public.payment_request_courses(payment_request_id,course_id) select req,course_id from public.package_courses where package_id=p_package_id; end if;
+ return req;
+end $$;
