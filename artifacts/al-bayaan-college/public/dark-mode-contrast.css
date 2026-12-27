@@ -265,3 +265,26 @@ html[data-theme="dark"] body .practice-audio-open {
 html[data-theme="dark"] body .practice-hero-mark {
   background:#2b5b82!important;color:#fff!important;
 }
+
+
+/* Consistent slim illustrated footer banner on all pages. */
+.site-footer .footer-sky {
+  height:160px!important;
+  background-image:url("footer-learning-banner.svg")!important;
+  background-size:cover!important;
+  background-position:center 54%!important;
+  background-repeat:no-repeat!important;
+  background-color:#dceaf7!important;
+  filter:none!important;
+}
+.site-footer .footer-sky svg,
+.site-footer .footer-cloud,
+.site-footer .footer-orbit {display:none!important;opacity:0!important}
+@media(max-width:700px) {
+  .site-footer .footer-sky {height:100px!important;background-position:center 54%!important}
+}
+
+/* Practice voice controls: visible feedback and tap targets on mobile. */
+html body .practice-recorder-actions button {touch-action:manipulation}
+html body .practice-recorder audio {min-height:42px}
+html body #practiceVoiceMessage {white-space:normal;overflow-wrap:anywhere;line-height:1.65}
