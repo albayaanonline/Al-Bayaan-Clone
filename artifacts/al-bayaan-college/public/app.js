@@ -214,30 +214,42 @@ function typeHomeHeroText(){
  title.dataset.rotating="true";
  const so=lang==="so";
  const titles=so?["Wax ku baro Al-Bayaan College","Baro maanta, dhis mustaqbalkaaga","Aqoontaadu waa mustaqbalkaaga"]:["Learn with Al-Bayaan College","Learn today, shape your future","Knowledge builds your future"];
- const fullDescription=(description.textContent||"").trim();
+ const descriptions=so?[
+ "Ku tallaabo aqoon cusub, kobci xirfadahaaga, kuna baro koorsooyin tayo leh oo ay diyaarisay Al-Bayaan College. Wax ku baro waqtigaaga, agabka koorsooyinka aad iibsatayna hal meel kaga wada hel.",
+ "Mustaqbalkaaga ku dhis aqoon iyo xirfado cusub. Ka dooro koorsooyinka Al-Bayaan College kuwa ku habboon yoolalkaaga, kuna baro si fudud waqtiga iyo xawaaraha adiga kuu fiican.",
+ "Bilow safarkaaga waxbarasho maanta. Hel casharro habaysan, kobci awooddaada, oo si sahlan uga gal agabka koorsooyinkaaga akoonkaaga Al-Bayaan College."
+ ]:[
+ "Build new knowledge and strengthen your skills with quality courses from Al-Bayaan College. Learn at your own pace and access the learning materials you have purchased in one place.",
+ "Invest in your future with practical learning. Explore courses that match your goals, develop useful skills and study whenever it works best for you.",
+ "Start your learning journey today. Follow structured lessons, grow your confidence and return to your purchased course materials whenever you need them."
+ ];
  const one=document.createElement("span");one.className="hero-title-tone-one";
  const two=document.createElement("span");two.className="hero-title-tone-two";
  title.replaceChildren(one,two);
- title.setAttribute("aria-label",titles[0]);
- let index=0;
+ let titleIndex=0,descriptionIndex=0;
  const paintTitle=()=>{
-   const words=titles[index].split(" ");
+   const words=titles[titleIndex].split(" ");
    const cut=Math.max(1,Math.ceil(words.length/2));
    one.textContent=words.slice(0,cut).join(" ");
    two.textContent=(words.length>cut?" "+words.slice(cut).join(" "):"");
-   title.setAttribute("aria-label",titles[index]);
-   title.classList.remove("hero-title-change");
-   void title.offsetWidth;
-   title.classList.add("hero-title-change");
+   title.setAttribute("aria-label",titles[titleIndex]);
+   title.classList.remove("hero-title-change");void title.offsetWidth;title.classList.add("hero-title-change");
  };
- paintTitle();
- if(!description.dataset.colorCycle){
-   description.dataset.colorCycle="true";
-   description.classList.add("hero-description-color-cycle");
-   description.textContent=fullDescription;
- }
+ const paintDescription=(animate=true)=>{
+   if(animate){description.classList.add("hero-description-changing");}
+   const finish=()=>{
+     description.textContent=descriptions[descriptionIndex];
+     description.setAttribute("aria-label",descriptions[descriptionIndex]);
+     description.classList.remove("hero-description-changing");
+     description.classList.add("hero-description-color-cycle");
+   };
+   if(animate&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+     window.setTimeout(finish,260);
+   }else finish();
+ };
+ paintTitle();paintDescription(false);
  if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-   window.setInterval(()=>{index=(index+1)%titles.length;paintTitle()},4200);
+   window.setInterval(()=>{titleIndex=(titleIndex+1)%titles.length;descriptionIndex=(descriptionIndex+1)%descriptions.length;paintTitle();paintDescription(true)},5200);
  }
 }
 async function loadPublicSiteContent(){try{await ensureSupabase();const {data,error}=await sb.from("site_content").select("*").eq("id",true).maybeSingle();if(error||!data)return;const suffix=lang==="so"?"so":"en";const fields=[["homeHeroTitle","hero_title"],["homeHeroSubtitle","hero_subtitle"],["homeHeroDescription","hero_description"],["homeIntroTitle","intro_title"],["homeIntroDescription","intro_description"]];for(const [id,key] of fields){const el=$("#"+id);if(el)el.textContent=data[key+"_"+suffix]||el.textContent}}catch(error){console.warn("Homepage content could not be refreshed",error)}}
