@@ -4,32 +4,46 @@ let sb=null, supabasePromise=null;
 const app=document.getElementById("app");
 const mainNav=document.getElementById("links");
 if(mainNav){
- const navItems=[
-  ["index.html","Home","Hoyga"],
-  ["courses.html","Courses","Koorsooyinka"],
-  ["packages.html","Packages","Xirmooyinka"],
-  ["payments.html","Payments","Lacag-bixinta"],
-  ["practice.html","Practice","Tababar"],
-  ["dashboard.html","Student Dashboard","Dashboard-ka ardayga"]
+ const groups=[
+  {label:"Home",so:"Hoyga",items:[
+   ["index.html","Home","Hoyga"],
+   ["index.html#about","About","Nagu saabsan"],
+   ["index.html#services","Services","Adeegyadayada"],
+   ["index.html#teachers","Teachers","Macallimiinta"],
+   ["index.html#student-stories","Student stories","Falcelinta ardayda"],
+   ["index.html#faq","FAQ","Su'aalaha"],
+   ["index.html#contact","Contact","Nala soo xiriir"]
+  ]},
+  {label:"Learning",so:"Waxbarasho",items:[
+   ["courses.html","Courses","Koorsooyinka"],
+   ["packages.html","Packages","Xirmooyinka"],
+   ["payments.html","Payments","Lacag-bixinta"],
+   ["practice.html","Practice","Tababar"],
+   ["dashboard.html","Student Dashboard","Dashboard-ka ardayga"]
+  ]},
+  {label:"Community",so:"Ka qaybgal",items:[
+   ["affiliate.html","Affiliate Program","Barnaamijka gudbinta"]
+  ]}
  ];
- const existingDashboard=mainNav.querySelector("#studentDashboardLink");
- const keep=new Set(navItems.map(item=>item[0]));
- [...mainNav.querySelectorAll("a")].forEach(a=>{
-  const href=a.getAttribute("href")||"";
-  if(a.id==="studentDashboardLink") return;
-  if(!keep.has(href)) a.remove();
- });
- for(const [href,en,so] of navItems){
-  let a=href==="dashboard.html"?existingDashboard:mainNav.querySelector('a[href="'+href+'"]');
-  if(!a){a=document.createElement("a");a.href=href;mainNav.appendChild(a);}
-  a.dataset.abPrimaryNav=href;
-  a.dataset.navEn=en;
-  a.dataset.navSo=so;
-  if(href==="dashboard.html"){a.id="studentDashboardLink";a.href="login.html";}
-  a.textContent=en;
+ const oldLinks=[...mainNav.querySelectorAll("a")];
+ const dashboard=oldLinks.find(a=>a.id==="studentDashboardLink");
+ mainNav.replaceChildren();
+ for(const group of groups){
+  const details=document.createElement("details");
+  details.className="nav-group";
+  const summary=document.createElement("summary");
+  summary.dataset.navEn=group.label;summary.dataset.navSo=group.so;summary.textContent=group.label;
+  details.appendChild(summary);
+  const submenu=document.createElement("div");submenu.className="nav-submenu";
+  for(const [href,en,so] of group.items){
+   let a=oldLinks.find(link=>(link.getAttribute("href")||"")===href);
+   if(!a){a=document.createElement("a");a.href=href;}
+   a.dataset.abPrimaryNav=href;a.dataset.navEn=en;a.dataset.navSo=so;a.textContent=en;
+   if(href==="dashboard.html"){a.id="studentDashboardLink";a.href="login.html";}
+   submenu.appendChild(a);
+  }
+  details.appendChild(submenu);mainNav.appendChild(details);
  }
- const order=navItems.map(x=>x[0]);
- [...mainNav.querySelectorAll("a")].sort((a,b)=>order.indexOf(a.dataset.abPrimaryNav)-order.indexOf(b.dataset.abPrimaryNav)).forEach(a=>mainNav.appendChild(a));
 }
 if(!document.querySelector('[aria-label="Contact Al-Bayaan admin on WhatsApp"]')){
  const whatsapp=document.createElement("a");
