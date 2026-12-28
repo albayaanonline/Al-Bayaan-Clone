@@ -77,13 +77,12 @@ function installSupportWidget(){
   finally{send.disabled=false;input.disabled=false;input.focus()}
  };
 }
-installSupportWidget();
-
 const catalog=window.ALBAYAAN_CATALOG||{};
 let session=null, profile=null, studentCourseIds=new Set(), studentEntitlementsLoaded=true, courses=Array.isArray(catalog.courses)?catalog.courses:[], packages=Array.isArray(catalog.packages)?catalog.packages:[], methods=[], currentCourse=null, currentTab="overview", currentStudentPage=1, currentAccountRequestPage=1, currentStudentSearch="", currentAccountRequestSearch="", activeCourseId=null, courseEditorRequest=0, studentAnnouncementsCache=[], studentAnnouncementReadIds=new Set(), realtimeChannel=null, realtimeIdentity=null, realtimeRefreshTimer=null, realtimePollTimer=null, lastResumeSync=0, syncResumeHandlersInstalled=false, lang=(localStorage.getItem("albayaan-language")||"en");
 const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=n=>"$"+Number(n||0).toFixed(2), date=s=>s?new Date(s).toLocaleDateString():"—";
 let activeStudentPanel=null,studentPanelRequest=0,studentNotificationDismissHandlersBound=false;
+installSupportWidget();
 const params=()=>{let x=location.hash.slice(1).split("/"),file=location.pathname.split("/").pop().replace(/\.html?$/i,"").toLowerCase(),routes={"":"home","index":"home","courses":"courses","course-details":"course","packages":"packages","package-details":"package","checkout":"checkout","payments":"payments","login":"login","register":"register","dashboard":"dashboard","learning":"learn","practice":"practice","admin":"admin","reset-password":"reset","bootstrap":"bootstrap","affiliate":"affiliate","teachers":"teachers","shares":"shares"};const sectionAnchors=["about","services","teachers","student-stories","faq","contact","courses"];return {page:sectionAnchors.includes(x[0])?"home":x[0]||routes[file]||"home",slug:x.slice(1).join("/")}};
 const msg=(text,type="notice")=>'<div class="notice '+type+'">'+esc(text)+'</div>';
 function shell(title,subtitle,body){
@@ -1017,7 +1016,7 @@ async function renderAdminSupportChat(area){
  const refresh=$("#abAdminChatRefresh");if(refresh)refresh.onclick=()=>renderAdminSupportChat(area);
  const reply=$("#abAdminReplyForm");if(reply)reply.onsubmit=async e=>{e.preventDefault();const button=reply.querySelector("button"),content=String(new FormData(reply).get("content")||"").trim();if(!content||!selected)return;button.disabled=true;try{const {error:insertError}=await sb.from("support_messages").insert({conversation_id:selected.id,sender_id:session.user.id,sender_role:"admin",content});if(insertError)throw insertError;const now=new Date().toISOString();const {error:updateError}=await sb.from("support_conversations").update({updated_at:now,last_message_at:now}).eq("id",selected.id);if(updateError)throw updateError;await logAdminActivity("support_chat_reply","support_conversations",selected.id,{});await renderAdminSupportChat(area)}catch(e){setMessage("abAdminReplyStatus",e.message||"Could not send reply.","error");button.disabled=false}};
  const close=$("#abAdminCloseChat"),reopen=$("#abAdminReopenChat");for(const [button,status] of [[close,"closed"],[reopen,"open"]])if(button)button.onclick=async()=>{button.disabled=true;const {error:statusError}=await sb.from("support_conversations").update({status,updated_at:new Date().toISOString()}).eq("id",selected.id);if(statusError){alert(statusError.message);button.disabled=false;return}await renderAdminSupportChat(area)};
- if(params().page==="admin")adminSupportTimer=setInterval(()=>{if(params().page==="admin"&&currentTab==="support-chat")renderAdminSupportChat(area).catch(e=>console.warn("Support chat refresh failed",e))},7000);
+ if(params().page==="admin")adminSupportTimer=setInterval(()=>{if(params().page==="admin"&&currentTab==="support-chat"&&!$(".ab-admin-reply textarea:focus"))renderAdminSupportChat(area).catch(e=>console.warn("Support chat refresh failed",e))},7000);
 }
 
 async function renderActivityHistory(area){
