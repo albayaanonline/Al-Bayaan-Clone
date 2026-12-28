@@ -1800,3 +1800,42 @@ html[data-theme="dark"] body :is(hr,fieldset,details,summary,.divider,.separator
 html[data-theme="dark"] body :is(code,pre,kbd,.code,.inline-code){background:#0b1927!important;color:#dcecff!important;border-color:#344b60!important}
 html[data-theme="dark"] body img,html[data-theme="dark"] body video,html[data-theme="dark"] body canvas{filter:none!important}
 html[data-theme="dark"] .theme-toggle{background:#203950!important;color:#fff!important;border:1px solid #526d85!important}
+
+
+/* Home page CTA contrast and photographic footer artwork. */
+.banner h2,
+html[data-theme="dark"] .banner h2 {
+  color: #ffffff !important;
+  text-shadow: 0 2px 12px rgba(4, 24, 43, .22);
+  line-height: 1.16;
+  text-wrap: balance;
+}
+.banner p,
+html[data-theme="dark"] .banner p {
+  color: #e7f1fb !important;
+}
+.site-footer .footer-sky {
+  height: clamp(170px, 22vw, 250px) !important;
+  background-color: #dceaf6 !important;
+  background-image:
+    linear-gradient(90deg, rgba(9, 43, 76, .10), rgba(9, 43, 76, .04)),
+    url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1800&q=85") !important;
+  background-size: cover !important;
+  background-position: center 43% !important;
+  background-repeat: no-repeat !important;
+}
+.site-footer .footer-sky svg {
+  display: none !important;
+}
+html[data-theme="dark"] .site-footer .footer-sky {
+  filter: none !important;
+  background-image:
+    linear-gradient(90deg, rgba(4, 19, 34, .30), rgba(4, 19, 34, .12)),
+    url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1800&q=85") !important;
+}
+@media (max-width: 600px) {
+  .site-footer .footer-sky {
+    height: 165px !important;
+    background-position: center 45% !important;
+  }
+}
