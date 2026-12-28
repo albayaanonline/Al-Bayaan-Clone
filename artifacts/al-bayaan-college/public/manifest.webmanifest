@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "name": "Al-Bayaan College",
+  "short_name": "Al-Bayaan",
+  "description": "Al-Bayaan College online learning platform",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f5f8fc",
+  "theme_color": "#162E4B",
+  "lang": "en",
+  "categories": ["education"],
+  "icons": [
+    {
+      "src": "/pwa-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
