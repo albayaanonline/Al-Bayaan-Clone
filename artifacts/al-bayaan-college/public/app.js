@@ -1434,3 +1434,63 @@ function showRenderError(error){console.error("Page render failed",error);app.in
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", showOnVisit, { once: true });
   else showOnVisit();
 })();
+
+
+/* Official social media links in the shared site footer. */
+(()=> {
+  const mountOfficialSocials=()=>{
+    const footer=document.querySelector(".site-footer .footer-main");
+    if(!footer||footer.querySelector(".ab-social-section"))return;
+    const shell=footer.querySelector(".footer-content")||footer.querySelector(".shell");
+    if(!shell)return;
+    const section=document.createElement("section");
+    section.className="ab-social-section";
+    section.setAttribute("aria-label","Official Al-Bayaan College social media");
+    section.innerHTML=`
+      <div class="ab-social-heading">
+        <span class="ab-social-kicker">STAY CONNECTED</span>
+        <h2>Nagala Soco Baraha Rasmiga ah</h2>
+        <p>La xiriir Al-Bayaan College oo nagala soco wararkii ugu dambeeyey.</p>
+      </div>
+      <div class="ab-social-links">
+        <a class="ab-social-link ab-social-telegram" href="https://t.me/AL_bayaanonline" target="_blank" rel="noopener noreferrer" aria-label="Al-Bayaan College Telegram channel">
+          <span class="ab-social-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21.7 3.4 18.5 20c-.2 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.3.3-.6.6-1.2.6l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6.1 13.7 1.2 12.2c-1.1-.3-1.1-1.1.2-1.6L20.5 3.1c.9-.3 1.6.2 1.2.3Z" fill="currentColor"/></svg></span>
+          <span><strong>Telegram</strong><small>Ku biir channel-keena</small></span><span class="ab-social-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="ab-social-link ab-social-tiktok" href="https://www.tiktok.com/@albayaan.pro?_r=1&_t=ZS-9CbgVqaNCXV" target="_blank" rel="noopener noreferrer" aria-label="Al-Bayaan College TikTok account">
+          <span class="ab-social-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19.6 7.1a6.8 6.8 0 0 1-4.1-1.4v8.1a6.3 6.3 0 1 1-5.4-6.2v3.5a2.9 2.9 0 1 0 1.9 2.7V2h3.5c.2 2.3 1.7 4.2 4.1 4.8v.3Z" fill="currentColor"/></svg></span>
+          <span><strong>TikTok</strong><small>Daawo muuqaalladeenna</small></span><span class="ab-social-arrow" aria-hidden="true">↗</span>
+        </a>
+        <span class="ab-social-link ab-social-facebook ab-social-pending" role="note" aria-label="Facebook page link coming soon">
+          <span class="ab-social-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.2v2.2H7.7V13h2.7v8h3.1Z" fill="currentColor"/></svg></span>
+          <span><strong>Facebook</strong><small>Link-ga rasmiga ah wuu soo socdaa</small></span><span class="ab-social-arrow" aria-hidden="true">…</span>
+        </span>
+      </div>`;
+    const style=document.createElement("style");
+    style.textContent=`
+      .ab-social-section{max-width:1180px;margin:0 auto;padding:30px 24px 24px;border-top:1px solid rgba(148,163,184,.24);text-align:center}
+      .ab-social-heading{margin:0 auto 20px;max-width:560px}
+      .ab-social-kicker{display:block;font-size:11px;letter-spacing:.16em;font-weight:800;color:#6b91b9;margin-bottom:8px}
+      .ab-social-heading h2{margin:0;color:var(--ink,#183957);font-size:clamp(20px,3vw,27px);line-height:1.25}
+      .ab-social-heading p{margin:8px 0 0;color:var(--muted,#64748b);font-size:14px;line-height:1.6}
+      .ab-social-links{display:flex;justify-content:center;align-items:stretch;gap:12px;flex-wrap:wrap}
+      .ab-social-link{box-sizing:border-box;display:flex;align-items:center;gap:11px;min-width:220px;max-width:300px;flex:1 1 220px;padding:13px 15px;border:1px solid var(--border,#dbe4ed);border-radius:15px;background:var(--card,#fff);color:var(--ink,#183957);text-decoration:none;text-align:left;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+      a.ab-social-link:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(20,50,80,.12);border-color:#9bb9d4}
+      .ab-social-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:13px;color:white}
+      .ab-social-icon svg{width:23px;height:23px}
+      .ab-social-telegram .ab-social-icon{background:#229ed9}.ab-social-tiktok .ab-social-icon{background:#101010}.ab-social-facebook .ab-social-icon{background:#1877f2}
+      .ab-social-link strong,.ab-social-link small{display:block}
+      .ab-social-link strong{font-size:14px;line-height:1.4}.ab-social-link small{font-size:11px;line-height:1.45;color:var(--muted,#64748b);margin-top:2px}
+      .ab-social-arrow{margin-left:auto;font-size:20px;font-weight:700;opacity:.65}
+      .ab-social-pending{opacity:.78;cursor:default}
+      html[data-theme="dark"] .ab-social-heading h2,html[data-theme="dark"] .ab-social-link{color:#edf4fb}
+      html[data-theme="dark"] .ab-social-link{background:#102238;border-color:#30475d}
+      @media(max-width:520px){.ab-social-section{padding:24px 14px 18px}.ab-social-links{gap:9px}.ab-social-link{min-width:0;max-width:none;flex-basis:100%;padding:11px 12px}.ab-social-icon{width:39px;height:39px;flex-basis:39px}}
+      @media(prefers-reduced-motion:reduce){.ab-social-link{transition:none}}
+    `;
+    document.head.appendChild(style);
+    footer.appendChild(section);
+  };
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mountOfficialSocials,{once:true});
+  else mountOfficialSocials();
+})();
