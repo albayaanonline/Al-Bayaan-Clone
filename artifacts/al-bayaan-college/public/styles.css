@@ -2340,3 +2340,6 @@ html[data-theme="dark"] .cf-course-tile::after {
   .cf-course-tile, .cf-course-tile::after { animation: none !important; }
   .cf-course-tile { transition: none !important; }
 }
+
+/* Keep hidden navigation items hidden even when navigation layout styles are active. */
+#links a[hidden] { display: none !important; }
