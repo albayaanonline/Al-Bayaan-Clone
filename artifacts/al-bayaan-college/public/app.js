@@ -210,25 +210,35 @@ async function refreshPublicPackages(){try{await ensureSupabase();const {data,er
 async function refreshPublicCourses(){try{await ensureSupabase();const {data,error}=await sb.from("courses").select("*").eq("is_published",true).order("display_order");if(error)throw error;const previous=[...courses];const mapped=(data||[]).map(row=>{const old=previous.find(c=>c.id===row.id||c.slug===row.slug)||{};const subject=String(row.subject||"").toLowerCase();const fallback=previous.find(c=>String(c.subject||"").toLowerCase()===subject&&c.image)||previous[0]||{};return {...old,...row,image:row.image||old.image||fallback.image||"",image_alt:row.image_alt||old.image_alt||fallback.image_alt||("Course materials for "+row.title)}});courses.splice(0,courses.length,...mapped);studentCourseIds.clear();studentEntitlementsLoaded=true;if(session&&profile?.role==="student"){studentEntitlementsLoaded=false;const {data:entitlements,error:entitlementError}=await sb.from("course_entitlements").select("course_id,expires_at").eq("student_id",session.user.id).eq("status","active").or("expires_at.is.null,expires_at.gt."+new Date().toISOString());if(entitlementError)throw entitlementError;(entitlements||[]).forEach(row=>{if(row.course_id)studentCourseIds.add(row.course_id)});studentEntitlementsLoaded=true}const grid=$("#courseGrid");if(grid)grid.innerHTML=courses.map(courseCard).join("");const homeGrid=$("#homeCourseGrid");if(homeGrid)homeGrid.innerHTML=courses.map(courseCard).join("");const {page,slug}=params();if(page==="course"){const item=courses.find(c=>c.slug===decodeURIComponent(slug));if(item){app.innerHTML=await courseDetail(item.slug);bindPage("course");applyLanguage()}}}catch(error){studentEntitlementsLoaded=false;studentCourseIds.clear();console.warn("Public course catalogue or enrollment refresh failed",error)}}
 function typeHomeHeroText(){
  const title=$("#homeHeroTitle"),description=$("#homeHeroDescription");
- if(!title||!description||title.dataset.typing==="true")return;
- title.dataset.typing="true";
+ if(!title||!description||title.dataset.rotating==="true")return;
+ title.dataset.rotating="true";
  const so=lang==="so";
- let fullTitle=(title.textContent||"").trim(),fullDescription=(description.textContent||"").trim();
- if(so&&fullTitle==="Knowledge that opens doors.")fullTitle="Baro maanta, dhis mustaqbalkaaga.";
- if(so&&fullDescription.startsWith("Build your skills with structured courses"))fullDescription="Ku tallaabo aqoon cusub, kobci xirfadahaaga, kuna baro koorsooyin tayo leh oo ay diyaarisay Al-Bayaan College. Wax ku baro waqtigaaga, agabka koorsooyinka aad iibsatayna hal meel kaga wada hel.";
- const first=so?"Baro maanta,":"Knowledge that",second=so?" dhis mustaqbalkaaga.":" opens doors.";
- const known=fullTitle===(so?first+second:"Knowledge that opens doors.")||fullTitle==="Baro maanta, dhis mustaqbalkaaga.";
- const parts=known?[first,second]:[fullTitle,""];
+ const titles=so?["Wax ku baro Al-Bayaan College","Baro maanta, dhis mustaqbalkaaga","Aqoontaadu waa mustaqbalkaaga"]:["Learn with Al-Bayaan College","Learn today, shape your future","Knowledge builds your future"];
+ const fullDescription=(description.textContent||"").trim();
  const one=document.createElement("span");one.className="hero-title-tone-one";
  const two=document.createElement("span");two.className="hero-title-tone-two";
- const cursor=document.createElement("span");cursor.className="hero-typing-cursor";cursor.setAttribute("aria-hidden","true");cursor.textContent="|";
- title.replaceChildren(one,two,cursor);title.setAttribute("aria-label",fullTitle);
- const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- if(reduced){one.textContent=parts[0];two.textContent=parts[1];cursor.remove();description.textContent=fullDescription;return}
- let i=0;const all=parts[0]+parts[1];
- const typeDescription=()=>{description.textContent="";description.setAttribute("aria-label",fullDescription);let j=0;const typeChar=()=>{if(j>=fullDescription.length){description.classList.add("is-typed");return}description.textContent+=fullDescription[j++];setTimeout(typeChar,Math.max(9,Math.min(19,950/fullDescription.length)))};typeChar()};
- const typeTitle=()=>{if(i<parts[0].length){one.textContent+=parts[0][i++];setTimeout(typeTitle,58);return}if(i<all.length){two.textContent+=parts[1][i-parts[0].length];i++;setTimeout(typeTitle,58);return}cursor.classList.add("is-blinking");setTimeout(typeDescription,420)};
- description.textContent="";typeTitle();
+ title.replaceChildren(one,two);
+ title.setAttribute("aria-label",titles[0]);
+ let index=0;
+ const paintTitle=()=>{
+   const words=titles[index].split(" ");
+   const cut=Math.max(1,Math.ceil(words.length/2));
+   one.textContent=words.slice(0,cut).join(" ");
+   two.textContent=(words.length>cut?" "+words.slice(cut).join(" "):"");
+   title.setAttribute("aria-label",titles[index]);
+   title.classList.remove("hero-title-change");
+   void title.offsetWidth;
+   title.classList.add("hero-title-change");
+ };
+ paintTitle();
+ if(!description.dataset.colorCycle){
+   description.dataset.colorCycle="true";
+   description.classList.add("hero-description-color-cycle");
+   description.textContent=fullDescription;
+ }
+ if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+   window.setInterval(()=>{index=(index+1)%titles.length;paintTitle()},4200);
+ }
 }
 async function loadPublicSiteContent(){try{await ensureSupabase();const {data,error}=await sb.from("site_content").select("*").eq("id",true).maybeSingle();if(error||!data)return;const suffix=lang==="so"?"so":"en";const fields=[["homeHeroTitle","hero_title"],["homeHeroSubtitle","hero_subtitle"],["homeHeroDescription","hero_description"],["homeIntroTitle","intro_title"],["homeIntroDescription","intro_description"]];for(const [id,key] of fields){const el=$("#"+id);if(el)el.textContent=data[key+"_"+suffix]||el.textContent}}catch(error){console.warn("Homepage content could not be refreshed",error)}}
 function go(page){
