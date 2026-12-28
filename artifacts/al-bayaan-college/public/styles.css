@@ -2398,3 +2398,25 @@ html[data-theme="dark"] .cf-course-tile::after {
   .top .navright { gap: 6px; }
   .top .navright .btn { padding: 8px 9px; }
 }
+
+
+/* Compact grouped navigation: related site sections live inside small dropdowns. */
+#links .nav-group{position:relative;display:block;flex:0 0 auto;margin:0}
+#links .nav-group>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;font-weight:700;color:var(--ink);white-space:nowrap}
+#links .nav-group>summary::-webkit-details-marker{display:none}
+#links .nav-group>summary::after{content:"";width:7px;height:7px;border-right:1.8px solid currentColor;border-bottom:1.8px solid currentColor;transform:rotate(45deg);margin-top:-4px;opacity:.7}
+#links .nav-group[open]>summary{background:var(--soft)}
+#links .nav-submenu{display:none;position:absolute;top:calc(100% + 7px);left:0;min-width:220px;max-width:min(280px,calc(100vw - 28px));padding:7px;background:var(--card,#fff);border:1px solid var(--border);border-radius:13px;box-shadow:0 14px 36px rgba(18,46,75,.16);z-index:9995}
+#links .nav-group[open]>.nav-submenu{display:flex;flex-direction:column;gap:2px}
+#links .nav-submenu>a{display:flex;align-items:center;min-height:39px;padding:9px 11px;border-radius:8px;font-size:14px;line-height:1.35;white-space:normal}
+#links .nav-submenu>a:hover,#links .nav-submenu>a:focus-visible{background:var(--soft)}
+@media(max-width:900px){
+ #links.links{gap:7px!important}
+ #links .nav-group{width:100%;border:1px solid var(--border);border-radius:10px;overflow:visible}
+ #links .nav-group>summary{min-height:42px;padding:10px 12px;justify-content:space-between}
+ #links .nav-submenu{position:static;min-width:0;width:100%;max-width:none;padding:4px 8px 8px;border:0;border-radius:0;box-shadow:none;background:transparent}
+ #links .nav-submenu>a{min-height:36px;padding:8px 12px 8px 18px;font-size:13px}
+ #links .nav-group[open]>.nav-submenu{display:flex}
+}
+html[data-theme="dark"] #links .nav-group>summary{color:#edf4fb}
+html[data-theme="dark"] #links .nav-submenu{background:#101f30;border-color:#30475d}
