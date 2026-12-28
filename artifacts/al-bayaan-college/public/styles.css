@@ -2343,3 +2343,58 @@ html[data-theme="dark"] .cf-course-tile::after {
 
 /* Keep hidden navigation items hidden even when navigation layout styles are active. */
 #links a[hidden] { display: none !important; }
+
+
+/* Compact, contained mobile navigation: prevent oversized/overflowing menu panels. */
+@media (max-width: 900px) {
+  .top .nav #links.links {
+    display: none !important;
+    position: absolute !important;
+    top: calc(100% + 8px) !important;
+    left: auto !important;
+    right: 0 !important;
+    width: min(320px, calc(100vw - 32px)) !important;
+    max-width: calc(100vw - 32px) !important;
+    max-height: min(68vh, 480px) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 3px !important;
+    padding: 10px !important;
+    margin: 0 !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 14px !important;
+    background: #fff !important;
+    box-shadow: 0 18px 44px rgba(18, 46, 75, .2) !important;
+    z-index: 9990 !important;
+  }
+  .top .nav #links.links.open { display: flex !important; }
+  .top .nav #links.links > a {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 42px !important;
+    height: auto !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    padding: 10px 12px !important;
+    margin: 0 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    border-radius: 9px !important;
+    font-size: 14px !important;
+    line-height: 1.35 !important;
+  }
+  .top .nav #links.links > a::after { display: none !important; }
+  .top .nav #links.links > a:hover,
+  .top .nav #links.links > a:focus-visible { background: var(--soft) !important; }
+}
+@media (max-width: 420px) {
+  .top .nav #links.links { width: calc(100vw - 28px) !important; }
+  .top .navright { gap: 6px; }
+  .top .navright .btn { padding: 8px 9px; }
+}
