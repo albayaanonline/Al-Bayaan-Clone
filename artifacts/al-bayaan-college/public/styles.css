@@ -2046,3 +2046,94 @@ html[data-theme="dark"] .hero p.hero-description-typewriter {
   .hero h1.hero-typewriter { font-size: clamp(32px, 8.5vw, 44px); }
   .hero p.hero-description-typewriter { min-height: 7em; font-size: 16px; }
 }
+
+
+/* Homepage top section: clean, modern, readable hero typography only. */
+.hero .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 13px;
+  border: 1px solid #d5e5f5;
+  border-radius: 999px;
+  background: rgba(255,255,255,.72);
+  color: #245c91;
+  font-size: 10px;
+  line-height: 1.4;
+  letter-spacing: .13em;
+}
+.hero .eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: #e6ad35;
+  box-shadow: 0 0 0 4px rgba(230,173,53,.15);
+}
+.hero h1.hero-typewriter {
+  max-width: 720px;
+  margin: 22px 0 18px;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  font-size: clamp(39px, 5.3vw, 65px);
+  font-style: normal;
+  font-weight: 850;
+  letter-spacing: -.055em;
+  line-height: 1.08;
+  text-wrap: balance;
+  overflow-wrap: normal;
+}
+.hero-typewriter .hero-title-tone-one {
+  color: #163d68;
+  -webkit-text-fill-color: #163d68;
+}
+.hero-typewriter .hero-title-tone-two {
+  color: #1477b9;
+  -webkit-text-fill-color: #1477b9;
+}
+.hero p.hero-description-typewriter {
+  max-width: 54ch;
+  min-height: 0;
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: clamp(16px, 1.35vw, 18px);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.8;
+  color: #53677d;
+  text-wrap: pretty;
+}
+html[data-theme="dark"] .hero .eyebrow {
+  background: rgba(18,39,61,.7);
+  border-color: #34516e;
+  color: #b7dcff;
+}
+html[data-theme="dark"] .hero-typewriter .hero-title-tone-one {
+  color: #f0f7ff;
+  -webkit-text-fill-color: #f0f7ff;
+}
+html[data-theme="dark"] .hero-typewriter .hero-title-tone-two {
+  color: #80d0ff;
+  -webkit-text-fill-color: #80d0ff;
+}
+html[data-theme="dark"] .hero p.hero-description-typewriter {
+  color: #c2d2e2 !important;
+}
+@media (max-width: 850px) {
+  .hero .eyebrow { margin-inline: auto; }
+  .hero h1.hero-typewriter { max-width: 650px; margin-inline: auto; }
+  .hero p.hero-description-typewriter { max-width: 58ch; margin-inline: auto; }
+}
+@media (max-width: 600px) {
+  .hero { padding: 42px 0 45px; }
+  .hero h1.hero-typewriter {
+    font-size: clamp(33px, 9.2vw, 43px);
+    line-height: 1.13;
+    letter-spacing: -.045em;
+    margin: 18px 0 14px;
+  }
+  .hero p.hero-description-typewriter {
+    font-size: 15px;
+    line-height: 1.75;
+  }
+}
