@@ -27,10 +27,10 @@ function installSupportWidget(){
  const openBtn=$("#abAiOpen"),closeBtn=$("#abSupportClose"),body=$("#abSupportBody"),form=$("#abSupportCompose"),input=$("#abSupportInput");
  let mode="ai",history=[];
  const renderAssistantText=(container,rawText)=>{
-  const text=String(rawText||"").replace(/\\r/g,"").trim();
+  const text=String(rawText||"").replace(/\r/g,"").trim();
   if(!text){container.textContent="";return}
   const addInline=(parent,line)=>{
-    const tokenPattern=/\\*\\*(.+?)\\*\\*|__(.+?)__|\\*(?!\\s)(.+?)(?<!\\s)\\*|_(?!\\s)(.+?)(?<!\\s)_|`([^\\`]+)`/g;
+    const tokenPattern=/\*\*(.+?)\*\*|__(.+?)__|\*(?!\s)(.+?)(?<!\s)\*|_(?!\s)(.+?)(?<!\s)_|`([^\`]+)`/g;
     let last=0,match;
     while((match=tokenPattern.exec(line))){
       if(match.index>last)parent.appendChild(document.createTextNode(line.slice(last,match.index)));
@@ -42,16 +42,16 @@ function installSupportWidget(){
     }
     if(last<line.length)parent.appendChild(document.createTextNode(line.slice(last)));
   };
-  const lines=text.split("\\n");let paragraph=[],list=null,listType="";
+  const lines=text.split("\n");let paragraph=[],list=null,listType="";
   const flushParagraph=()=>{if(!paragraph.length)return;const p=document.createElement("p");addInline(p,paragraph.join(" "));container.appendChild(p);paragraph=[]};
   const flushList=()=>{if(!list)return;container.appendChild(list);list=null;listType=""};
   for(const rawLine of lines){
     const line=rawLine.trim();
     if(!line){flushParagraph();flushList();continue}
-    const heading=line.match(/^#{1,3}\\s+(.+)$/);
+    const heading=line.match(/^#{1,3}\s+(.+)$/);
     if(heading){flushParagraph();flushList();const h=document.createElement(heading[0].startsWith("###")?"h4":heading[0].startsWith("##")?"h3":"h3");addInline(h,heading[1]);container.appendChild(h);continue}
-    const bullet=line.match(/^(?:[-*•])\\s+(.+)$/);
-    const numbered=line.match(/^\\d+[.)]\\s+(.+)$/);
+    const bullet=line.match(/^(?:[-*•])\s+(.+)$/);
+    const numbered=line.match(/^\d+[.)]\s+(.+)$/);
     if(bullet||numbered){
       flushParagraph();const nextType=bullet?"ul":"ol";
       if(!list||listType!==nextType){flushList();list=document.createElement(nextType);listType=nextType}
