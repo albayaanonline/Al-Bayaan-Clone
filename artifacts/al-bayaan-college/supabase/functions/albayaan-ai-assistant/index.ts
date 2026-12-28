@@ -14,7 +14,7 @@ Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") return new Response(JSON.stringify({ error: "Method not allowed" }), { status: 405, headers: corsHeaders });
   const apiKey = Deno.env.get("GEMINI_API_KEY");
-  if (!apiKey) return new Response(JSON.stringify({ error: "AI assistant is not configured yet. A free-tier Google Gemini API key must be added securely by the administrator." }), { status: 503, headers: corsHeaders });
+  if (!apiKey) return new Response(JSON.stringify({ error: "AI assistant is not configured yet. A Gemini API key must be added securely by the administrator, with billing and regional terms appropriate for a public website." }), { status: 503, headers: corsHeaders });
   try {
     const body = await req.json();
     const question = String(body?.question || "").trim().slice(0, 3000);
@@ -22,7 +22,7 @@ Deno.serve(async (req: Request) => {
     if (question.length < 2) return new Response(JSON.stringify({ error: "Please enter a question." }), { status: 400, headers: corsHeaders });
     const system = `You are Al-Bayaan College's friendly learning assistant. Help students understand English and general learning topics clearly and accurately. Reply in Somali if the student writes Somali, and in English if they write English; explain English grammar with simple examples. You may help with course navigation, account registration, course access, and payment process, but never claim to approve accounts or payments. For private account/payment disputes, missing course access, refunds, complaints, or matters requiring a decision, tell the student to press "Chat with admin" in the website widget. Never request passwords, one-time codes, PINs, card details, or sensitive identity data. Do not invent college policies, prices, or course details; say when you are unsure. Keep answers concise, useful, and supportive. `;
     const contents = [...history, { role: "user", parts: [{ text: question }] }];
-    const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(apiKey), {
+    const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=" + encodeURIComponent(apiKey), {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents, generationConfig: { temperature: 0.4, maxOutputTokens: 700 } }),
     });
