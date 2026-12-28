@@ -1,13 +1,16 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "https://al-bayaan-clone.vercel.app",
+const allowedOrigins = new Set(["https://al-bayaan-clone.vercel.app", "https://bayaan.online"]);
+const corsFor = (req: Request) => ({
+  "Access-Control-Allow-Origin": allowedOrigins.has(req.headers.get("origin") || "") ? (req.headers.get("origin") || "https://al-bayaan-clone.vercel.app") : "https://al-bayaan-clone.vercel.app",
+  "Vary": "Origin",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Content-Type": "application/json; charset=utf-8",
-};
+});
 
 Deno.serve(async (req: Request) => {
+  const corsHeaders = corsFor(req);
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") return new Response(JSON.stringify({ error: "Method not allowed" }), { status: 405, headers: corsHeaders });
   const apiKey = Deno.env.get("GEMINI_API_KEY");
