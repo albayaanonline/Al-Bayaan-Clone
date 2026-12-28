@@ -10,10 +10,75 @@ if(!document.querySelector('[aria-label="Contact Al-Bayaan admin on WhatsApp"]')
  whatsapp.target="_blank";whatsapp.rel="noopener noreferrer";
  whatsapp.setAttribute("aria-label","Contact Al-Bayaan admin on WhatsApp");
  whatsapp.title="Contact Al-Bayaan admin on WhatsApp";
- whatsapp.style.cssText="position:fixed;right:22px;bottom:22px;z-index:1000;width:54px;height:54px;display:flex;align-items:center;justify-content:center;background:#25D366;color:#fff;border-radius:50%;box-shadow:0 3px 12px rgba(0,0,0,.22);text-decoration:none;";
+ whatsapp.className="ab-whatsapp-float";
  whatsapp.innerHTML='<svg viewBox="0 0 32 32" width="29" height="29" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M16 4.1A11.5 11.5 0 0 0 6.1 21.5L4.5 27.3l6-1.6A11.5 11.5 0 1 0 16 4.1Z"/><path fill="currentColor" d="M22.1 18.8c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-2.6-1.6 9.7 9.7 0 0 1-1.8-2.2c-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6-.7-1.7-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.1 1.4 3.3c.2.2 2.3 3.5 5.6 4.9.8.3 1.4.5 1.9.6.8.2 1.5.2 2 .1.6-.1 1.8-.7 2.1-1.4.3-.7.3-1.3.2-1.4s-.3-.3-.6-.5Z"/></svg>';
  document.body.appendChild(whatsapp);
 }
+
+/* Floating student help: AI helper + in-site administrator chat */
+let supportConversationId=null,supportWidgetTimer=null,adminSupportTimer=null,adminSupportConversationId=null;
+function installSupportWidget(){
+ if(document.getElementById("abSupportLauncher"))return;
+ const launchers=document.createElement("div");launchers.className="ab-support-launchers";launchers.id="abSupportLauncher";
+ launchers.innerHTML='<button type="button" class="ab-ai-float" id="abAiOpen" aria-label="Open Al-Bayaan AI learning helper" title="Al-Bayaan AI learning helper"><span class="ab-ai-spark" aria-hidden="true">✦</span><span class="ab-ai-mark">AI</span><span class="ab-ai-pulse" aria-hidden="true"></span></button>';
+ document.body.appendChild(launchers);
+ const panel=document.createElement("section");panel.className="ab-support-panel";panel.id="abSupportPanel";panel.hidden=true;panel.setAttribute("aria-label","Al-Bayaan student help");panel.innerHTML='<header class="ab-support-head"><div class="ab-support-avatar">AB</div><div class="ab-support-head-copy"><strong>Al-Bayaan Help</strong><span><i></i> Learning support</span></div><button type="button" class="ab-support-close" id="abSupportClose" aria-label="Close help panel">×</button></header><div class="ab-support-tabs" role="tablist"><button type="button" class="is-active" data-support-mode="ai" role="tab">✦ AI helper</button><button type="button" data-support-mode="admin" role="tab">Chat with admin</button></div><div class="ab-support-body" id="abSupportBody"><div class="ab-support-welcome"><div class="ab-support-orb">✦</div><h3>How can I help you today?</h3><p>Ask a learning question, get a quick explanation, or contact the Al-Bayaan team.</p><div class="ab-support-suggestions"><button type="button" data-support-prompt="Explain English grammar to me with simple examples.">English grammar</button><button type="button" data-support-prompt="How do I register and get approved as an Al-Bayaan student?">Account & registration</button><button type="button" data-support-prompt="How do I pay for a course and get access?">Payments & course access</button></div></div></div><form class="ab-support-compose" id="abSupportCompose"><label class="sr-only" for="abSupportInput">Write your question</label><textarea id="abSupportInput" rows="1" maxlength="3000" placeholder="Ask a question…" required></textarea><button type="submit" aria-label="Send message" title="Send message">↑</button></form><p class="ab-support-footnote" id="abSupportFootnote">AI answers may be wrong. Never share passwords or payment PINs.</p>';
+ document.body.appendChild(panel);
+ const openBtn=$("#abAiOpen"),closeBtn=$("#abSupportClose"),body=$("#abSupportBody"),form=$("#abSupportCompose"),input=$("#abSupportInput");
+ let mode="ai",history=[];
+ const addBubble=(who,text)=>{const box=document.createElement("div");box.className="ab-chat-bubble "+(who==="user"?"from-user":who==="admin"?"from-admin":"from-assistant");const label=document.createElement("small");label.textContent=who==="user"?"You":who==="admin"?"Al-Bayaan admin":"AI helper";const content=document.createElement("p");content.textContent=text;box.append(label,content);body.appendChild(box);body.scrollTop=body.scrollHeight;return box};
+ const showWelcome=()=>{body.innerHTML='<div class="ab-support-welcome"><div class="ab-support-orb">✦</div><h3>How can I help you today?</h3><p>Ask a learning question, get a quick explanation, or contact the Al-Bayaan team.</p><div class="ab-support-suggestions"><button type="button" data-support-prompt="Explain English grammar to me with simple examples.">English grammar</button><button type="button" data-support-prompt="How do I register and get approved as an Al-Bayaan student?">Account & registration</button><button type="button" data-support-prompt="How do I pay for a course and get access?">Payments & course access</button></div></div>'};
+ const faqAnswer=q=>{const s=q.toLowerCase();if(/grammar|tense|verb|noun|english|vocabulary|pronunciation|sentence|speaking|translate/.test(s))return "I can help you practise English. For example, the present simple describes routines: “I study English every day.” For one specific grammar question, sign in and use the AI service when it is configured, or send your question to the admin for a personal reply.";if(/register|sign up|account|approve|login|password/.test(s))return "To join Al-Bayaan, use Register to create your account, verify your email if requested, then wait for the administrator to approve your account. Never share your password or one-time verification code. For a problem with your account, choose “Chat with admin”.";if(/pay|payment|course access|enroll|enrol|sifalo|receipt/.test(s))return "Open Payments, choose your course or package, follow the listed payment instructions, and submit the payment reference/proof if requested. Course access is granted only after the payment is checked and approved. For a missing payment or access issue, chat directly with the admin.";if(/teacher|teach|invest|share|affiliate/.test(s))return "Use the Teach with us page to submit a teacher application, Shares / Invest to register investment interest, or Affiliate to apply to promote Al-Bayaan. Submitting a form does not mean automatic approval.";return "I can help with English learning and basic Al-Bayaan website guidance. The full generative AI service still needs a securely configured free-tier Gemini API key. For account, payment, course-access or personal matters, choose “Chat with admin” to message the team inside this website."};
+ const setMode=next=>{mode=next;panel.querySelectorAll("[data-support-mode]").forEach(b=>{b.classList.toggle("is-active",b.dataset.supportMode===mode);b.setAttribute("aria-selected",String(b.dataset.supportMode===mode))});input.placeholder=mode==="ai"?"Ask a learning question…":"Write a message to the admin…";$("#abSupportFootnote").textContent=mode==="ai"?"AI answers may be wrong. Never share passwords or payment PINs.":"Your message stays in this website. Do not send passwords, PINs or card details.";if(mode==="ai"){if(supportWidgetTimer){clearInterval(supportWidgetTimer);supportWidgetTimer=null}showWelcome()}else{openStudentAdminChat().catch(err=>{body.innerHTML="";addBubble("assistant",err.message||"Please sign in with an approved student account to chat with the admin.")})}};
+ const openPanel=()=>{panel.hidden=false;openBtn.classList.add("is-open");if(mode==="admin")openStudentAdminChat().catch(err=>{body.innerHTML="";addBubble("assistant",err.message||"Please sign in to chat with the admin.")});input.focus()};
+ const closePanel=()=>{panel.hidden=true;openBtn.classList.remove("is-open");if(supportWidgetTimer){clearInterval(supportWidgetTimer);supportWidgetTimer=null}};
+ openBtn.onclick=()=>panel.hidden?openPanel():closePanel();closeBtn.onclick=closePanel;
+ panel.querySelectorAll("[data-support-mode]").forEach(b=>b.onclick=()=>setMode(b.dataset.supportMode));
+ body.addEventListener("click",e=>{const b=e.target.closest("[data-support-prompt]");if(b){setMode("ai");input.value=b.dataset.supportPrompt;input.focus()}});
+ async function openStudentAdminChat(){
+  if(!session){await ensureSupabase();await identify()}
+  if(!session||profile?.role!=="student"||profile?.account_status!=="approved"){body.innerHTML="";addBubble("assistant","To chat privately with the Al-Bayaan admin, please sign in with an approved student account first.");const link=document.createElement("a");link.className="ab-support-login-link";link.href="login.html";link.textContent="Sign in to continue";body.appendChild(link);return}
+  await ensureSupabase();
+  const {data:existing,error}=await sb.from("support_conversations").select("id,status").eq("student_id",session.user.id).eq("status","open").order("updated_at",{ascending:false}).limit(1).maybeSingle();
+  if(error)throw error;
+  if(existing)supportConversationId=existing.id;else{const {data:created,error:createError}=await sb.from("support_conversations").insert({student_id:session.user.id,subject:"Student support"}).select("id").single();if(createError)throw createError;supportConversationId=created.id}
+  await refreshStudentAdminChat();
+  if(supportWidgetTimer)clearInterval(supportWidgetTimer);
+  supportWidgetTimer=setInterval(()=>{if(!panel.hidden&&mode==="admin")refreshStudentAdminChat().catch(()=>{})},5000);
+ }
+ async function refreshStudentAdminChat(){
+  if(!supportConversationId||!session)return;
+  const {data,error}=await sb.from("support_messages").select("id,sender_id,sender_role,content,created_at").eq("conversation_id",supportConversationId).order("created_at",{ascending:true}).limit(150);
+  if(error)throw error;
+  body.innerHTML="";
+  if(!data?.length){const empty=document.createElement("div");empty.className="ab-support-welcome";empty.innerHTML="<div class=\"ab-support-orb\">✦</div><h3>Message the Al-Bayaan team</h3><p>Send your question below. The team will reply here without taking you away from the website.</p>";body.appendChild(empty)}
+  (data||[]).forEach(m=>addBubble(m.sender_role==="admin"?"admin":m.sender_role==="student"?"user":"assistant",m.content));
+ }
+ form.onsubmit=async e=>{e.preventDefault();const question=input.value.trim();if(!question)return;const send=form.querySelector("button[type=submit]");send.disabled=true;input.disabled=true;
+  try{
+   if(mode==="admin"){
+    if(!session){await ensureSupabase();await identify()}
+    if(!session||profile?.role!=="student"||profile?.account_status!=="approved")throw new Error("Please sign in with an approved student account to message the admin.");
+    if(!supportConversationId)await openStudentAdminChat();
+    if(!supportConversationId)throw new Error("Could not open your support conversation.");
+    const {error}=await sb.from("support_messages").insert({conversation_id:supportConversationId,sender_id:session.user.id,sender_role:"student",content:question});if(error)throw error;
+    await sb.from("support_conversations").update({updated_at:new Date().toISOString(),last_message_at:new Date().toISOString()}).eq("id",supportConversationId);
+    input.value="";await refreshStudentAdminChat();
+   }else{
+    if(!body.querySelector(".ab-chat-bubble"))body.innerHTML="";
+    addBubble("user",question);input.value="";
+    const lower=question.toLowerCase();
+    if(!session){addBubble("assistant",faqAnswer(question));return}
+    const wait=addBubble("assistant","Thinking…");
+    try{const {data,error}=await sb.functions.invoke("albayaan-ai-assistant",{body:{question,history:history.slice(-6)}});wait.remove();if(error)throw new Error(await edgeFunctionErrorMessage(error,"AI service is unavailable"));if(!data?.answer)throw new Error(data?.error||"AI service is not configured");addBubble("assistant",data.answer);history.push({role:"user",text:question},{role:"assistant",text:data.answer})}
+    catch(err){addBubble("assistant",faqAnswer(question)+"\n\n"+(err.message||"AI service is not configured yet."));}
+   }
+  }catch(err){addBubble("assistant",err.message||"Could not send your message. Please try again.")}
+  finally{send.disabled=false;input.disabled=false;input.focus()}
+ };
+}
+installSupportWidget();
+
 const catalog=window.ALBAYAAN_CATALOG||{};
 let session=null, profile=null, studentCourseIds=new Set(), studentEntitlementsLoaded=true, courses=Array.isArray(catalog.courses)?catalog.courses:[], packages=Array.isArray(catalog.packages)?catalog.packages:[], methods=[], currentCourse=null, currentTab="overview", currentStudentPage=1, currentAccountRequestPage=1, currentStudentSearch="", currentAccountRequestSearch="", activeCourseId=null, courseEditorRequest=0, studentAnnouncementsCache=[], studentAnnouncementReadIds=new Set(), realtimeChannel=null, realtimeIdentity=null, realtimeRefreshTimer=null, realtimePollTimer=null, lastResumeSync=0, syncResumeHandlersInstalled=false, lang=(localStorage.getItem("albayaan-language")||"en");
 const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
