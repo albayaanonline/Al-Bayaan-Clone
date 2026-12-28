@@ -1317,3 +1317,50 @@ function showRenderError(error){console.error("Page render failed",error);app.in
 
 /* Persistent light/dark appearance preference; presentation-only, no API calls. */
 (()=>{const root=document.documentElement;let saved="light";try{saved=localStorage.getItem("albayaan-theme")||"light"}catch(_){}const paint=mode=>{root.dataset.theme=mode;const b=document.getElementById("themeToggle");if(b){b.textContent=mode==="dark"?"☀ Light":"☾ Dark";b.setAttribute("aria-label",mode==="dark"?"Switch to light mode":"Switch to dark mode")}try{localStorage.setItem("albayaan-theme",mode)}catch(_){}};const mount=()=>{const nav=document.querySelector(".navright");if(!nav||document.getElementById("themeToggle"))return;const b=document.createElement("button");b.type="button";b.id="themeToggle";b.className="theme-toggle";b.addEventListener("click",()=>paint(root.dataset.theme==="dark"?"light":"dark"));const menu=nav.querySelector(".mobile-menu");nav.insertBefore(b,menu||null);paint(root.dataset.theme||saved)};paint(saved);if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount,{once:true});else mount()})();
+
+
+/* Al-Bayaan College PWA: install affordance and service worker registration. */
+(()=> {
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    window.addEventListener("load", () => navigator.serviceWorker.register("/service-worker.js").catch(err => console.warn("PWA offline support unavailable", err)), { once: true });
+  }
+  let installPrompt = null;
+  let card = null;
+  const isStandalone = () => window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  const dismissed = () => { try { return sessionStorage.getItem("albayaan-pwa-dismissed") === "1"; } catch (_) { return false; } };
+  const makeCard = () => {
+    if (card || isStandalone() || dismissed()) return;
+    card = document.createElement("aside");
+    card.id = "albayaanPwaInstall";
+    card.setAttribute("role", "dialog");
+    card.setAttribute("aria-label", "Install Al-Bayaan College");
+    card.style.cssText = "position:fixed;z-index:99999;right:16px;bottom:16px;width:min(360px,calc(100vw - 32px));box-sizing:border-box;padding:16px;border:1px solid rgba(148,163,184,.35);border-radius:20px;background:var(--card-bg,#fff);color:var(--text,#162E4B);box-shadow:0 16px 48px rgba(15,23,42,.22);font:inherit";
+    card.innerHTML = '<div style="display:flex;align-items:center;gap:12px"><img src="/pwa-icon.svg" alt="" width="48" height="48" style="border-radius:12px;flex:none"><div style="min-width:0;flex:1"><strong style="display:block;font-size:15px;line-height:1.35">Ku rakib Al-Bayaan College</strong><span style="display:block;font-size:12px;opacity:.78;margin-top:3px">Si degdeg ah uga gal koorsooyinkaaga adigoo adeegsanaya app-ka.</span></div><button type="button" data-pwa-close aria-label="Xir" style="border:0;background:transparent;color:inherit;font-size:22px;cursor:pointer;padding:2px 6px">×</button></div><div style="display:flex;gap:8px;margin-top:14px"><button type="button" data-pwa-install style="flex:1;border:0;border-radius:12px;padding:11px 14px;background:#1769aa;color:#fff;font-weight:700;cursor:pointer">Ku rakib app-ka</button><button type="button" data-pwa-later style="border:1px solid #cbd5e1;border-radius:12px;padding:11px 12px;background:transparent;color:inherit;cursor:pointer">Mar dambe</button></div><p data-pwa-help style="display:none;font-size:12px;line-height:1.5;margin:10px 0 0;opacity:.82"></p>';
+    document.body.appendChild(card);
+    const close = () => { try { sessionStorage.setItem("albayaan-pwa-dismissed","1"); } catch (_) {} card?.remove(); card = null; };
+    card.querySelector("[data-pwa-close]").addEventListener("click", close);
+    card.querySelector("[data-pwa-later]").addEventListener("click", close);
+    card.querySelector("[data-pwa-install]").addEventListener("click", async () => {
+      if (installPrompt) {
+        installPrompt.prompt();
+        const result = await installPrompt.userChoice.catch(() => null);
+        installPrompt = null;
+        if (result && result.outcome === "accepted") { card?.remove(); card = null; }
+      } else {
+        const help = card.querySelector("[data-pwa-help]");
+        help.style.display = "block";
+        help.textContent = /iPhone|iPad|iPod/i.test(navigator.userAgent)
+          ? 'Safari: taabo Share (□↑), kadib dooro “Add to Home Screen” si aad ugu darto shaashadda telefoonka.'
+          : 'Fur menu-ga browser-ka (⋮ ama Share), kadib dooro “Install app” ama “Add to Home screen”. Haddii doorashadu maqan tahay, browser-kan weli ma taageerayo rakibidda.';
+      }
+    });
+  };
+  window.addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    installPrompt = event;
+    window.setTimeout(makeCard, 1200);
+  });
+  window.addEventListener("appinstalled", () => { card?.remove(); card = null; installPrompt = null; });
+  // iOS Safari does not dispatch beforeinstallprompt; show concise manual install instructions.
+  if (/iPhone|iPad|iPod/i.test(navigator.userAgent) && !isStandalone()) window.setTimeout(makeCard, 2600);
+})();
