@@ -1839,3 +1839,99 @@ html[data-theme="dark"] .site-footer .footer-sky {
     background-position: center 45% !important;
   }
 }
+
+
+/* Unified referral-benefit card: readable, responsive and theme-aware on every page. */
+.student-referral-benefit {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  margin: 20px 0 30px !important;
+  padding: clamp(20px, 4vw, 30px) !important;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  border: 1px solid #b8d9c9 !important;
+  border-left: 5px solid #23815e !important;
+  border-radius: 22px !important;
+  background: linear-gradient(135deg, #f3fbf6 0%, #e8f6ee 100%) !important;
+  box-shadow: 0 12px 30px rgba(22, 75, 54, .08) !important;
+}
+.student-referral-benefit .eyebrow {
+  display: block;
+  max-width: 100%;
+  color: #28694f !important;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.8;
+  letter-spacing: .14em;
+  overflow-wrap: anywhere;
+}
+.student-referral-benefit h3 {
+  max-width: 100%;
+  margin: 0 !important;
+  color: #173b32 !important;
+  font-size: clamp(20px, 3vw, 27px) !important;
+  font-weight: 800;
+  line-height: 1.35 !important;
+  letter-spacing: -.025em;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.student-referral-benefit p,
+.student-referral-benefit p.muted {
+  max-width: 72ch;
+  margin: 0 !important;
+  color: #405d53 !important;
+  font-size: 15px !important;
+  line-height: 1.85 !important;
+  overflow-wrap: anywhere;
+}
+.student-referral-benefit p strong {
+  display: inline-block;
+  max-width: 100%;
+  color: #15583f !important;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+html[data-theme="dark"] .student-referral-benefit {
+  background: linear-gradient(135deg, #102d27 0%, #163b32 100%) !important;
+  border-color: #356c58 !important;
+  border-left-color: #5fd1a0 !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .18) !important;
+}
+html[data-theme="dark"] .student-referral-benefit .eyebrow {
+  color: #9de5c3 !important;
+}
+html[data-theme="dark"] .student-referral-benefit h3 {
+  color: #f0fff7 !important;
+}
+html[data-theme="dark"] .student-referral-benefit p,
+html[data-theme="dark"] .student-referral-benefit p.muted {
+  color: #d0e9dd !important;
+}
+html[data-theme="dark"] .student-referral-benefit p strong {
+  color: #b7f4d5 !important;
+}
+@media (max-width: 600px) {
+  .student-referral-benefit {
+    gap: 10px;
+    margin: 16px 0 34px !important;
+    padding: 20px 18px 24px !important;
+    border-radius: 18px !important;
+  }
+  .student-referral-benefit .eyebrow {
+    font-size: 10px;
+    letter-spacing: .11em;
+  }
+  .student-referral-benefit h3 {
+    font-size: 21px !important;
+    line-height: 1.4 !important;
+  }
+  .student-referral-benefit p,
+  .student-referral-benefit p.muted {
+    font-size: 14px !important;
+    line-height: 1.8 !important;
+  }
+}
