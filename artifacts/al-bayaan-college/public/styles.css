@@ -1981,3 +1981,68 @@ html[data-theme="dark"] .hero p {
     line-height: 1.8;
   }
 }
+
+
+/* Animated two-tone typewriter for the homepage headline and intro copy. */
+.hero h1.hero-typewriter {
+  min-height: 1.2em;
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: -.035em;
+  line-height: 1.22;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.hero-typewriter .hero-title-tone-one {
+  color: #15508a;
+  -webkit-text-fill-color: #15508a;
+}
+.hero-typewriter .hero-title-tone-two {
+  color: #8a45c7;
+  -webkit-text-fill-color: #8a45c7;
+}
+.hero-typewriter .hero-typing-cursor {
+  display: inline-block;
+  margin-left: .06em;
+  color: #8a45c7;
+  -webkit-text-fill-color: #8a45c7;
+  font-style: normal;
+  font-weight: 400;
+  animation: heroCursorBlink .8s steps(2, start) infinite;
+}
+.hero-typewriter .hero-typing-cursor.is-blinking {
+  animation: heroCursorBlink .8s steps(2, start) infinite;
+}
+.hero p.hero-description-typewriter {
+  min-height: 5.2em;
+  max-width: 62ch;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  line-height: 1.85;
+  color: #355a7b;
+  overflow-wrap: anywhere;
+}
+html[data-theme="dark"] .hero-typewriter .hero-title-tone-one {
+  color: #86d4ff;
+  -webkit-text-fill-color: #86d4ff;
+}
+html[data-theme="dark"] .hero-typewriter .hero-title-tone-two {
+  color: #d2b4ff;
+  -webkit-text-fill-color: #d2b4ff;
+}
+html[data-theme="dark"] .hero-typewriter .hero-typing-cursor {
+  color: #d2b4ff;
+  -webkit-text-fill-color: #d2b4ff;
+}
+html[data-theme="dark"] .hero p.hero-description-typewriter {
+  color: #d3e4f5 !important;
+}
+@keyframes heroCursorBlink { to { visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-typewriter .hero-typing-cursor { animation: none; }
+}
+@media (max-width: 600px) {
+  .hero h1.hero-typewriter { font-size: clamp(32px, 8.5vw, 44px); }
+  .hero p.hero-description-typewriter { min-height: 7em; font-size: 16px; }
+}
