@@ -33,17 +33,27 @@ Deno.serve(async (req: Request) => {
     if (!apiKey) return new Response(JSON.stringify({ error: "AI assistant is not configured yet. Add GROQ_API_KEY securely in Supabase Edge Function Secrets. The free plan has request limits." }), { status: 503, headers: corsHeaders });
     const body = await req.json();
     const question = String(body?.question || "").trim().slice(0, 3000);
-    const history = Array.isArray(body?.history) ? body.history.slice(-8).map((m: { role?: string; text?: string }) => ({ role: m?.role === "assistant" ? "model" : "user", parts: [{ text: String(m?.text || "").slice(0, 2000) }] })) : [];
     if (question.length < 2) return new Response(JSON.stringify({ error: "Please enter a question." }), { status: 400, headers: corsHeaders });
-    const system = `You are Al-Bayaan College's friendly learning assistant. Help students understand English and general learning topics clearly and accurately. Reply in Somali if the student writes Somali, and in English if they write English; explain English grammar with simple examples. You may help with course navigation, account registration, course access, and payment process, but never claim to approve accounts or payments. For private account/payment disputes, missing course access, refunds, complaints, or matters requiring a decision, tell the student to press "Chat with admin" in the website widget. Never request passwords, one-time codes, PINs, card details, or sensitive identity data. Do not invent college policies, prices, or course details; say when you are unsure. Keep answers concise, useful, and supportive. `;
-    const contents = [...history, { role: "user", parts: [{ text: question }] }];
-    const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=" + encodeURIComponent(apiKey), {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents, generationConfig: { temperature: 0.4, maxOutputTokens: 700 } }),
+    const history = Array.isArray(body?.history) ? body.history.slice(-8).map((m: { role?: string; text?: string }) => ({
+      role: m?.role === "assistant" ? "assistant" : "user",
+      content: String(m?.text || "").slice(0, 2000),
+    })).filter((m: { role: string; content: string }) => m.content.length > 0) : [];
+    const system = `You are Al-Bayaan College's friendly learning assistant. Help students understand English and general learning topics clearly and accurately. Reply in Somali if the student writes Somali, and in English if they write English; explain English grammar with simple examples. You may help with course navigation, account registration, course access, and payment process, but never claim to approve accounts or payments. For private account/payment disputes, missing course access, refunds, complaints, or matters requiring a decision, tell the student to press "Chat with admin" in the website widget. Never request passwords, one-time codes, PINs, card details, or sensitive identity data. Do not invent college policies, prices, or course details; say when you are unsure. Keep answers concise, useful, and supportive.`;
+    const messages = [
+      { role: "system", content: system },
+      ...history,
+      { role: "user", content: question },
+    ];
+    const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + apiKey },
+      body: JSON.stringify({ model: "openai/gpt-oss-20b", messages, temperature: 0.4, max_tokens: 700 }),
     });
     const data = await response.json();
-    if (!response.ok) return new Response(JSON.stringify({ error: response.status === 429 ? "The free AI quota is temporarily used up. Please try again later or chat with the admin." : "The AI service could not answer right now. Please try again or chat with the admin." }), { status: response.status === 429 ? 429 : 502, headers: corsHeaders });
-    const answer = (data?.candidates?.[0]?.content?.parts || []).map((p: { text?: string }) => p.text || "").join("\n").trim();
+    if (!response.ok) {
+      return new Response(JSON.stringify({ error: response.status === 429 ? "The free AI quota is temporarily used up. Please try again later or chat with the admin." : "The AI service could not answer right now. Please try again or chat with the admin." }), { status: response.status === 429 ? 429 : 502, headers: corsHeaders });
+    }
+    const answer = String(data?.choices?.[0]?.message?.content || "").trim();
     if (!answer) return new Response(JSON.stringify({ error: "No answer was returned. Please try again or chat with the admin." }), { status: 502, headers: corsHeaders });
     return new Response(JSON.stringify({ answer }), { status: 200, headers: corsHeaders });
   } catch {
