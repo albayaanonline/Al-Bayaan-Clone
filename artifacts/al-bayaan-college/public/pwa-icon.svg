@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="112" fill="#162E4B"/>
+<path d="M92 174 256 92 420 174 256 256 92 174Z" fill="#fff"/>
+<path d="M145 211v100c64 46 158 46 222 0V211l-111 56-111-56Z" fill="#dbeafe"/>
+<path d="M398 184v105" stroke="#f4c95d" stroke-width="16" stroke-linecap="round"/>
+<circle cx="398" cy="311" r="20" fill="#f4c95d"/>
+<text x="256" y="390" font-family="Arial,sans-serif" font-size="54" font-weight="700" text-anchor="middle" fill="#fff">AL-BAYAAN</text>
+</svg>
