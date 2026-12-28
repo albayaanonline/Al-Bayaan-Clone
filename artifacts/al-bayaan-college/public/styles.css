@@ -1935,3 +1935,49 @@ html[data-theme="dark"] .student-referral-benefit p strong {
     line-height: 1.8 !important;
   }
 }
+
+
+/* Homepage hero typography: elegant two-tone lettering with strong contrast in both themes. */
+.hero h1 {
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: -.035em;
+  line-height: 1.16;
+  text-wrap: balance;
+  color: #15508a !important;
+  background: linear-gradient(105deg, #123f70 0%, #1677c8 48%, #6d4bd1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding: .04em 0 .12em;
+}
+.hero p {
+  max-width: 62ch;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: clamp(17px, 1.8vw, 21px);
+  line-height: 1.85;
+  color: #355a7b;
+  text-wrap: pretty;
+}
+html[data-theme="dark"] .hero h1 {
+  color: #e8f4ff !important;
+  background: linear-gradient(105deg, #f3f8ff 0%, #86d4ff 48%, #c8a9ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+html[data-theme="dark"] .hero p {
+  color: #d3e4f5 !important;
+}
+@media (max-width: 600px) {
+  .hero h1 {
+    font-size: clamp(34px, 9vw, 46px);
+    line-height: 1.2;
+  }
+  .hero p {
+    font-size: 17px;
+    line-height: 1.8;
+  }
+}
