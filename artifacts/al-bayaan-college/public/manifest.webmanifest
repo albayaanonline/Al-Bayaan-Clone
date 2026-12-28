@@ -12,11 +12,7 @@
   "lang": "en",
   "categories": ["education"],
   "icons": [
-    {
-      "src": "/pwa-icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
+    { "src": "/pwa-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/al%20bayaan%20logo.png", "sizes": "any", "type": "image/png", "purpose": "any" }
   ]
 }
