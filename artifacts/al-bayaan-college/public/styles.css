@@ -2289,3 +2289,54 @@ html[data-theme="dark"] .featured-course {
 @media (prefers-reduced-motion: reduce) {
   .featured-course { animation: none !important; }
 }
+
+
+/* Homepage course tiles: animated premium frames matching the floating AI/WhatsApp actions. */
+.cf-course-tile {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid transparent !important;
+  border-radius: 18px !important;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.97), rgba(235,244,253,.97)) padding-box,
+    linear-gradient(125deg, #c8d9eb, #65b5ec, #bba8f0, #9bd9d1, #c8d9eb) border-box !important;
+  background-size: auto, 260% 260% !important;
+  animation: courseFrameGlow 8s ease-in-out infinite, courseCardFloat 6s ease-in-out infinite;
+  box-shadow: 0 12px 30px rgba(22,62,103,.09), 0 1px 0 rgba(255,255,255,.9) inset;
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+.cf-course-tile:nth-child(2) { animation-delay: -2.6s, -1.7s; }
+.cf-course-tile:nth-child(3) { animation-delay: -5.2s, -3.4s; }
+.cf-course-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(115deg, transparent 20%, rgba(255,255,255,.42) 48%, transparent 72%);
+  transform: translateX(-120%);
+  animation: courseTileShimmer 7s ease-in-out infinite;
+}
+.cf-course-tile:hover {
+  transform: translateY(-8px) scale(1.012);
+  box-shadow: 0 22px 44px rgba(22,62,103,.17), 0 0 0 4px rgba(80,157,220,.09);
+}
+.cf-course-tile > * { position: relative; z-index: 1; }
+@keyframes courseTileShimmer {
+  0%, 62%, 100% { transform: translateX(-120%); }
+  82% { transform: translateX(120%); }
+}
+html[data-theme="dark"] .cf-course-tile {
+  background:
+    linear-gradient(135deg, rgba(20,40,60,.98), rgba(17,48,72,.98)) padding-box,
+    linear-gradient(125deg, #345775, #4a9bd0, #7863ad, #4a9f98, #345775) border-box !important;
+  box-shadow: 0 12px 32px rgba(0,0,0,.24);
+}
+html[data-theme="dark"] .cf-course-tile::after {
+  background: linear-gradient(115deg, transparent 20%, rgba(125,190,235,.14) 48%, transparent 72%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cf-course-tile, .cf-course-tile::after { animation: none !important; }
+  .cf-course-tile { transition: none !important; }
+}
