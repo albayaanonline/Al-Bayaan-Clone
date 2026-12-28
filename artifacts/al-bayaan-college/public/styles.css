@@ -2164,3 +2164,18 @@ html[data-theme="dark"] .hero p.hero-description-typewriter.hero-description-col
   .hero h1.hero-typewriter.hero-title-change,
   .hero p.hero-description-typewriter.hero-description-color-cycle { animation: none !important; }
 }
+
+/* Rotating homepage description: elegant fade, stable text (never typewriter). */
+.hero p.hero-description-typewriter.hero-description-color-cycle {
+  transition: color 1.8s ease, opacity .28s ease, transform .28s ease;
+  line-height: 1.9;
+}
+.hero p.hero-description-typewriter.hero-description-changing {
+  opacity: .08;
+  transform: translateY(5px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero p.hero-description-typewriter.hero-description-color-cycle {
+    transition: none !important;
+  }
+}
