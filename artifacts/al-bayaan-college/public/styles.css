@@ -2264,3 +2264,28 @@ html[data-theme="dark"] .featured-course-card:hover {
     transition: none !important;
   }
 }
+
+
+/* The homepage featured-course rows also receive the animated frame treatment. */
+.featured-course {
+  margin: 0 0 10px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  background:
+    linear-gradient(#F4F7FB, #F4F7FB) padding-box,
+    linear-gradient(120deg, #c8d9eb, #7db8e8, #d9c6f5, #b9d8e9, #c8d9eb) border-box;
+  background-size: auto, 260% 260%;
+  animation: courseFrameGlow 10s ease-in-out infinite;
+}
+.featured-course:nth-child(2n) { animation-delay: -3s; }
+.featured-course:nth-child(3n) { animation-delay: -6s; }
+.featured-course:hover { padding-left: 17px; padding-right: 17px; }
+html[data-theme="dark"] .featured-course {
+  background:
+    linear-gradient(#14283c, #14283c) padding-box,
+    linear-gradient(120deg, #345775, #4a9bd0, #7863ad, #315c79, #345775) border-box;
+  background-size: auto, 260% 260%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .featured-course { animation: none !important; }
+}
