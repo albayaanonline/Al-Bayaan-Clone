@@ -212,7 +212,10 @@ function typeHomeHeroText(){
  const title=$("#homeHeroTitle"),description=$("#homeHeroDescription");
  if(!title||!description||title.dataset.typing==="true")return;
  title.dataset.typing="true";
- const so=lang==="so",fullTitle=(title.textContent||"").trim(),fullDescription=(description.textContent||"").trim();
+ const so=lang==="so";
+ let fullTitle=(title.textContent||"").trim(),fullDescription=(description.textContent||"").trim();
+ if(so&&fullTitle==="Knowledge that opens doors.")fullTitle="Aqoontu waxay furtaa albaabada.";
+ if(so&&fullDescription.startsWith("Build your skills with structured courses"))fullDescription="Kobci xirfadahaaga adigoo adeegsanaya koorsooyinka Al-Bayaan College. Wax ku baro xawaarahaaga, kana gal agabka koorsooyinka aad iibsatay hal meel.";
  const first=so?"Aqoontu waxay furtaa":"Knowledge that",second=so?" albaabada.":" opens doors.";
  const known=fullTitle===(so?first+second:"Knowledge that opens doors.");
  const parts=known?[first,second]:[fullTitle,""];
