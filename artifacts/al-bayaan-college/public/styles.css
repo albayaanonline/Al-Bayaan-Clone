@@ -2137,3 +2137,30 @@ html[data-theme="dark"] .hero p.hero-description-typewriter {
     line-height: 1.75;
   }
 }
+
+/* Hero motion: rotate complete headline phrases; keep subtitle text static and animate colour only. */
+.hero h1.hero-typewriter { transition: opacity .35s ease, transform .35s ease; }
+.hero h1.hero-typewriter.hero-title-change { animation: heroTitleFade .65s ease both; }
+.hero p.hero-description-typewriter.hero-description-color-cycle {
+  min-height: 0;
+  animation: heroDescriptionColour 6s ease-in-out infinite;
+}
+@keyframes heroTitleFade {
+  0% { opacity: .35; transform: translateY(7px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes heroDescriptionColour {
+  0%, 100% { color: #53677d; }
+  50% { color: #1677b9; }
+}
+html[data-theme="dark"] .hero p.hero-description-typewriter.hero-description-color-cycle {
+  animation-name: heroDescriptionColourDark;
+}
+@keyframes heroDescriptionColourDark {
+  0%, 100% { color: #c2d2e2; }
+  50% { color: #80d0ff; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero h1.hero-typewriter.hero-title-change,
+  .hero p.hero-description-typewriter.hero-description-color-cycle { animation: none !important; }
+}
