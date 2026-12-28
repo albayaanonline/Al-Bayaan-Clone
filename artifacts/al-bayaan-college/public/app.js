@@ -1493,4 +1493,19 @@ function showRenderError(error){console.error("Page render failed",error);app.in
   };
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mountOfficialSocials,{once:true});
   else mountOfficialSocials();
+
+  // Make legal and account-deletion information reachable from every page using this shared script.
+  const mountLegalLinks=()=>{
+    const footer=document.querySelector(".site-footer .footer-bottom,.site-footer .footer-main,.footer-bottom,footer");
+    if(!footer||document.getElementById("ab-legal-links"))return;
+    const nav=document.createElement("nav");
+    nav.id="ab-legal-links";
+    nav.setAttribute("aria-label","Legal information");
+    nav.innerHTML='<a href="/privacy-policy.html">Privacy Policy / Siyaasadda Asturnaanta</a><a href="/terms-of-service.html">Terms of Service / Shuruudaha</a><a href="/account-deletion.html">Account deletion / Tirtiridda akoonka</a>';
+    nav.style.cssText="display:flex;flex-wrap:wrap;justify-content:center;gap:10px 20px;padding:14px 20px;border-top:1px solid rgba(148,163,184,.25);font-size:12px;line-height:1.6";
+    nav.querySelectorAll("a").forEach(a=>{a.style.color="inherit";a.style.textDecoration="underline";a.style.textUnderlineOffset="3px";});
+    footer.appendChild(nav);
+  };
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mountLegalLinks,{once:true});
+  else mountLegalLinks();
 })();
