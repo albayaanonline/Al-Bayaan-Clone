@@ -13,9 +13,24 @@ Deno.serve(async (req: Request) => {
   const corsHeaders = corsFor(req);
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") return new Response(JSON.stringify({ error: "Method not allowed" }), { status: 405, headers: corsHeaders });
-  const apiKey = Deno.env.get("GROQ_API_KEY");
-  if (!apiKey) return new Response(JSON.stringify({ error: "AI assistant is not configured yet. A Groq API key must be added securely by the administrator. The free plan has request limits; check the provider terms and account limits." }), { status: 503, headers: corsHeaders });
   try {
+    const authorization = req.headers.get("authorization") || "";
+    const projectUrl = Deno.env.get("SUPABASE_URL");
+    const anonKey = Deno.env.get("SUPABASE_ANON_KEY");
+    if (!authorization.startsWith("Bearer ") || !projectUrl || !anonKey) {
+      return new Response(JSON.stringify({ error: "Please sign in with an approved student account to use the AI helper." }), { status: 401, headers: corsHeaders });
+    }
+    const userResponse = await fetch(projectUrl + "/auth/v1/user", { headers: { "apikey": anonKey, "Authorization": authorization } });
+    if (!userResponse.ok) return new Response(JSON.stringify({ error: "Please sign in again to use the AI helper." }), { status: 401, headers: corsHeaders });
+    const user = await userResponse.json();
+    const profileResponse = await fetch(projectUrl + "/rest/v1/profiles?id=eq." + encodeURIComponent(String(user?.id || "")) + "&select=role,account_status", { headers: { "apikey": anonKey, "Authorization": authorization } });
+    const profileRows = profileResponse.ok ? await profileResponse.json() : [];
+    const profile = Array.isArray(profileRows) ? profileRows[0] : null;
+    if (!profile || !((profile.role === "student" && profile.account_status === "approved") || profile.role === "admin")) {
+      return new Response(JSON.stringify({ error: "Only approved students can use the AI helper. Please contact the admin if you need account approval." }), { status: 403, headers: corsHeaders });
+    }
+    const apiKey = Deno.env.get("GROQ_API_KEY");
+    if (!apiKey) return new Response(JSON.stringify({ error: "AI assistant is not configured yet. Add GROQ_API_KEY securely in Supabase Edge Function Secrets. The free plan has request limits." }), { status: 503, headers: corsHeaders });
     const body = await req.json();
     const question = String(body?.question || "").trim().slice(0, 3000);
     const history = Array.isArray(body?.history) ? body.history.slice(-8).map((m: { role?: string; text?: string }) => ({ role: m?.role === "assistant" ? "model" : "user", parts: [{ text: String(m?.text || "").slice(0, 2000) }] })) : [];
