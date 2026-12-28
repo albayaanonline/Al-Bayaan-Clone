@@ -13,8 +13,8 @@ Deno.serve(async (req: Request) => {
   const corsHeaders = corsFor(req);
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") return new Response(JSON.stringify({ error: "Method not allowed" }), { status: 405, headers: corsHeaders });
-  const apiKey = Deno.env.get("GEMINI_API_KEY");
-  if (!apiKey) return new Response(JSON.stringify({ error: "AI assistant is not configured yet. A Gemini API key must be added securely by the administrator, with billing and regional terms appropriate for a public website." }), { status: 503, headers: corsHeaders });
+  const apiKey = Deno.env.get("GROQ_API_KEY");
+  if (!apiKey) return new Response(JSON.stringify({ error: "AI assistant is not configured yet. A Groq API key must be added securely by the administrator. The free plan has request limits; check the provider terms and account limits." }), { status: 503, headers: corsHeaders });
   try {
     const body = await req.json();
     const question = String(body?.question || "").trim().slice(0, 3000);
