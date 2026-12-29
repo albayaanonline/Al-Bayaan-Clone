@@ -2556,3 +2556,14 @@ html[data-theme="dark"] .ab-testimonial-avatar{background:#214765;color:#d8edff}
 html[data-theme="dark"] .ab-live-dot{background:#42d392;box-shadow:0 0 0 5px rgba(66,211,146,.14)}
 @media(max-width:760px){.ab-impact-stats{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.ab-live-dot{animation:none}}
+
+
+/* Clearly marked temporary demo content */
+.ab-demo-label{display:inline-flex;align-items:center;justify-content:center;margin-top:14px;padding:7px 12px;border:1px dashed #a56b18;border-radius:999px;background:#fff4d9;color:#754600;font-size:10px;font-weight:900;letter-spacing:.045em;text-align:center;line-height:1.5}
+.ab-demo-banner{margin:18px 0 10px;padding:11px 15px;border:1px dashed #a56b18;border-radius:12px;background:#fff4d9;color:#754600;font-size:12px;font-weight:800;line-height:1.6}
+.ab-partner-demo-note{display:block;flex:0 0 100%;color:#ffe0a1;font-size:10px;line-height:1.5}
+.ab-partner-inner{flex-wrap:wrap}
+.ab-testimonial-stars{color:#e4a327;letter-spacing:.13em}
+html[data-theme="dark"] .ab-demo-label,html[data-theme="dark"] .ab-demo-banner{background:#3b2b12;border-color:#b78b42;color:#ffe2a1}
+html[data-theme="dark"] .ab-partner-demo-note{color:#ffe0a1}
+@media(max-width:760px){.ab-demo-label{border-radius:12px}.ab-partner-demo-note{white-space:normal}}
