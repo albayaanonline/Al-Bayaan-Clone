@@ -319,11 +319,11 @@ async function home(){return `
   <p class="ab-impact-note">MUHIIM: Tirada qalin-jabiyeyaasha, ardayda iyo qanacsanaantu waa xog tijaabo ah oo naqshadda lagu muujinayo. Beddel tirooyinkan ka hor inta aan loo adeegsan xog rasmi ah ama xayeysiis.</p>
  </div>
 </section>
-<section class="ab-partner-strip" aria-label="Iskaashi iyo fursado waxbarasho">
- <div class="shell ab-partner-inner"><span class="ab-partner-label">ISKAASHI & FURSADO</span><div class="ab-partner-track" aria-label="Waxbarasho online ah · Tababar xirfadeed · Taageerada ardayda · Barnaamijka iskaashiga">
-  <span>✦ Waxbarasho online ah</span><span>✦ Tababar xirfadeed</span><span>✦ Taageerada ardayda</span><span>✦ Barnaamijka iskaashiga</span>
-  <span aria-hidden="true">✦ Waxbarasho online ah</span><span aria-hidden="true">✦ Tababar xirfadeed</span><span aria-hidden="true">✦ Taageerada ardayda</span><span aria-hidden="true">✦ Barnaamijka iskaashiga</span>
- </div></div>
+<section class="ab-partner-strip" aria-label="Shirkadaha iskaashiga tusaalaha ah">
+ <div class="shell ab-partner-inner"><span class="ab-partner-label">SHIRKADAHA ISKAASHIGA · TUSAALE</span><div class="ab-partner-track" aria-label="Demo Partner One · Learning Hub example · Tech Group example · Skills Network example">
+  <span>✦ DEMO PARTNER 01</span><span>✦ LEARNING HUB · TUSAALE</span><span>✦ TECH GROUP · TUSAALE</span><span>✦ SKILLS NETWORK · TUSAALE</span>
+  <span aria-hidden="true">✦ DEMO PARTNER 01</span><span aria-hidden="true">✦ LEARNING HUB · TUSAALE</span><span aria-hidden="true">✦ TECH GROUP · TUSAALE</span><span aria-hidden="true">✦ SKILLS NETWORK · TUSAALE</span>
+ </div><small class="ab-partner-demo-note">Magacyadan waa tijaabo; ku beddel shirkadaha dhabta ah ee lala shaqeeyo.</small></div>
 </section>
 <section class="section ab-affiliate-home"><div class="shell"><div class="ab-affiliate-home-card"><div class="ab-affiliate-symbol" aria-hidden="true">↗</div><div class="ab-affiliate-copy"><span class="eyebrow">AFFILIATE PROGRAM · FURSADDA ISKAASHIGA</span><h2>Grow with Al-Bayaan College.</h2><p>Share our courses with your audience, apply to become an affiliate partner and track your application from your own dashboard.</p></div><a class="btn" href="affiliate.html">Join the Affiliate Program ↗</a></div></div></section>
 <section class="section" id="courses"><div class="shell"><div class="section-head"><div><div class="eyebrow">START LEARNING</div><h2>Explore our courses</h2><p class="sub">Choose a course and view its full details and enrolment instructions.</p></div><a class="btn light" href="courses.html">View all courses</a></div><div class="grid" id="homeCourseGrid">${courses.map(courseCard).join("")}</div></div></section>
