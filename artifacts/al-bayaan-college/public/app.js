@@ -21,8 +21,10 @@ if(mainNav){
    ["practice.html","Practice","Tababar"],
    ["dashboard.html","Student Dashboard","Dashboard-ka ardayga"]
   ]},
-  {label:"Community",so:"Ka qaybgal",items:[
-   ["affiliate.html","Affiliate Program","Barnaamijka gudbinta"]
+  {label:"Community",so:"Fursado",items:[
+   ["affiliate.html","Affiliate Program","Barnaamijka gudbinta"],
+   ["teachers.html","Teacher Registration","Macallin Iska Diiwaangeli"],
+   ["shares.html","Shares & Investment","Saamiyada iyo Maalgashiga"]
   ]}
  ];
  const oldLinks=[...mainNav.querySelectorAll("a")];
