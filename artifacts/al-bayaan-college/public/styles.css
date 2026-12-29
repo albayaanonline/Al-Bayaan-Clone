@@ -2507,3 +2507,10 @@ html[data-theme="dark"] #links .nav-submenu{background:#101f30;border-color:#304
 .ab-partner-card strong{font-size:14px;color:var(--ink);margin-bottom:3px}
 @media(max-width:800px){.ab-impact-grid,.ab-partner-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:440px){.ab-impact-grid,.ab-partner-grid{grid-template-columns:1fr}.ab-impact-card{padding:19px}}
+
+
+/* Small, optional install suggestion; does not alter the existing page layout. */
+.ab-pwa-prompt{position:fixed;z-index:9999;right:18px;bottom:18px;display:flex;align-items:center;gap:12px;width:min(440px,calc(100vw - 28px));padding:15px 14px 15px 17px;border:1px solid var(--border);border-radius:14px;background:var(--white);color:var(--ink);box-shadow:0 16px 42px rgba(14,35,59,.2)}
+.ab-pwa-copy{min-width:0;flex:1}.ab-pwa-copy strong,.ab-pwa-copy span{display:block}.ab-pwa-copy strong{font-size:14px;color:var(--navy)}.ab-pwa-copy span{font-size:12px;line-height:1.4;color:var(--muted);margin-top:3px}.ab-pwa-dismiss{border:0;background:transparent;color:var(--muted);font-size:24px;line-height:1;padding:2px 4px}
+.footer-legal-links{display:flex;flex-wrap:wrap;gap:14px;justify-content:flex-end}.footer-legal-links a{font-size:12px;color:inherit;opacity:.85}.footer-legal-links a:hover{opacity:1;text-decoration:underline}
+@media(max-width:600px){.ab-pwa-prompt{right:14px;bottom:14px;gap:8px;padding:12px}.ab-pwa-copy span{max-width:190px}.footer-legal-links{justify-content:flex-start;margin-top:10px}}
