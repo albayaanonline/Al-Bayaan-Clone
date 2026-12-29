@@ -2567,3 +2567,24 @@ html[data-theme="dark"] .ab-live-dot{background:#42d392;box-shadow:0 0 0 5px rgb
 html[data-theme="dark"] .ab-demo-label,html[data-theme="dark"] .ab-demo-banner{background:#3b2b12;border-color:#b78b42;color:#ffe2a1}
 html[data-theme="dark"] .ab-partner-demo-note{color:#ffe0a1}
 @media(max-width:760px){.ab-demo-label{border-radius:12px}.ab-partner-demo-note{white-space:normal}}
+
+
+/* Readable social heading in light/dark themes + faster company logo marquee. */
+html:not([data-theme="dark"]) .ab-social-section .ab-social-heading h2{color:#123451!important;opacity:1!important;visibility:visible!important}
+html:not([data-theme="dark"]) .ab-social-section .ab-social-heading p{color:#344d64!important;opacity:1!important;visibility:visible!important}
+html:not([data-theme="dark"]) .ab-social-section .ab-social-kicker{color:#194a73!important}
+.ab-partner-inner{display:block!important;padding-block:24px!important}
+.ab-partner-heading{text-align:center;margin:0 auto 14px}
+.ab-partner-heading .ab-partner-label{display:inline-block;font-size:clamp(18px,2.8vw,25px);letter-spacing:.02em;color:#fff;font-weight:900}
+.ab-partner-heading p{margin:6px 0 0;color:#d7e9f8;font-size:13px;line-height:1.6}
+.ab-partner-viewport{overflow:hidden;width:100%;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.ab-partner-track{display:flex!important;width:max-content;align-items:stretch;gap:14px!important;overflow:visible!important;animation:ab-partner-marquee 12s linear infinite}
+.ab-partner-track:hover{animation-play-state:paused}
+.ab-partner-track .ab-partner-logo{flex:0 0 190px;box-sizing:border-box;min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:13px 16px;border:1px solid rgba(213,231,246,.5);border-radius:16px;background:#fff;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.13)}
+.ab-partner-logo img{display:block;width:100%;height:53px;object-fit:contain}
+.ab-partner-logo span{font-size:12px;font-weight:850;color:#183b58;text-align:center;line-height:1.4}
+@keyframes ab-partner-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ab-partner-demo-note{margin-top:12px;text-align:center;white-space:normal!important}
+html[data-theme="dark"] .ab-partner-heading p{color:#d7e9f8}
+@media(max-width:600px){.ab-partner-track .ab-partner-logo{flex-basis:155px;min-height:100px;padding:10px}.ab-partner-logo img{height:44px}.ab-partner-track{gap:10px!important;animation-duration:10s}}
+@media(prefers-reduced-motion:reduce){.ab-partner-track{animation:none!important;overflow-x:auto!important}}
