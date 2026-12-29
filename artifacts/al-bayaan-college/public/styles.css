@@ -2528,3 +2528,5 @@ html[data-theme="dark"] .ab-impact-card,html[data-theme="dark"] .ab-partner-card
 @media(max-width:900px){.ab-impact-grid,.ab-partner-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ab-review-grid{grid-template-columns:1fr 1fr}.ab-review-featured{grid-column:span 2}.ab-review-score{min-width:120px}}
 @media(max-width:600px){.ab-impact-grid,.ab-partner-grid,.ab-review-grid{grid-template-columns:1fr}.ab-impact-card{padding:21px}.ab-review-featured{grid-column:auto}.ab-reviews-heading{align-items:flex-start;flex-direction:column}.ab-review-score{display:flex;align-items:center;gap:10px;text-align:left;width:auto;padding:10px 13px}.ab-review-score strong{font-size:22px}.ab-review-score .ab-rating-stars{margin:0}.ab-review-score small{display:none}.ab-impact-foot,.ab-review-bottom{align-items:flex-start;flex-direction:column;gap:8px}.ab-impact-card p{min-height:0}}
 @media(prefers-reduced-motion:reduce){.ab-impact-card,.ab-partner-card,.ab-live-dot{transition:none;animation:none}}
+
+/* refresh: animated testimonials and partner photos 2026-12-29 */
