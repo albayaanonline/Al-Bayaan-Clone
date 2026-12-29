@@ -313,6 +313,7 @@ async function home(){return `
    <article class="ab-impact-stat"><span class="ab-impact-icon" aria-hidden="true">♙</span><strong data-impact-stat="students">—</strong><span>Arday diiwaangashan</span><small>Student accounts</small></article>
    <article class="ab-impact-stat"><span class="ab-impact-icon" aria-hidden="true">▤</span><strong data-impact-stat="courses">—</strong><span>Koorsooyin la heli karo</span><small>Published courses</small></article>
    <article class="ab-impact-stat"><span class="ab-impact-icon" aria-hidden="true">✓</span><strong data-impact-stat="access">—</strong><span>Gelitaanno waxbarasho</span><small>Active course access</small></article>
+   <article class="ab-impact-stat"><span class="ab-impact-icon" aria-hidden="true">✦</span><strong data-impact-stat="completed">—</strong><span>Arday koorso dhammeeyey</span><small>Students with recorded course completion</small></article>
    <article class="ab-impact-stat"><span class="ab-impact-icon" aria-hidden="true"><i class="ab-live-dot"></i></span><strong data-impact-stat="online">—</strong><span>Hadda online ah</span><small>Live visitors on the website</small></article>
   </div>
   <p class="ab-impact-note">Tirooyinkan waxaa laga soo qaataa xogta madasha; tirada qalin-jabiyeyaasha iyo dadka hadda online-ka ah lama soo bandhigayo ilaa si sax ah loo diiwaangeliyo.</p>
@@ -372,6 +373,7 @@ async function refreshHomeImpactStats(){
   put("students",Number(data.students)||0);
   put("courses",Number(data.courses)||0);
   put("access",Number(data.access)||0);
+  put("completed",Number(data.completed_students)||0);
  }catch(error){console.warn("Public impact statistics are unavailable",error)}
 }
 async function coursesPage(){
