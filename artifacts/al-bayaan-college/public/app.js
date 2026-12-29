@@ -345,16 +345,12 @@ async function refreshHomeImpactStats(){
  const put=(key,value)=>{const el=root.querySelector('[data-impact-stat="'+key+'"]');if(el)el.textContent=Number.isFinite(value)?value.toLocaleString(): "—"};
  try{
   await ensureSupabase();
-  const results=await Promise.all([
-   sb.from("profiles").select("id",{count:"exact",head:true}).eq("role","student"),
-   sb.from("courses").select("id",{count:"exact",head:true}).eq("is_published",true),
-   sb.from("course_entitlements").select("id",{count:"exact",head:true}).eq("status","active")
-  ]);
-  const errors=results.filter(r=>r.error);
-  if(errors.length)throw errors[0].error;
-  put("students",results[0].count||0);
-  put("courses",results[1].count||0);
-  put("access",results[2].count||0);
+  const {data,error}=await sb.rpc("get_public_impact_stats");
+  if(error)throw error;
+  if(!data||typeof data!=="object")throw new Error("Public impact statistics are unavailable");
+  put("students",Number(data.students)||0);
+  put("courses",Number(data.courses)||0);
+  put("access",Number(data.access)||0);
  }catch(error){console.warn("Public impact statistics are unavailable",error)}
 }
 async function coursesPage(){
