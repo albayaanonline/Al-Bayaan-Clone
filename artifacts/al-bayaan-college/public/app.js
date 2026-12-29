@@ -316,14 +316,23 @@ async function home(){return `
    <article class="ab-impact-stat"><span class="ab-impact-icon" aria-hidden="true">✓</span><strong>48</strong><span>Koorsooyin</span><small>Courses · Tusaale</small></article>
    <article class="ab-impact-stat"><span class="ab-impact-icon" aria-hidden="true"><i class="ab-live-dot"></i></span><strong data-impact-stat="online">—</strong><span>Hadda online ah</span><small>Live website visitors</small></article>
   </div>
-  <p class="ab-impact-note">MUHIIM: Tirada qalin-jabiyeyaasha, ardayda iyo qanacsanaantu waa xog tijaabo ah oo naqshadda lagu muujinayo. Beddel tirooyinkan ka hor inta aan loo adeegsan xog rasmi ah ama xayeysiis.</p>
  </div>
 </section>
-<section class="ab-partner-strip" aria-label="Shirkadaha iskaashiga tusaalaha ah">
- <div class="shell ab-partner-inner"><span class="ab-partner-label">SHIRKADAHA ISKAASHIGA · TUSAALE</span><div class="ab-partner-track" aria-label="Demo Partner One · Learning Hub example · Tech Group example · Skills Network example">
-  <span>✦ DEMO PARTNER 01</span><span>✦ LEARNING HUB · TUSAALE</span><span>✦ TECH GROUP · TUSAALE</span><span>✦ SKILLS NETWORK · TUSAALE</span>
-  <span aria-hidden="true">✦ DEMO PARTNER 01</span><span aria-hidden="true">✦ LEARNING HUB · TUSAALE</span><span aria-hidden="true">✦ TECH GROUP · TUSAALE</span><span aria-hidden="true">✦ SKILLS NETWORK · TUSAALE</span>
- </div><small class="ab-partner-demo-note">Magacyadan waa tijaabo; ku beddel shirkadaha dhabta ah ee lala shaqeeyo.</small></div>
+<section class="ab-partner-strip" aria-label="Iskaashi iyo fursado">
+ <div class="shell ab-partner-inner">
+  <div class="ab-partner-heading"><span class="ab-partner-label">ISKAASHI &amp; FURSADO</span><p>Shirkado Soomaaliyeed iyo ganacsiyo dhiirrigeliya horumarka.</p></div>
+  <div class="ab-partner-viewport"><div class="ab-partner-track" aria-label="Astaamaha shirkadaha Soomaaliyeed ee tusaalaha ah">
+   <a class="ab-partner-logo" href="https://www.hormuud.com/" target="_blank" rel="noopener noreferrer" aria-label="Hormuud Telecom website"><img src="https://kenyanwallstreet.com/_next/image?q=75&amp;url=https%3A%2F%2Fassets.kenyanwallstreet.com%2Fassets%2F802fd399-2d4b-4384-b444-4b4f2ef7a312%2F802fd399-2d4b-4384-b444-4b4f2ef7a312.jpg%3Fkey%3Dlarge-avif&amp;w=3840" alt="Hormuud Telecom logo" loading="lazy"><span>Hormuud Telecom</span></a>
+   <a class="ab-partner-logo" href="https://www.telesom.com/" target="_blank" rel="noopener noreferrer" aria-label="Telesom website"><img src="https://www.somalifairmedia.com/wp-content/uploads/2021/01/telesom.jpg" alt="Telesom logo" loading="lazy"><span>Telesom</span></a>
+   <a class="ab-partner-logo" href="https://www.dahabshiil.com/" target="_blank" rel="noopener noreferrer" aria-label="Dahabshiil website"><img src="https://hadhwanaagnews.ca/uploads/editor/Birsiib2/Birsiib3/Dahabshiil.png" alt="Dahabshiil Group logo" loading="lazy"><span>Dahabshiil Group</span></a>
+   <a class="ab-partner-logo" href="https://www.somtelnetwork.net/" target="_blank" rel="noopener noreferrer" aria-label="Somtel website"><img src="https://www.somtelnetwork.net/img/brand-highlight.webp" alt="Somtel brand logo" loading="lazy"><span>Somtel</span></a>
+   <a class="ab-partner-logo" href="https://www.hormuud.com/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img src="https://kenyanwallstreet.com/_next/image?q=75&amp;url=https%3A%2F%2Fassets.kenyanwallstreet.com%2Fassets%2F802fd399-2d4b-4384-b444-4b4f2ef7a312%2F802fd399-2d4b-4384-b444-4b4f2ef7a312.jpg%3Fkey%3Dlarge-avif&amp;w=3840" alt="" loading="lazy"><span>Hormuud Telecom</span></a>
+   <a class="ab-partner-logo" href="https://www.telesom.com/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img src="https://www.somalifairmedia.com/wp-content/uploads/2021/01/telesom.jpg" alt="" loading="lazy"><span>Telesom</span></a>
+   <a class="ab-partner-logo" href="https://www.dahabshiil.com/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img src="https://hadhwanaagnews.ca/uploads/editor/Birsiib2/Birsiib3/Dahabshiil.png" alt="" loading="lazy"><span>Dahabshiil Group</span></a>
+   <a class="ab-partner-logo" href="https://www.somtelnetwork.net/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img src="https://www.somtelnetwork.net/img/brand-highlight.webp" alt="" loading="lazy"><span>Somtel</span></a>
+  </div></div>
+  <small class="ab-partner-demo-note">Astaamahan waa tusaalooyin shirkado Soomaaliyeed; soo bandhigiddoodu macnaheedu ma aha inay Al-Bayaan College la leeyihiin heshiis iskaashi.</small>
+ </div>
 </section>
 <section class="section ab-affiliate-home"><div class="shell"><div class="ab-affiliate-home-card"><div class="ab-affiliate-symbol" aria-hidden="true">↗</div><div class="ab-affiliate-copy"><span class="eyebrow">AFFILIATE PROGRAM · FURSADDA ISKAASHIGA</span><h2>Grow with Al-Bayaan College.</h2><p>Share our courses with your audience, apply to become an affiliate partner and track your application from your own dashboard.</p></div><a class="btn" href="affiliate.html">Join the Affiliate Program ↗</a></div></div></section>
 <section class="section" id="courses"><div class="shell"><div class="section-head"><div><div class="eyebrow">START LEARNING</div><h2>Explore our courses</h2><p class="sub">Choose a course and view its full details and enrolment instructions.</p></div><a class="btn light" href="courses.html">View all courses</a></div><div class="grid" id="homeCourseGrid">${courses.map(courseCard).join("")}</div></div></section>
