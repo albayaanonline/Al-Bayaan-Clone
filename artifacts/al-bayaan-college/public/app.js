@@ -1470,9 +1470,9 @@ function showRenderError(error){console.error("Page render failed",error);app.in
     style.textContent=`
       .ab-social-section{max-width:1180px;margin:0 auto;padding:32px 24px 26px;border-top:1px solid #d8e3ee;text-align:center}
       .ab-social-heading{margin:0 auto 20px;max-width:560px}
-      .ab-social-kicker{display:inline-block;font-size:11px;letter-spacing:.14em;font-weight:850;color:#245a86;background:#eaf3fb;border:1px solid #d2e4f5;border-radius:999px;padding:6px 10px;margin-bottom:10px}
-      .ab-social-heading h2{margin:0;color:#173653;font-size:clamp(20px,3vw,27px);line-height:1.25;font-weight:800}
-      .ab-social-heading p{margin:8px 0 0;color:#4c6075;font-size:14px;line-height:1.65}
+      .ab-social-kicker{display:inline-block!important;font-size:11px;letter-spacing:.14em;font-weight:850!important;color:#194a73!important;background:#eaf3fb!important;border:1px solid #c6dced;border-radius:999px;padding:6px 10px;margin-bottom:10px;opacity:1!important;text-shadow:none!important}
+      .ab-social-heading h2{display:block!important;margin:0;color:#123451!important;font-size:clamp(21px,3vw,28px);line-height:1.3;font-weight:850!important;opacity:1!important;text-shadow:none!important}
+      .ab-social-heading p{display:block!important;margin:8px 0 0;color:#344d64!important;font-size:14px;line-height:1.7;font-weight:600!important;opacity:1!important;text-shadow:none!important}
       .ab-social-links{display:flex;justify-content:center;align-items:stretch;gap:12px;flex-wrap:wrap}
       .ab-social-link{box-sizing:border-box;display:flex;align-items:center;gap:11px;min-width:220px;max-width:300px;flex:1 1 220px;padding:13px 15px;border:1px solid #d3dfeb;border-radius:16px;background:linear-gradient(145deg,#ffffff 0%,#f3f8fd 100%);color:#173653;text-decoration:none;text-align:left;box-shadow:0 5px 16px rgba(24,58,91,.07);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
       a.ab-social-link:hover{transform:translateY(-3px);box-shadow:0 12px 25px rgba(20,50,80,.15);border-color:#8eafcf}
@@ -1488,8 +1488,9 @@ function showRenderError(error){console.error("Page render failed",error);app.in
       .ab-social-pending{opacity:1;cursor:default;background:linear-gradient(145deg,#f7f9fc,#edf2f7);border-style:dashed}
       html[data-theme="dark"] .ab-social-section{border-top-color:#2b4359}
       html[data-theme="dark"] .ab-social-kicker{color:#c4e2ff;background:#16334c;border-color:#315b7b}
-      html[data-theme="dark"] .ab-social-heading h2{color:#f0f6fc}
-      html[data-theme="dark"] .ab-social-heading p{color:#c2d0df}
+      html[data-theme="dark"] .ab-social-heading h2{color:#f5f9ff!important}
+      html[data-theme="dark"] .ab-social-heading p{color:#d9e5f1!important}
+      html[data-theme="dark"] .ab-social-kicker{color:#d8edff!important}
       html[data-theme="dark"] .ab-social-link{color:#f0f6fc;background:linear-gradient(145deg,#142b40 0%,#102238 100%);border-color:#35516b;box-shadow:0 6px 18px rgba(0,0,0,.2)}
       html[data-theme="dark"] a.ab-social-link:hover{border-color:#6e9bc2;box-shadow:0 12px 27px rgba(0,0,0,.3)}
       html[data-theme="dark"] a.ab-social-link:focus-visible{outline-color:#9ed2ff}
