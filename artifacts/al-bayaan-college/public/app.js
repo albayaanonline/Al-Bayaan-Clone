@@ -1592,3 +1592,47 @@ function showRenderError(error){console.error("Page render failed",error);app.in
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mountLegalLinks,{once:true});
   else mountLegalLinks();
 })();
+
+/* Homepage polish: readable social copy, visible student stories, and hover count-up stats. */
+(()=> {
+ const installHomepagePolish=()=>{
+  if(document.getElementById("ab-homepage-polish"))return;
+  const style=document.createElement("style");style.id="ab-homepage-polish";
+  style.textContent=`
+   .site-footer .ab-social-section .ab-social-heading h2{color:#123451!important;opacity:1!important;visibility:visible!important;text-shadow:none!important}
+   .site-footer .ab-social-section .ab-social-heading p{color:#344d64!important;opacity:1!important;visibility:visible!important;text-shadow:none!important}
+   .site-footer .ab-social-section .ab-social-kicker{color:#194a73!important;opacity:1!important}
+   html[data-theme="dark"] .site-footer .ab-social-section .ab-social-heading h2{color:#f3f8ff!important}
+   html[data-theme="dark"] .site-footer .ab-social-section .ab-social-heading p{color:#d5e2ef!important}
+   html[data-theme="dark"] .site-footer .ab-social-section .ab-social-kicker{color:#c5e5ff!important;background:#18344d!important;border-color:#35536e!important}
+   #student-stories.ab-stories{display:block!important;visibility:visible!important;opacity:1!important;min-height:280px}
+   #student-stories .ab-testimonial-viewport,#student-stories .ab-testimonial-track,#student-stories .ab-testimonial-card{visibility:visible!important;opacity:1!important}
+   .ab-impact-stat{cursor:pointer;transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}
+   .ab-impact-stat:hover,.ab-impact-stat:focus-within{transform:translateY(-7px) scale(1.025);border-color:#69a9d8;box-shadow:0 18px 36px rgba(25,83,125,.19)}
+   .ab-impact-stat strong{font-variant-numeric:tabular-nums}
+   .ab-partner-track{animation-duration:6s!important}
+   @media(max-width:600px){.ab-partner-track{animation-duration:7s!important}}
+   @media(prefers-reduced-motion:reduce){.ab-partner-track{animation:none!important}.ab-impact-stat{transition:none}}
+  `;
+  document.head.appendChild(style);
+  const animateStat=card=>{
+   const value=card.querySelector("strong");if(!value||value.dataset.countAnimated==="true"||card.querySelector("[data-impact-stat='online']"))return;
+   const raw=value.textContent.trim(),match=raw.match(/^([\d,]+)(\+|%)?$/);if(!match)return;
+   const target=Number(match[1].replace(/,/g,""));if(!Number.isFinite(target)||target<=0)return;
+   value.dataset.countAnimated="true";const suffix=match[2]||"",start=performance.now(),duration=950;
+   const frame=now=>{const progress=Math.min(1,(now-start)/duration),eased=1-Math.pow(1-progress,3);value.textContent=Math.round(target*eased).toLocaleString("en-US")+suffix;if(progress<1)requestAnimationFrame(frame)};
+   value.textContent="0"+suffix;requestAnimationFrame(frame);
+  };
+  const bind=()=>{
+   document.querySelectorAll(".ab-impact-stat").forEach(card=>{
+    if(card.dataset.hoverCountBound)return;card.dataset.hoverCountBound="true";
+    card.addEventListener("pointerenter",()=>animateStat(card),{passive:true});
+    card.addEventListener("focusin",()=>animateStat(card));
+   });
+  };
+  bind();
+  const root=document.getElementById("app")||document.body;
+  new MutationObserver(bind).observe(root,{childList:true,subtree:true});
+ };
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",installHomepagePolish,{once:true});else installHomepagePolish();
+})();
