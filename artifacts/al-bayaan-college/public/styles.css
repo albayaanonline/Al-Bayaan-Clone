@@ -2490,3 +2490,20 @@ html[data-theme="dark"] #links .nav-submenu{background:#101f30;border-color:#304
     font-size: 13px !important;
   }
 }
+
+
+/* Added homepage impact and partner sections only; existing site design remains unchanged. */
+.ab-impact-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ab-impact-card{padding:24px;border:1px solid var(--border);border-radius:14px;background:var(--white);box-shadow:var(--shadow)}
+.ab-impact-icon{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;background:var(--pale);color:var(--action);font-size:21px;margin-bottom:14px}
+.ab-impact-card>strong{display:block;font-size:clamp(27px,3vw,36px);line-height:1.15;color:var(--navy);letter-spacing:-.7px}
+.ab-impact-card h3{margin:9px 0 5px;font-size:16px}
+.ab-impact-card p,.ab-partner-card small{margin:0;color:var(--muted);font-size:13px}
+.ab-sample-note{margin:16px 0 0;color:var(--muted);font-size:12px}
+.ab-partner-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ab-partner-card{display:flex;align-items:center;gap:13px;min-width:0;padding:18px;border:1px solid var(--border);border-radius:12px;background:var(--white)}
+.ab-partner-mark{display:flex;align-items:center;justify-content:center;flex:0 0 48px;height:48px;border-radius:12px;background:var(--soft);color:var(--navy);font-weight:800;letter-spacing:.5px}
+.ab-partner-card strong,.ab-partner-card small{display:block;overflow-wrap:anywhere}
+.ab-partner-card strong{font-size:14px;color:var(--ink);margin-bottom:3px}
+@media(max-width:800px){.ab-impact-grid,.ab-partner-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.ab-impact-grid,.ab-partner-grid{grid-template-columns:1fr}.ab-impact-card{padding:19px}}
