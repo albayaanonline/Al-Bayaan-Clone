@@ -1149,6 +1149,20 @@ async function renderAnnouncementsAdmin(area){
   }catch(error){alert(error?.message||"The announcement could not be deleted.");button.disabled=false}
  });
 }
+
+async function renderAdminTestimonials(area){
+ const {data,error}=await sb.from("student_testimonials").select("id,display_name,course_name,feedback,rating,consent_to_publish,is_approved,created_at").order("created_at",{ascending:false}).limit(100);
+ if(error){console.warn("Student testimonials admin list unavailable",error);return}
+ const section=document.createElement("section");section.className="admin-section announcement-list";section.id="adminTestimonialsReview";
+ section.innerHTML='<div class="admin-card-heading"><div><h3>Student feedback & testimonials</h3><p class="muted">Review genuine student submissions. Only approved comments with publishing consent appear on the public homepage.</p></div></div>'+
+ (data.length?data.map(t=>'<article class="announcement-admin-item"><div class="announcement-admin-top"><div><span class="pill '+(t.is_approved&&t.consent_to_publish?'active':'revoked')+'">'+(t.is_approved&&t.consent_to_publish?'Published':'Awaiting approval')+'</span><small class="muted">'+date(t.created_at)+'</small></div><div class="actions">'+(!t.is_approved?'<button type="button" class="btn small testimonial-approve" data-id="'+t.id+'">Approve & publish</button>':'<button type="button" class="btn light small testimonial-hide" data-id="'+t.id+'">Unpublish</button>')+'<button type="button" class="btn danger small testimonial-delete" data-id="'+t.id+'">Delete</button></div></div><p><strong>'+esc(t.display_name)+'</strong> · '+esc(t.course_name||"No course specified")+' · '+Number(t.rating||5)+'/5</p><p>'+esc(t.feedback)+'</p><small class="muted">'+(t.consent_to_publish?'Consent to publish: yes':'Consent to publish: no')+'</small></article>').join(""):'<div class="empty">No student feedback has been submitted yet.</div>');
+ area.appendChild(section);
+ section.querySelectorAll(".testimonial-approve").forEach(btn=>btn.onclick=async()=>{if(!confirm("Approve and publish this student testimonial?"))return;btn.disabled=true;const {error}=await sb.from("student_testimonials").update({is_approved:true,approved_at:new Date().toISOString()}).eq("id",btn.dataset.id).eq("consent_to_publish",true);if(error){alert(error.message);btn.disabled=false;return}await renderAnnouncementsAdmin(area)});
+ section.querySelectorAll(".testimonial-hide").forEach(btn=>btn.onclick=async()=>{btn.disabled=true;const {error}=await sb.from("student_testimonials").update({is_approved:false,approved_at:null}).eq("id",btn.dataset.id);if(error){alert(error.message);btn.disabled=false;return}await renderAnnouncementsAdmin(area)});
+ section.querySelectorAll(".testimonial-delete").forEach(btn=>btn.onclick=async()=>{if(!confirm("Delete this student testimonial?"))return;btn.disabled=true;const {error}=await sb.from("student_testimonials").delete().eq("id",btn.dataset.id);if(error){alert(error.message);btn.disabled=false;return}await renderAnnouncementsAdmin(area)});
+ await renderAdminTestimonials(area);
+}
+
 async function renderAffiliateAdmin(area){
  const [{data:applicants,error:applicantError},{data:applications,error:applicationError},{data:accounts,error:accountError},{data:commissions,error:commissionError},{data:settings,error:settingsError}]=await Promise.all([
  sb.from("profiles").select("id,email,full_name,account_status,created_at").eq("role","affiliate").order("created_at",{ascending:false}),
