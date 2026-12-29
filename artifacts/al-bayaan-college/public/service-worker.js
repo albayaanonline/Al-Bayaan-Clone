@@ -1,4 +1,4 @@
-const CACHE_NAME = "albayaan-pwa-v1";
+const CACHE_NAME = "albayaan-pwa-v2";
 const APP_SHELL = [
   "/",
   "/index.html",
