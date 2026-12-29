@@ -1507,3 +1507,6 @@ function showRenderError(error){console.error("Page render failed",error);app.in
  };
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
+
+/* Duplicate the moving rows once so the horizontal animations loop smoothly. */
+(()=>{const init=()=>document.querySelectorAll(".ab-review-track,.ab-partner-track").forEach(track=>{if(track.dataset.loopReady)return;track.dataset.loopReady="1";[...track.children].forEach(card=>{const clone=card.cloneNode(true);clone.setAttribute("aria-hidden","true");clone.querySelectorAll("a,button").forEach(el=>el.setAttribute("tabindex","-1"));track.appendChild(clone)})});if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init()})();
