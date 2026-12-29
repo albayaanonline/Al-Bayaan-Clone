@@ -8,7 +8,8 @@ as $$
   select jsonb_build_object(
     'students', (select count(*)::integer from public.profiles where role = 'student'),
     'courses', (select count(*)::integer from public.courses where is_published = true),
-    'access', (select count(*)::integer from public.course_entitlements where status = 'active')
+    'access', (select count(*)::integer from public.course_entitlements where status = 'active'),
+    'completed_students', (select count(distinct student_id)::integer from public.student_course_completions)
   );
 $$;
 
