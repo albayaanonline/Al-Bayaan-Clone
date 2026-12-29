@@ -356,14 +356,14 @@ async function startPublicPresence(){
   const updateCount=()=>{
    const state=channel.presenceState();
    const count=Object.values(state).reduce((total,entries)=>total+(Array.isArray(entries)?entries.length:0),0);
-   document.querySelectorAll('[data-impact-stat="online"]').forEach(el=>{el.textContent=count.toLocaleString()});
+   document.querySelectorAll('[data-impact-stat="online"],[data-real-stat="online"] strong').forEach(el=>{el.textContent=count.toLocaleString()});
   };
   channel.on("presence",{event:"sync"},updateCount);
   channel.subscribe(async status=>{
    if(status==="SUBSCRIBED"){
     try{await channel.track({online_at:new Date().toISOString()})}catch(error){console.warn("Online presence tracking unavailable",error)}
    }
-   if(status==="CHANNEL_ERROR"||status==="TIMED_OUT")document.querySelectorAll('[data-impact-stat="online"]').forEach(el=>{el.textContent="—"});
+   if(status==="CHANNEL_ERROR"||status==="TIMED_OUT")document.querySelectorAll('[data-impact-stat="online"],[data-real-stat="online"] strong').forEach(el=>{el.textContent="—"});
   });
  }catch(error){console.warn("Live visitor count unavailable",error)}
 }
