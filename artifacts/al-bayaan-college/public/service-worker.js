@@ -1,4 +1,4 @@
-const CACHE_NAME = "albayaan-pwa-v1";
+const CACHE_NAME = "albayaan-pwa-v2";
 const APP_SHELL = [
   "/",
   "/index.html",
@@ -26,12 +26,16 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   const request = event.request;
   if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;
+  const url = new URL(request.url);
+  const isCodeAsset = /\.(?:js|css)$/i.test(url.pathname);
   if (request.mode === "navigate") {
     event.respondWith((async () => {
       try {
-        const response = await fetch(request);
-        const cache = await caches.open(CACHE_NAME);
-        cache.put(request, response.clone());
+        const response = await fetch(request, { cache: "no-cache" });
+        if (response.ok) {
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put(request, response.clone());
+        }
         return response;
       } catch {
         return (await caches.match(request)) || (await caches.match("/index.html"));
@@ -39,15 +43,31 @@ self.addEventListener("fetch", event => {
     })());
     return;
   }
+  if (isCodeAsset) {
+    // Always check for fresh JavaScript/CSS first. Keep query-string versions distinct.
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(request, { cache: "no-cache" });
+        if (response.ok) {
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put(request, response.clone());
+        }
+        return response;
+      } catch {
+        return (await caches.match(request)) || Response.error();
+      }
+    })());
+    return;
+  }
   event.respondWith((async () => {
-    const cached = await caches.match(request, { ignoreSearch: true });
+    const cached = await caches.match(request);
     if (cached) return cached;
     try {
       const response = await fetch(request);
       if (response.ok) (await caches.open(CACHE_NAME)).put(request, response.clone());
       return response;
     } catch {
-      return cached || Response.error();
+      return Response.error();
     }
   })());
 });
