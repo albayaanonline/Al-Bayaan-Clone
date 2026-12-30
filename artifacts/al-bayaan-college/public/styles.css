@@ -2661,8 +2661,14 @@ html:not([data-theme="dark"]) .footer-book-illustration{filter:drop-shadow(0 8px
 @media(max-width:600px){.footer-sky{height:150px}.footer-book-illustration{width:clamp(145px,39vw,190px);top:48%;transform:translate(-50%,-36%)}}
 
 
-/* Final visibility fix: the legacy footer rule hid every SVG, including the book illustration. */
-.site-footer .footer-sky > svg{display:none!important}
-.site-footer .footer-sky .footer-book-illustration{display:block!important;visibility:visible!important;opacity:1!important;z-index:5!important}
+/* Restore the original footer scenery and layer the small open-book illustration above it. */
+.site-footer .footer-sky{isolation:isolate!important;overflow:hidden!important}
+.site-footer .footer-sky > svg{display:block!important;visibility:visible!important;opacity:1!important;position:absolute!important;z-index:0!important;inset:0!important;width:100%!important;height:100%!important}
+.site-footer .footer-sky .footer-book-illustration{display:block!important;visibility:visible!important;opacity:1!important;position:absolute!important;z-index:2!important;width:clamp(150px,24vw,245px)!important;height:auto!important;left:50%!important;top:50%!important;transform:translate(-50%,-40%)!important;pointer-events:none!important}
 .site-footer .footer-sky .footer-book-illustration svg{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;width:100%!important;height:auto!important;inset:auto!important;overflow:visible!important}
-@media(max-width:760px){.site-footer .footer-sky{height:clamp(118px,28vw,150px)!important}}
+html[data-theme="dark"] .site-footer .footer-sky{background:linear-gradient(180deg,#142c45 0%,#203e5b 100%)!important}
+html[data-theme="light"] .site-footer .footer-sky,html:not([data-theme="dark"]) .site-footer .footer-sky{background:linear-gradient(180deg,#f2f7ff 0%,#e4efff 100%)}
+html[data-theme="dark"] .site-footer .footer-sky > svg{opacity:.72!important}
+html[data-theme="dark"] .site-footer .footer-book-illustration{filter:drop-shadow(0 8px 10px rgba(0,0,0,.38))!important}
+html:not([data-theme="dark"]) .site-footer .footer-book-illustration{filter:drop-shadow(0 8px 10px rgba(26,67,106,.17))!important}
+@media(max-width:760px){.site-footer .footer-sky{height:clamp(118px,28vw,150px)!important}.site-footer .footer-sky .footer-book-illustration{width:clamp(145px,39vw,190px)!important;top:48%!important;transform:translate(-50%,-36%)!important}}
