@@ -21,7 +21,9 @@ if(mainNav){
    ["practice.html","Practice","Tababar"],
    ["dashboard.html","Student Dashboard","Dashboard-ka ardayga"]
   ]},
-  {label:"Community",so:"Ka qaybgal",items:[
+  {label:"Opportunities",so:"Fursado",items:[
+   ["teachers.html","Teach with us","Macallin ahaan is diiwaangeli"],
+   ["shares.html","Shares & Investment","Saamiyo iyo maalgashi"],
    ["affiliate.html","Affiliate Program","Barnaamijka gudbinta"]
   ]}
  ];
