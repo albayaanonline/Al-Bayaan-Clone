@@ -1,4 +1,4 @@
-const CACHE_NAME = "albayaan-pwa-v4";
+const CACHE_NAME = "albayaan-pwa-v5";
 const APP_SHELL = [
   "/",
   "/index.html",
@@ -39,8 +39,22 @@ self.addEventListener("fetch", event => {
     })());
     return;
   }
+  // Versioned JavaScript and CSS must be checked on the network first so
+  // updated homepage sections cannot be hidden by an older PWA cache.
+  if (/\\.(?:js|css)$/.test(new URL(request.url).pathname)) {
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(request, { cache: "no-store" });
+        if (response.ok) (await caches.open(CACHE_NAME)).put(request, response.clone());
+        return response;
+      } catch {
+        return (await caches.match(request)) || Response.error();
+      }
+    })());
+    return;
+  }
   event.respondWith((async () => {
-    const cached = await caches.match(request, { ignoreSearch: true });
+    const cached = await caches.match(request);
     if (cached) return cached;
     try {
       const response = await fetch(request);
