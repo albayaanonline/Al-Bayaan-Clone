@@ -2555,3 +2555,15 @@ html[data-theme="dark"] .ab-impact-card,html[data-theme="dark"] .ab-partner-card
 @keyframes ab-logo-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:600px){.ab-feedback-rotator,.ab-feedback-slide{min-height:255px}.ab-partner-logo-card{width:155px;flex-basis:155px;min-height:105px}.ab-partner-logo-track{gap:12px}}
 @media(prefers-reduced-motion:reduce){.ab-feedback-slide,.ab-feedback-controls>button,.ab-partner-logo-card{transition:none}.ab-partner-logo-track{animation:none}.ab-feedback-slide{display:none}.ab-feedback-slide.is-active{display:flex;opacity:1;transform:none}}
+
+/* Restore the existing student-feedback layout; motion is limited to this section. */
+.ab-testimonial-viewport{overflow:hidden;position:relative;margin:24px 0;border-radius:12px}
+.ab-testimonial-track{display:flex;gap:18px;align-items:stretch;transition:transform .65s ease;will-change:transform}
+.ab-testimonial-track>*{flex:0 0 min(100%,520px);min-width:0}
+.ab-testimonial-empty{width:100%;padding:26px;border:1px dashed var(--border);border-radius:10px;background:#fff;color:var(--muted)}
+.ab-feedback-form{display:grid;gap:12px;max-width:760px;margin-top:22px}
+.ab-feedback-form h3{margin:0;color:var(--navy)}
+.ab-feedback-form label{font-size:13px;font-weight:700;color:var(--navy)}
+.ab-feedback-form input:not([type=checkbox]),.ab-feedback-form textarea{width:100%;border:1px solid var(--border);border-radius:8px;padding:12px;background:#fff;color:var(--ink)}
+.ab-feedback-consent{display:flex;align-items:flex-start;gap:9px;font-weight:500!important}
+@media(prefers-reduced-motion:reduce){.ab-testimonial-track{transition:none}}
