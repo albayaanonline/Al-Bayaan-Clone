@@ -1632,7 +1632,7 @@ html[data-theme="dark"] .ab-affiliate-home-card h2,html[data-theme="dark"] .ab-a
   position:relative!important;display:block!important;height:clamp(76px,12vw,150px)!important;
   overflow:hidden!important;background:linear-gradient(180deg,#f2f7ff 0%,#e4efff 100%)!important;
 }
-.site-footer .footer-sky svg{
+.site-footer .footer-sky > svg{
   position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
   transform:scaleY(1.22)!important;transform-origin:bottom!important;
 }
