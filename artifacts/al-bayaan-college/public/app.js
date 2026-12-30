@@ -1159,17 +1159,17 @@ async function renderPeopleApplicationsAdmin(area,type){
 
 
 async function renderTestimonialsAdmin(area){
- const {data,error}=await sb.from("student_testimonials").select("id,student_id,display_name,course_name,feedback,rating,consent_to_publish,is_approved,created_at,approved_at").order("created_at",{ascending:false}).limit(500);
+ const {data,error}=await sb.from("student_testimonials").select("id,student_id,display_name,course_name,feedback,rating,consent_to_publish,is_approved,review_status,created_at,approved_at").order("created_at",{ascending:false}).limit(500);
  if(error)throw error;
- const pending=(data||[]).filter(t=>!t.is_approved&&t.consent_to_publish).length;
+ const pending=(data||[]).filter(t=>t.review_status==="pending"&&!t.is_approved&&t.consent_to_publish).length;
  const rows=(data||[]).map(t=>{
-  const status=t.is_approved&&t.consent_to_publish?"La ansixiyey":t.consent_to_publish?"Sugaya ansixinta":"La diiday";
-  const cls=t.is_approved&&t.consent_to_publish?"active":t.consent_to_publish?"pending":"revoked";
-  const actions=t.is_approved&&t.consent_to_publish
+  const status=t.review_status==="approved"&&t.is_approved&&t.consent_to_publish?"La ansixiyey":t.review_status==="rejected"?"La diiday":"Sugaya ansixinta";
+  const cls=t.review_status==="approved"&&t.is_approved&&t.consent_to_publish?"active":t.review_status==="rejected"?"revoked":"pending";
+  const actions=t.review_status==="approved"
    ?'<button type="button" class="btn danger small ab-testimonial-admin-reject" data-id="'+t.id+'">Ka noqo ansixinta</button>'
-   :t.consent_to_publish
-    ?'<button type="button" class="btn small ab-testimonial-admin-approve" data-id="'+t.id+'">Ansixi</button> <button type="button" class="btn danger small ab-testimonial-admin-reject" data-id="'+t.id+'">Diid</button>'
-    :'<button type="button" class="btn light small ab-testimonial-admin-approve" data-id="'+t.id+'">Dib u ansixi</button>';
+   :t.review_status==="rejected"
+    ?'<button type="button" class="btn light small ab-testimonial-admin-approve" data-id="'+t.id+'">Dib u ansixi</button>'
+    :'<button type="button" class="btn small ab-testimonial-admin-approve" data-id="'+t.id+'">Ansixi</button> <button type="button" class="btn danger small ab-testimonial-admin-reject" data-id="'+t.id+'">Diid</button>';
   return '<tr><td><b>'+esc(t.display_name||"Arday Al-Bayaan")+'</b><br><small>'+esc(t.course_name||"Koorso lama sheegin")+'</small><br><small>'+date(t.created_at)+'</small></td><td><p style="white-space:pre-wrap;min-width:220px">'+esc(t.feedback)+'</p><small>'+("★".repeat(Math.max(1,Math.min(5,Number(t.rating)||5))))+'</small></td><td><span class="pill '+cls+'">'+status+'</span><br><small>'+((t.consent_to_publish)?"Oggolaansho waa la bixiyey":"Oggolaanshaha daabacaadda waa la joojiyey")+'</small></td><td><div class="actions">'+actions+'</div></td></tr>';
  }).join("");
  area.innerHTML='<section class="panel affiliate-table-panel"><div class="admin-card-heading"><div><h2>Faallooyinka ardayda ('+(data||[]).length+')</h2><p class="muted">'+pending+' faallo ayaa sugaya ansixin. Faallo cusub kama muuqanayso website-ka ilaa maamulka ansixiyo.</p></div><button type="button" class="btn light small" id="refreshStudentTestimonials">Cusboonaysii</button></div><div class="table-wrap"><table><thead><tr><th>Arday / koorso</th><th>Faallo</th><th>Xaalad</th><th>Go’aan</th></tr></thead><tbody>'+(rows||'<tr><td colspan="4">Weli faallo arday ah lama soo gudbin.</td></tr>')+'</tbody></table></div></section>';
@@ -1177,7 +1177,7 @@ async function renderTestimonialsAdmin(area){
  area.querySelectorAll(".ab-testimonial-admin-approve").forEach(button=>button.onclick=async()=>{
   if(!confirm("Ma ansixinaysaa faalladan si ay uga muuqato bogga hore?"))return;
   button.disabled=true;
-  const {error:updateError}=await sb.from("student_testimonials").update({is_approved:true,consent_to_publish:true,approved_at:new Date().toISOString()}).eq("id",button.dataset.id);
+  const {error:updateError}=await sb.from("student_testimonials").update({is_approved:true,consent_to_publish:true,review_status:"approved",approved_at:new Date().toISOString()}).eq("id",button.dataset.id);
   if(updateError){alert(updateError.message);button.disabled=false;return}
   await logAdminActivity("student_testimonial_approved","student_testimonials",button.dataset.id,{is_approved:true});
   await renderTestimonialsAdmin(area);
@@ -1185,7 +1185,7 @@ async function renderTestimonialsAdmin(area){
  area.querySelectorAll(".ab-testimonial-admin-reject").forEach(button=>button.onclick=async()=>{
   if(!confirm("Ma diidaysaa faalladan? Ma soo muuqan doonto bogga hore."))return;
   button.disabled=true;
-  const {error:updateError}=await sb.from("student_testimonials").update({is_approved:false,consent_to_publish:false,approved_at:null}).eq("id",button.dataset.id);
+  const {error:updateError}=await sb.from("student_testimonials").update({is_approved:false,review_status:"rejected",approved_at:null}).eq("id",button.dataset.id);
   if(updateError){alert(updateError.message);button.disabled=false;return}
   await logAdminActivity("student_testimonial_rejected","student_testimonials",button.dataset.id,{is_approved:false});
   await renderTestimonialsAdmin(area);
