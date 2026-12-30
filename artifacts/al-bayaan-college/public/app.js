@@ -1581,6 +1581,17 @@ function showRenderError(error){console.error("Page render failed",error);app.in
       html[data-theme="dark"] .ab-social-arrow{color:#dce8f3!important}
       html[data-theme="dark"] .ab-social-pending{background:linear-gradient(145deg,#192a3b,#142437);border-color:#526579}
       @media(max-width:520px){.ab-social-section{padding:24px 14px 18px}.ab-social-links{gap:9px}.ab-social-link{min-width:0;max-width:none;flex-basis:100%;padding:11px 12px}.ab-social-icon{width:39px;height:39px;flex-basis:39px}}
+      /* High-contrast typography for the official social section in both themes. */
+      .site-footer .ab-social-section .ab-social-heading .ab-social-kicker{color:#16466e!important;background:#eaf3fb!important;border-color:#b9d5eb!important;opacity:1!important}
+      .site-footer .ab-social-section .ab-social-heading h2{color:#102f4b!important;font-weight:850!important;opacity:1!important;text-shadow:none!important}
+      .site-footer .ab-social-section .ab-social-heading p{color:#334d65!important;font-weight:600!important;opacity:1!important;text-shadow:none!important}
+      .site-footer .ab-social-section .ab-social-link strong{color:#173653!important;font-weight:850!important}
+      .site-footer .ab-social-section .ab-social-link small{color:#3e566d!important;font-weight:600!important}
+      html[data-theme="dark"] .site-footer .ab-social-section .ab-social-heading .ab-social-kicker{color:#e0f1ff!important;background:#183750!important;border-color:#426b8a!important}
+      html[data-theme="dark"] .site-footer .ab-social-section .ab-social-heading h2{color:#ffffff!important}
+      html[data-theme="dark"] .site-footer .ab-social-section .ab-social-heading p{color:#e1ebf5!important}
+      html[data-theme="dark"] .site-footer .ab-social-section .ab-social-link strong{color:#ffffff!important}
+      html[data-theme="dark"] .site-footer .ab-social-section .ab-social-link small{color:#dce8f3!important}
       @media(prefers-reduced-motion:reduce){.ab-social-link{transition:none}}
     `;
     document.head.appendChild(style);
