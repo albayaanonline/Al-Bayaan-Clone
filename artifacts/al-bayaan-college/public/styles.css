@@ -2648,3 +2648,14 @@ html[data-theme="dark"] .ab-next-step-visual{border-color:#58738e;background:#1a
 html:not([data-theme="dark"]) .ab-next-step-visual{border-color:#d6e2ed;background:#edf4fb;box-shadow:0 10px 25px rgba(18,45,72,.14)}
 @media(max-width:850px){.ab-next-step-banner{gap:18px}.ab-next-step-visual{flex-basis:190px;width:190px;height:125px}}
 @media(max-width:600px){.ab-next-step-banner{align-items:stretch!important;gap:18px}.ab-next-step-copy{flex-basis:auto}.ab-next-step-visual{order:2;flex:0 0 auto;width:100%;height:175px}.ab-next-step-button{order:3;width:100%;justify-content:center}}
+
+/* Small, theme-aware open-book artwork in the existing footer sky only. */
+.footer-book-illustration{position:absolute;z-index:2;width:clamp(150px,24vw,285px);height:auto;left:50%;top:50%;transform:translate(-50%,-40%);pointer-events:none;filter:drop-shadow(0 8px 9px rgba(26,67,106,.12))}
+.footer-book-illustration svg{display:block;position:relative;width:100%;height:auto;inset:auto;overflow:visible}
+html[data-theme="dark"] .footer-sky{background:#10243A}
+html[data-theme="dark"] .footer-sky svg path[fill="#EAF2FB"]{fill:#1A3653}
+html[data-theme="dark"] .footer-sky svg path[fill="#DDEAF7"]{fill:#19324B}
+html[data-theme="dark"] .footer-cloud{background:rgba(197,220,242,.18)}
+html[data-theme="dark"] .footer-orbit{border-color:#6387A9}
+html:not([data-theme="dark"]) .footer-book-illustration{filter:drop-shadow(0 8px 9px rgba(26,67,106,.15))}
+@media(max-width:600px){.footer-sky{height:150px}.footer-book-illustration{width:clamp(145px,39vw,190px);top:48%;transform:translate(-50%,-36%)}}
