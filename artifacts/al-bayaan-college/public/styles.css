@@ -2623,3 +2623,11 @@ html[data-theme="dark"] .ab-testimonial-text,html[data-theme="dark"] .ab-testimo
 html[data-theme="dark"] .ab-testimonial-empty{background:#102238;border-color:#30475d}
 @media(max-width:640px){.ab-stories-modern .section-head{align-items:flex-start;flex-direction:column}.ab-feedback-form-grid{grid-template-columns:1fr}.ab-partner-logo-card{width:148px;flex-basis:148px;min-height:124px}.ab-testimonial-card{min-height:290px;padding:22px}.ab-verified-label{font-size:10px;padding:6px 8px}}
 @media(prefers-reduced-motion:reduce){.ab-testimonial-card,.ab-testimonial-controls>button,.ab-testimonial-dots button,.ab-partner-logo-card{transition:none}.ab-partner-logo-track{animation:none}}
+
+/* Scoped refresh: restore student comments carousel and improve organisation logo frames. */
+.ab-testimonial-disclaimer{max-width:920px;margin:0 auto 20px;color:var(--muted);font-size:11px;line-height:1.7;text-align:center}
+.ab-testimonial-stage{touch-action:pan-y}
+.ab-testimonial-card[aria-hidden="true"]{visibility:hidden}
+.ab-testimonial-card.is-active{visibility:visible}
+.ab-partner-logo-card img{max-width:100%;object-fit:contain}
+@media(prefers-reduced-motion:reduce){.ab-partner-logo-track{animation:none!important}.ab-testimonial-card{transition:none!important}}
