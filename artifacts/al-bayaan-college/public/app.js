@@ -2,6 +2,7 @@
 "use strict";
 let sb=null, supabasePromise=null;
 const app=document.getElementById("app");
+const q=selector=>document.querySelector(selector);
 const mainNav=document.getElementById("links");
 if(mainNav){
  const groups=[
