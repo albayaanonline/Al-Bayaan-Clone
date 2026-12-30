@@ -2659,3 +2659,10 @@ html[data-theme="dark"] .footer-cloud{background:rgba(197,220,242,.18)}
 html[data-theme="dark"] .footer-orbit{border-color:#6387A9}
 html:not([data-theme="dark"]) .footer-book-illustration{filter:drop-shadow(0 8px 9px rgba(26,67,106,.15))}
 @media(max-width:600px){.footer-sky{height:150px}.footer-book-illustration{width:clamp(145px,39vw,190px);top:48%;transform:translate(-50%,-36%)}}
+
+
+/* Final visibility fix: the legacy footer rule hid every SVG, including the book illustration. */
+.site-footer .footer-sky > svg{display:none!important}
+.site-footer .footer-sky .footer-book-illustration{display:block!important;visibility:visible!important;opacity:1!important;z-index:5!important}
+.site-footer .footer-sky .footer-book-illustration svg{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;width:100%!important;height:auto!important;inset:auto!important;overflow:visible!important}
+@media(max-width:760px){.site-footer .footer-sky{height:clamp(118px,28vw,150px)!important}}
