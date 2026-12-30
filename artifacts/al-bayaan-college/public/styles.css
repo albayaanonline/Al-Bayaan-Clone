@@ -2637,3 +2637,14 @@ html[data-theme="dark"] .ab-testimonial-empty{background:#102238;border-color:#3
 .ab-partner-logo-card img{box-sizing:border-box;width:44px;height:44px;padding:5px;border:1px solid #e1e9f1;border-radius:11px;background:#fff;object-fit:contain}
 html[data-theme="dark"] .ab-partner-logo-card img{background:#fff;border-color:#d7e1eb}
 @media(max-width:640px){.ab-testimonial-avatar-photo{width:43px;height:43px;flex-basis:43px}}
+
+/* Targeted education CTA image: scoped to the existing next-step banner only. */
+.ab-next-step-banner{gap:24px}
+.ab-next-step-copy{flex:1 1 340px;min-width:0}
+.ab-next-step-visual{flex:0 1 235px;width:235px;height:150px;overflow:hidden;border:1px solid rgba(255,255,255,.48);border-radius:14px;background:#e5edf5;box-shadow:0 12px 28px rgba(4,20,39,.18)}
+.ab-next-step-visual img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.ab-next-step-button{flex:0 0 auto;white-space:nowrap}
+html[data-theme="dark"] .ab-next-step-visual{border-color:#58738e;background:#1a3046;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+html:not([data-theme="dark"]) .ab-next-step-visual{border-color:#d6e2ed;background:#edf4fb;box-shadow:0 10px 25px rgba(18,45,72,.14)}
+@media(max-width:850px){.ab-next-step-banner{gap:18px}.ab-next-step-visual{flex-basis:190px;width:190px;height:125px}}
+@media(max-width:600px){.ab-next-step-banner{align-items:stretch!important;gap:18px}.ab-next-step-copy{flex-basis:auto}.ab-next-step-visual{order:2;flex:0 0 auto;width:100%;height:175px}.ab-next-step-button{order:3;width:100%;justify-content:center}}
