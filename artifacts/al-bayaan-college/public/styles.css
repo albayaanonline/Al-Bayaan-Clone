@@ -2953,3 +2953,39 @@ html[data-theme="dark"] .affiliate-payout-note{background:rgba(57,139,195,.12);b
  .affiliate-methods label{min-height:44px}
 }
 @media(prefers-reduced-motion:reduce){.affiliate-methods label{transition:none}}
+
+
+/* Affiliate registration mobile/tablet overflow fix — scoped to this form only. */
+.affiliate-register-form .affiliate-terms{
+  display:grid;
+  grid-template-columns:18px minmax(0,1fr);
+  align-items:start;
+  gap:10px;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+}
+.affiliate-register-form .affiliate-terms input[type="checkbox"]{
+  display:block;
+  width:18px!important;
+  min-width:18px!important;
+  max-width:18px!important;
+  height:18px!important;
+  min-height:18px!important;
+  padding:0!important;
+  margin:3px 0 0!important;
+  flex:none!important;
+}
+.affiliate-register-form .affiliate-terms span{
+  display:block;
+  min-width:0;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+.affiliate-register-layout,
+.affiliate-register-form{min-width:0}
+@media(max-width:820px){
+  .affiliate-register-layout{grid-template-columns:minmax(0,1fr)!important;gap:18px}
+  .affiliate-register-intro{position:static!important;min-width:0}
+  .affiliate-register-form{width:100%;max-width:100%;min-width:0}
+}
