@@ -2721,3 +2721,60 @@ html[data-theme="dark"] .page-hero-card .page-hero-mark{
 }
 html[data-theme="dark"] .page-hero-card .page-hero-mark:before,
 html[data-theme="dark"] .page-hero-card .page-hero-mark:after{border-color:#2367a55c!important}
+
+
+/* Final contrast fix for the shared page-heading card.
+   Use high-specificity scoped rules so generic .crumb/.page-title theme rules
+   cannot dim or recolor any text inside this card. */
+.page-hero-card,
+html[data-theme="light"] .page-hero-card,
+html:not([data-theme="dark"]) .page-hero-card{
+  background:linear-gradient(112deg,#064c9e 0%,#0879e7 56%,#25a0ff 100%)!important;
+  color:#fff!important;border-color:#8fcaff!important;
+}
+.page-hero-card *,
+html[data-theme="light"] .page-hero-card *,
+html:not([data-theme="dark"]) .page-hero-card *{
+  color:#f7fbff!important;
+  opacity:1!important;
+  text-shadow:none;
+}
+.page-hero-card .page-title,
+.page-hero-card h1,.page-hero-card h2,.page-hero-card h3{
+  color:#fff!important;font-weight:800!important;
+}
+.page-hero-card .page-hero-kicker{color:#f7fbff!important;letter-spacing:2px}
+.page-hero-card .page-hero-kicker:before{background:#d8edff!important}
+.page-hero-card .crumb{color:#e8f4ff!important}
+.page-hero-card .crumb a{color:#fff!important;text-decoration:underline!important;text-decoration-color:#ffffff99!important;text-underline-offset:3px}
+.page-hero-card .page-hero-description,
+.page-hero-card p{color:#f4f9ff!important;opacity:1!important}
+.page-hero-card .page-hero-mark{
+  background:linear-gradient(145deg,#f2f9ff,#d9edff)!important;
+  border-color:#ffffffa8!important;color:#123f70!important;
+}
+.page-hero-card .page-hero-mark *,
+.page-hero-card .page-hero-mark span{color:#123f70!important}
+.page-hero-card .page-hero-mark:before,
+.page-hero-card .page-hero-mark:after{border-color:#347fc45c!important}
+
+html[data-theme="dark"] .page-hero-card{
+  background:linear-gradient(112deg,#07366f 0%,#075db8 55%,#087fd1 100%)!important;
+  border-color:#397ebc!important;color:#fff!important;
+}
+html[data-theme="dark"] .page-hero-card *,
+html[data-theme="dark"] .page-hero-card .crumb,
+html[data-theme="dark"] .page-hero-card .crumb a,
+html[data-theme="dark"] .page-hero-card .page-hero-kicker,
+html[data-theme="dark"] .page-hero-card .page-hero-description,
+html[data-theme="dark"] .page-hero-card p,
+html[data-theme="dark"] .page-hero-card .page-title,
+html[data-theme="dark"] .page-hero-card h1,
+html[data-theme="dark"] .page-hero-card h2,
+html[data-theme="dark"] .page-hero-card h3{color:#fff!important;opacity:1!important}
+html[data-theme="dark"] .page-hero-card .page-hero-mark{
+  background:linear-gradient(145deg,#e5f3ff,#c5e2fb)!important;
+  border-color:#ffffff9c!important;color:#10375d!important;
+}
+html[data-theme="dark"] .page-hero-card .page-hero-mark *,
+html[data-theme="dark"] .page-hero-card .page-hero-mark span{color:#10375d!important}
