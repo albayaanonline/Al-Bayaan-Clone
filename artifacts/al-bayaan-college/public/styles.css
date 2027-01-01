@@ -2828,3 +2828,51 @@ html[data-theme="dark"] .page-hero-card:hover{
     animation:none!important;transition:none!important;transform:none!important;
   }
 }
+
+
+/* Stronger, clearly visible motion — scoped only to the shared page hero card. */
+.page-hero-card{
+  background-size:240% 220%!important;
+  animation:abPageHeroGradient 5.5s ease-in-out infinite alternate,
+            abPageHeroFloat 3.8s ease-in-out infinite,
+            abPageHeroGlow 3.8s ease-in-out infinite;
+  will-change:transform,background-position,box-shadow;
+}
+.page-hero-card .page-hero-mark{
+  animation:abPageHeroMarkFloat 3.1s ease-in-out infinite;
+  will-change:transform;
+}
+.page-hero-card:hover{
+  transform:translateY(-2px) scale(1.003);
+}
+@keyframes abPageHeroGradient{
+  0%{background-position:0% 50%}
+  50%{background-position:55% 35%}
+  100%{background-position:100% 60%}
+}
+@keyframes abPageHeroFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
+@keyframes abPageHeroMarkFloat{
+  0%,100%{transform:translateY(0) rotate(-1deg) scale(1)}
+  50%{transform:translateY(-11px) rotate(2deg) scale(1.035)}
+}
+@keyframes abPageHeroGlow{
+  0%,100%{box-shadow:0 14px 32px rgba(0,76,153,.18),inset 0 1px 0 rgba(255,255,255,.24)}
+  50%{box-shadow:0 24px 52px rgba(0,111,220,.32),inset 0 1px 0 rgba(255,255,255,.34)}
+}
+html[data-theme="dark"] .page-hero-card{
+  animation:abPageHeroGradient 5.5s ease-in-out infinite alternate,
+            abPageHeroFloat 3.8s ease-in-out infinite,
+            abPageHeroGlowDark 3.8s ease-in-out infinite;
+}
+@keyframes abPageHeroGlowDark{
+  0%,100%{box-shadow:0 16px 38px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.12)}
+  50%{box-shadow:0 26px 54px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.2)}
+}
+@media(prefers-reduced-motion:reduce){
+  .page-hero-card,.page-hero-card .page-hero-mark{
+    animation:none!important;transition:none!important;transform:none!important;will-change:auto!important;
+  }
+}
