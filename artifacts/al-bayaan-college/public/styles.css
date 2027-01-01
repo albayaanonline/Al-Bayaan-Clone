@@ -3060,3 +3060,47 @@ html[data-theme="dark"] .affiliate-payout-note{background:rgba(57,139,195,.12);b
   .affiliate-register-form .affiliate-methods legend{padding-bottom:4px!important}
   .affiliate-register-form .affiliate-methods-hint{font-size:11px!important;line-height:1.35}
 }
+
+
+/* Real compact Affiliate mobile layout: reduce intro and form height only. */
+@media(max-width:820px){
+  .affiliate-register-layout{gap:10px!important}
+  .affiliate-register-intro{display:none!important}
+  .affiliate-register-form{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    align-content:start!important;
+    gap:8px!important;
+    padding:12px!important;
+    margin-top:0!important;
+  }
+  .affiliate-register-form>*{min-width:0}
+  .affiliate-register-form>h2,
+  .affiliate-register-form>p,
+  .affiliate-register-form>.affiliate-form-divider,
+  .affiliate-register-form>.application-extra,
+  .affiliate-register-form>.affiliate-methods,
+  .affiliate-register-form>.affiliate-payout-note,
+  .affiliate-register-form>.affiliate-terms,
+  .affiliate-register-form>button,
+  .affiliate-register-form>#affiliateRegisterMessage,
+  .affiliate-register-form>p:last-child{grid-column:1/-1!important}
+  .affiliate-register-form>.field:nth-child(3),
+  .affiliate-register-form>.field:nth-child(4),
+  .affiliate-register-form>.field:nth-child(5),
+  .affiliate-register-form>.field:nth-child(6),
+  .affiliate-register-form>.field:nth-child(17),
+  .affiliate-register-form>.field:nth-child(18){grid-column:auto!important}
+  .affiliate-register-form .field{gap:4px!important}
+  .affiliate-register-form .field label{font-size:12px!important}
+  .affiliate-register-form input:not([type=checkbox]),
+  .affiliate-register-form select{min-width:0!important;width:100%!important;font-size:13px!important}
+  .affiliate-register-form .affiliate-methods{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important;padding:8px!important}
+  .affiliate-register-form .affiliate-methods label{font-size:11px!important;min-height:32px!important;padding:5px!important}
+  .affiliate-register-form .affiliate-payout-note{margin:2px 0!important;padding:8px!important}
+  .affiliate-register-form .affiliate-terms{padding:8px!important}
+}
+@media(max-width:360px){
+  .affiliate-register-form{grid-template-columns:minmax(0,1fr)!important}
+  .affiliate-register-form>.field{grid-column:1/-1!important}
+}
