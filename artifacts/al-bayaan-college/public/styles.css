@@ -2876,3 +2876,30 @@ html[data-theme="dark"] .page-hero-card{
     animation:none!important;transition:none!important;transform:none!important;will-change:auto!important;
   }
 }
+
+
+/* Compact expandable details for the three application forms only. */
+.application-extra{
+  margin:12px 0;padding:0 14px;border:1px solid var(--line,#d8e2ef);
+  border-radius:14px;background:rgba(120,150,190,.055);
+}
+.application-extra>summary{
+  cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;
+  padding:14px 0;font-weight:700;color:var(--text,#17324f);
+}
+.application-extra>summary::-webkit-details-marker{display:none}
+.application-extra>summary:after{
+  content:"+";margin-left:auto;display:grid;place-items:center;width:26px;height:26px;
+  border-radius:50%;background:rgba(36,132,226,.12);color:#1673c9;font-size:20px;
+}
+.application-extra[open]>summary:after{content:"−"}
+.application-extra-content{padding:2px 0 14px;animation:abFormDetailsIn .22s ease-out}
+.application-extra-content .field{margin-top:10px}
+.application-extra-content .application-options{margin-top:12px}
+@keyframes abFormDetailsIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+html[data-theme="dark"] .application-extra{
+  border-color:rgba(160,190,225,.28);background:rgba(150,180,220,.07);
+}
+html[data-theme="dark"] .application-extra>summary{color:#f2f7ff}
+html[data-theme="dark"] .application-extra>summary:after{background:rgba(60,150,245,.2);color:#9ed0ff}
+@media(prefers-reduced-motion:reduce){.application-extra-content{animation:none}}
