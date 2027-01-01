@@ -2989,3 +2989,54 @@ html[data-theme="dark"] .affiliate-payout-note{background:rgba(57,139,195,.12);b
   .affiliate-register-intro{position:static!important;min-width:0}
   .affiliate-register-form{width:100%;max-width:100%;min-width:0}
 }
+
+
+/* Affiliate application compact layout — scoped to affiliate registration only. */
+.affiliate-register-form{gap:10px!important;padding:18px!important}
+.affiliate-register-form h2{margin-bottom:2px!important;line-height:1.2}
+.affiliate-register-form>.muted{margin:0!important}
+.affiliate-register-form .field{gap:5px!important}
+.affiliate-register-form .field label{line-height:1.35}
+.affiliate-register-form input:not([type="checkbox"]),
+.affiliate-register-form select,
+.affiliate-register-form textarea{
+  min-height:39px!important;
+  padding:8px 11px!important;
+}
+.affiliate-register-form textarea{min-height:64px!important}
+.affiliate-register-form .affiliate-form-divider{margin:3px 0!important}
+.affiliate-register-form .affiliate-methods{
+  gap:7px!important;padding:11px!important;
+}
+.affiliate-register-form .affiliate-methods legend{padding-bottom:5px!important}
+.affiliate-register-form .affiliate-methods label{
+  min-height:40px!important;padding:7px 9px!important;
+  gap:7px!important;line-height:1.35!important;font-size:12px!important;
+}
+.affiliate-register-form .affiliate-methods input{
+  width:15px!important;height:15px!important;margin-top:1px!important;
+}
+.affiliate-register-form .application-extra summary{
+  padding:9px 11px!important;line-height:1.35;
+}
+.affiliate-register-form .application-extra-content{padding-top:8px}
+.affiliate-register-form .affiliate-payout-note{
+  gap:9px!important;margin:4px 0 6px!important;padding:10px 11px!important;
+}
+.affiliate-register-form .affiliate-payout-icon{
+  flex-basis:30px!important;width:30px!important;height:30px!important;
+  border-radius:9px!important;font-size:15px!important;
+}
+.affiliate-register-form .affiliate-payout-note p{gap:3px!important}
+.affiliate-register-form .affiliate-payout-note p span{
+  font-size:12px!important;line-height:1.5!important;
+}
+.affiliate-register-form .affiliate-terms{padding:10px!important;gap:8px!important;line-height:1.5!important}
+.affiliate-register-form .affiliate-terms span{font-size:12px!important;line-height:1.5!important}
+.affiliate-register-form>.btn{min-height:40px!important;padding:10px 14px!important}
+.affiliate-register-form>p.muted:last-child{margin:4px 0 0!important}
+@media(max-width:520px){
+  .affiliate-register-form{padding:15px!important;gap:9px!important}
+  .affiliate-register-form .affiliate-methods{padding:10px!important}
+  .affiliate-register-form .affiliate-methods label{min-height:38px!important}
+}
