@@ -274,10 +274,8 @@ async function refreshPublicPackages(){
   });
   const courseById=new Map((dbCourses||[]).map(course=>[course.id,course]));
   const grid=$("#packagesGrid");
-  if(grid)grid.innerHTML=packages.map((p,i)=>{
-   const included=(includedByPackage.get(p.id)||[]).map(id=>courseById.get(id)).filter(Boolean);
-   const courseList=included.length?included.map(course=>'<li>'+esc(course.title)+'</li>').join(""):'<li>Course inclusions are being confirmed by the college.</li>';
-   return '<article class="package design-package-card"><div class="design-package-index">0'+(i+1)+'</div><span class="eyebrow">AL-BAYAAN LEARNING PACKAGE</span><h3>'+esc(p.name)+'</h3><div class="price">'+money(p.price)+'</div><p>'+esc(p.description||"One-time learning package.")+'</p><ul class="package-inclusions">'+courseList+'</ul><p class="muted">'+included.length+' course'+(included.length===1?"":"s")+' included · One-time payment</p><a class="btn" href="package-details.html#package/'+encodeURIComponent(p.slug||String(p.name).toLowerCase())+'">View package <span aria-hidden="true">↗</span></a></article>';
+  if(grid)grid.innerHTML=packages.map(p=>{
+   return '<article class="package"><span class="eyebrow">Al-Bayaan package</span><h3>'+esc(p.name)+'</h3><div class="price">'+money(p.price)+'</div><p>'+esc(p.description||"One-time learning package.")+'</p><ul><li>One-time payment</li><li>Manual payment verification</li><li>Access after approval</li></ul><a class="btn" href="package-details.html#package/'+encodeURIComponent(p.slug||String(p.name).toLowerCase())+'">View package</a></article>';
   }).join("");
   const {page,slug}=params();
   if(page==="package"){
